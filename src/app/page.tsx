@@ -8,6 +8,11 @@ import { ThemeSplitShot } from "@/components/ThemeSplitShot";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import {
+  homeAppJsonLd,
+  homeFaqJsonLd,
+  homeWebPageJsonLd,
+} from "./home-json-ld";
 
 /* ── SVG Icons ──────────────────────────────────── */
 
@@ -551,9 +556,8 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
   },
 ];
 
-// Kept verbatim in sync with the FAQPage JSON-LD in src/app/layout.tsx —
-// Google rewards visible + structured parity, so the answer text here must
-// match the schema answers word for word.
+// The FAQPage structured data is built from this array (home-json-ld.ts), so
+// the visible answers and the schema answers are the same text.
 const faqs = [
   {
     question: "Is HealthLog free?",
@@ -620,6 +624,13 @@ docker compose up -d`;
 export default function Home() {
   return (
     <div className="relative overflow-x-clip">
+      {[homeAppJsonLd, homeWebPageJsonLd, homeFaqJsonLd(faqs)].map((data) => (
+        <script
+          key={data["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+      ))}
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
