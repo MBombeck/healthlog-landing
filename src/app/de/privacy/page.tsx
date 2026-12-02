@@ -438,18 +438,96 @@ export default function DatenschutzSeite() {
 
         <SubHeading>4.3 Apple Health (iOS-Anwendung)</SubHeading>
         <p>
-          Wenn Sie der iOS-Anwendung Lesezugriff auf Apple HealthKit erteilen,
-          liest HealthLog Datensätze zu einer festen Liste von Kennungen
-          (Körpermasse, Körperfettanteil, Körpertemperatur, Blutdruck systolisch
-          und diastolisch, Blutzucker, Sauerstoffsättigung, Herzfrequenz,
-          Ruhepuls, Herzratenvariabilität SDNN, VO₂max, Schrittzahl,
-          Aktivitätsenergie, Etagen, Geh- und Laufstrecke, Umgebungs- und
-          Kopfhörer-Lautstärke, Zeit im Tageslicht sowie Schlafanalyse mit
-          voller Phasengenauigkeit). Die HealthKit-Daten bleiben auf Ihrem Gerät
-          und in Ihrem iCloud-gestützten Health-Speicher; die iOS-Anwendung
-          kopiert die einschlägigen Datensätze in Ihr HealthLog-Konto, damit die
-          Weboberfläche dieselben Verläufe zeigen kann.
+          Die iOS-Anwendung fragt den Zugriff auf Apple Health über Apples
+          eigene Berechtigungsansicht an, Typ für Typ, und Sie entscheiden für
+          jeden Typ, ob Sie ihn freigeben. Apple Health hält seine Daten auf
+          Ihrem Gerät und in Ihrem iCloud-gestützten Health-Speicher. Die App
+          kopiert Datensätze der freigegebenen Typen in Ihre eigene
+          HealthLog-Instanz, damit die Weboberfläche dieselben Verläufe zeigen
+          kann. Einen Typ sendet sie erst, wenn diese Instanz ihn annimmt.
         </p>
+        <p>
+          Die Berechtigungsansicht bei der Einrichtung fragt Lesezugriff auf
+          diese Typen an:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Herz und Vitalwerte: Herzfrequenz, Ruhepuls, durchschnittliche
+            Herzfrequenz beim Gehen, Herzfrequenzerholung nach einer Minute,
+            Herzratenvariabilität (SDNN, ab iOS 27 auch RMSSD),
+            Vorhofflimmern-Anteil, Blutdruck (systolisch und diastolisch),
+            Sauerstoffsättigung, Atemfrequenz, Körpertemperatur, Blutzucker,
+            VO₂max, Handgelenktemperatur im Schlaf und Atemstörungen im Schlaf.
+          </li>
+          <li>
+            Herz- und Sicherheitsmitteilungen: unregelmäßiger Herzrhythmus,
+            hohe und niedrige Herzfrequenz, Gehstabilität, Schlafapnoe sowie
+            laute Umgebungs- oder Kopfhörergeräusche.
+          </li>
+          <li>EKG: mit der Apple Watch aufgezeichnete Elektrokardiogramme.</li>
+          <li>
+            Körpermaße: Gewicht, Body-Mass-Index, Körperfettanteil, fettfreie
+            Körpermasse und Taillenumfang.
+          </li>
+          <li>
+            Aktivität: Schritte, Aktivitätsenergie, Ruheenergie,
+            Trainingsminuten, Stehminuten und Stehstunden, Etagen, Geh- und
+            Laufstrecke, Radstrecke, Ruderstrecke und Rudertempo,
+            Laufgeschwindigkeit, Laufleistung, Schrittlänge beim Laufen,
+            Bodenkontaktzeit und vertikale Bewegung, körperliche Anstrengung,
+            Trainingsbelastung (eingeschätzt und geschätzt) und Zeit im
+            Tageslicht.
+          </li>
+          <li>
+            Mobilität: Gehgeschwindigkeit, Schrittlänge, Gangasymmetrie,
+            Doppelschrittphase, Gehstabilität, Geschwindigkeit beim Treppensteigen
+            auf- und abwärts, Gehstrecke im Sechs-Minuten-Test und Anzahl der
+            Stürze.
+          </li>
+          <li>Training: Trainingseinheiten.</li>
+          <li>Schlaf: Schlafanalyse mit jeder Schlafphase.</li>
+          <li>
+            Stimmung und Achtsamkeit: Gemütszustand-Einträge (State of Mind)
+            und Achtsamkeitsminuten.
+          </li>
+          <li>
+            Atmung und Behandlung: Inhalatornutzung, Einsekundenkapazität,
+            forcierte Vitalkapazität, exspiratorischer Spitzenfluss und
+            Insulinabgabe.
+          </li>
+          <li>Hören: Umgebungs- und Kopfhörerlautstärke.</li>
+        </ul>
+        <p>
+          Weitere Typen fragt die App erst an, wenn Sie die zugehörige Funktion
+          einschalten, jeweils in einer eigenen Berechtigungsanfrage:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Trainingsrouten: die GPS-Strecke eines Trainings, wenn Sie das
+            Senden von Routen einschalten.
+          </li>
+          <li>
+            Zyklus, wenn die Zyklusverfolgung eingeschaltet ist:
+            Menstruationsblutung, Schmierblutung, Zervixschleim, Eisprung,
+            Ergebnisse von Schwangerschafts- und Progesterontests, sexuelle
+            Aktivität, Verhütung, Basaltemperatur und die Zyklussymptome, die
+            Apple Health erfasst (Unterleibskrämpfe, Akne, Appetitveränderungen,
+            Blähungen, Brustschmerzen, Erschöpfung, Kopfschmerzen,
+            Schmerzen im unteren Rücken, Stimmungsschwankungen, Übelkeit und
+            Schlafveränderungen).
+          </li>
+          <li>
+            Ernährung und Makronährstoffe, wenn das Nährstoffmodul
+            eingeschaltet ist: Nahrungsenergie, Eiweiß, Kohlenhydrate, Fett,
+            gesättigte Fettsäuren, Zucker, Ballaststoffe, Cholesterin, Natrium,
+            Kalium, Wasser, Koffein und 24 Vitamine und Mineralstoffe.
+          </li>
+          <li>
+            Medikamente, ab iOS 26: die Medikamente aus der Medikamentenliste
+            in Apple Health und die dazu protokollierten Einnahmen. Apple lässt
+            Sie auswählen, welche Medikamente Sie teilen.
+          </li>
+        </ul>
         <p>
           Die iOS-Anwendung liest außerdem Laborwerte aus Apple Health Records,
           den klinischen Datensätzen, die eine Praxis oder Klinik in der
@@ -460,11 +538,30 @@ export default function DatenschutzSeite() {
           Arten klinischer Datensätze werden nicht gelesen.
         </p>
         <p>
-          Schreibzugriff wird für eine Teilmenge angefragt (Körpermasse,
-          Blutdruck systolisch und diastolisch, Blutzucker), damit in der
-          iOS-App erfasste Werte zurück nach HealthKit fließen können. Beide
-          Richtungen steuern Sie in der Berechtigungsansicht der iOS-App
-          &quot;Health&quot; und können sie jederzeit widerrufen.
+          In Apple Health schreibt die App nur die Typen, für die Sie ihr in
+          denselben Berechtigungsansichten das Schreiben erlaubt haben. Sie
+          schreibt zurück, was Sie in HealthLog erfassen: von Hand eingegebene
+          oder mit einem gekoppelten Bluetooth-Gerät gemessene Werte (Gewicht,
+          Body-Mass-Index, Körperfettanteil, Blutdruck, Blutzucker,
+          Herzfrequenz, Ruhepuls, Herzratenvariabilität, VO₂max,
+          Körpertemperatur und Sauerstoffsättigung), Stimmungseinträge als
+          Gemütszustand und, bei eingeschalteter Zyklusverfolgung, die
+          Zykluseinträge, die Sie protokollieren. In den Apple-Health-Einstellungen
+          von HealthLog können Sie das Schreiben für jeden Typ abschalten; die
+          Herzfrequenz wird von Haus aus nicht geschrieben. Werte, die aus
+          Apple Health oder einem anderen verbundenen Dienst stammen, schreibt
+          die App nicht zurück. Trainings, Routen, EKG-Aufzeichnungen,
+          Ernährungswerte, Medikamente und Laborwerte schreibt sie nie. Jede
+          Berechtigung können Sie jederzeit in der Health-App oder in den
+          iOS-Einstellungen ändern oder widerrufen.
+        </p>
+        <p>
+          Seit Version 1.7.1 hat die iOS-Anwendung einen Demo-Modus.
+          &quot;Ohne Server ausprobieren&quot; auf dem Bildschirm für die
+          Serveradresse beim Einrichten öffnet die App mit erfundenen Beispieldaten.
+          Diese Daten bleiben auf dem Gerät, die App sendet während der Demo
+          keine Anfragen, und mit dem Ende der Demo werden die Beispieldaten
+          gelöscht.
         </p>
 
         <SubHeading>4.4 Verbundene Geräte und Dienste (optional)</SubHeading>
@@ -672,13 +769,16 @@ export default function DatenschutzSeite() {
             app-übergreifende Verfolgung.
           </li>
           <li>
-            Keine Zahlungsdaten (die Anwendung hat keinen kostenpflichtigen
-            Tarif).
+            Keine Zahlungsdaten. Die iOS-Anwendung ist ein einmaliger Kauf im
+            App Store, ohne Abonnement und ohne In-App-Käufe. Die Zahlung
+            wickelt Apple ab; weder der Entwickler noch eine HealthLog-Instanz
+            erhält Zahlungsdaten.
           </li>
           <li>
             Kein genauer Standort im Hintergrund (Trainingseinheiten tragen GPS
-            nur, wenn Sie eine Strecke anhängen, und das Umweltmodul speichert
-            nur einen groben Heimatort).
+            nur, wenn Sie eine Strecke anhängen oder das Senden von Routen aus
+            Apple Health einschalten, und das Umweltmodul speichert nur einen
+            groben Heimatort).
           </li>
           <li>
             Keine Kennungen sozialer Netzwerke, kein Auslesen von Kontakten.
@@ -1323,9 +1423,9 @@ export default function DatenschutzSeite() {
           </li>
           <li>
             <span className="text-text-primary font-medium">Standort</span>:
-            wird nicht erhoben, außer einer optionalen GPS-Strecke, die Sie
-            selbst an eine Trainingseinheit hängen, und dem groben Heimatort des
-            optionalen Umweltmoduls.
+            wird nicht erhoben, außer einer optionalen GPS-Strecke eines
+            Trainings, die Sie selbst anhängen oder aus Apple Health senden, und
+            dem groben Heimatort des optionalen Umweltmoduls.
           </li>
           <li>
             <span className="text-text-primary font-medium">
