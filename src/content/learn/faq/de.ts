@@ -14,13 +14,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Ersetzen Gesundheitswerte aus Wearables den Arztbesuch?",
-      a: "Nein. Ruheherzfrequenz, HRV, Schlafwerte und der Rest sind Wellness-Hinweise — nützlich, um Veränderungen zu bemerken und bessere Fragen zu stellen, niemals eine Diagnose. Ein Wearable-Hinweis wie eine Warnung vor unregelmäßigem Rhythmus ist ein Anlass zur Abklärung, kein Befund. Sprich über alles, was dich beunruhigt, mit einer Ärztin oder einem Arzt.",
+      a: "Nein. Ruheherzfrequenz, HRV, Schlafwerte und der Rest sind Wellness-Hinweise: nützlich, um Veränderungen zu bemerken und bessere Fragen zu stellen, niemals eine Diagnose. Ein Wearable-Hinweis wie eine Warnung vor unregelmäßigem Rhythmus ist ein Anlass zur Abklärung, kein Befund. Sprich über alles, was dich beunruhigt, mit einer Ärztin oder einem Arzt.",
     },
   ],
   "resting-heart-rate": [
     {
       q: "Was ist eine normale Ruheherzfrequenz?",
-      a: "Der klassische Bereich für Erwachsene liegt bei 60 bis 100 Schlägen pro Minute, ausdauertrainierte Menschen oft in den 40ern bis 60ern. Gezogen wurde dieser Bereich für die klinische Sicherheit, nicht für optimale Gesundheit. Große Studien zeigen, dass das Risiko mit steigender Ruhefrequenz recht stetig zunimmt — weshalb der Trend mehr zählt als ein einzelner Wert.",
+      a: "Der klassische Bereich für Erwachsene liegt bei 60 bis 100 Schlägen pro Minute, ausdauertrainierte Menschen oft in den 40ern bis 60ern. Gezogen wurde dieser Bereich für die klinische Sicherheit, nicht für optimale Gesundheit. Große Studien zeigen, dass das Risiko mit steigender Ruhefrequenz recht stetig zunimmt: weshalb der Trend mehr zählt als ein einzelner Wert.",
     },
     {
       q: "Wann misst man die Ruheherzfrequenz am besten?",
@@ -28,7 +28,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Warum ist meine Ruheherzfrequenz für ein paar Tage plötzlich gestiegen?",
-      a: "Ein plötzlicher, unerklärlicher Anstieg um mehrere Schläge, der einige Tage anhält, ist der stille Hinweis des Körpers auf etwas — oft der Beginn einer Infektion, schlechter Schlaf gepaart mit Stress, Flüssigkeitsmangel, Alkohol am Vorabend oder zu viel Training bei zu wenig Erholung. Auch Koffein, Fieber, Hitze, Angst und manche Medikamente treiben ihn nach oben.",
+      a: "Ein plötzlicher, unerklärlicher Anstieg um mehrere Schläge, der einige Tage anhält, ist der stille Hinweis des Körpers auf etwas, oft der Beginn einer Infektion, schlechter Schlaf gepaart mit Stress, Flüssigkeitsmangel, Alkohol am Vorabend oder zu viel Training bei zu wenig Erholung. Auch Koffein, Fieber, Hitze, Angst und manche Medikamente treiben ihn nach oben.",
     },
     {
       q: "Wann sollte ich mir wegen meiner Ruheherzfrequenz Sorgen machen?",
@@ -38,7 +38,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "heart-rate-variability": [
     {
       q: "Was ist eine gute HRV?",
-      a: "Einen allgemeingültigen guten Wert gibt es nicht. Die Unterschiede zwischen Menschen sind bei der HRV enorm — deine gesunde Ausgangslinie kann ein Drittel der gesunden Ausgangslinie eines anderen betragen, und beides ist in Ordnung. Die HRV fällt zudem stark mit dem Alter und hängt von Aufzeichnungsdauer und Körperhaltung ab, absolute Werte lassen sich daher weder zwischen Menschen noch zwischen Geräten übertragen. Lies deinen eigenen Trend, keine Rangliste.",
+      a: "Einen allgemeingültigen guten Wert gibt es nicht. Die Unterschiede zwischen Menschen sind bei der HRV enorm: deine gesunde Ausgangslinie kann ein Drittel der gesunden Ausgangslinie eines anderen betragen, und beides ist in Ordnung. Die HRV fällt zudem stark mit dem Alter und hängt von Aufzeichnungsdauer und Körperhaltung ab, absolute Werte lassen sich daher weder zwischen Menschen noch zwischen Geräten übertragen. Lies deinen eigenen Trend, keine Rangliste.",
     },
     {
       q: "Warum ändert sich meine HRV von Nacht zu Nacht so stark?",
@@ -50,13 +50,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Wann ist eine niedrige HRV tatsächlich von Bedeutung?",
-      a: "Für sich genommen ist die HRV zu verrauscht, um darauf Alarm zu schlagen. Sie deutet auf etwas hin, wenn ein anhaltender Abfall unter deine persönliche Ausgangslinie zusammen mit steigender Ruheherzfrequenz und einer höheren nächtlichen Atemfrequenz auftritt — eine leise Frühwarnung für Krankheit oder Überlastung. Ein fallender Trend mit Symptomen wie Atemnot oder Herzklopfen oder wiederholte Hinweise auf unregelmäßigen Rhythmus sind ein Grund, eine Ärztin oder einen Arzt aufzusuchen.",
+      a: "Für sich genommen ist die HRV zu verrauscht, um darauf Alarm zu schlagen. Sie deutet auf etwas hin, wenn ein anhaltender Abfall unter deine persönliche Ausgangslinie zusammen mit steigender Ruheherzfrequenz und einer höheren nächtlichen Atemfrequenz auftritt: eine leise Frühwarnung für Krankheit oder Überlastung. Ein fallender Trend mit Symptomen wie Atemnot oder Herzklopfen oder wiederholte Hinweise auf unregelmäßigen Rhythmus sind ein Grund, eine Ärztin oder einen Arzt aufzusuchen.",
     },
   ],
   "reading-your-blood-pressure": [
     {
       q: "Was bedeuten die zwei Blutdruckwerte?",
-      a: "Der obere, systolische Wert ist der Druck in deinen Arterien in dem Moment, in dem sich das Herz zusammenzieht und Blut auswirft; der untere, diastolische Wert ist der Restdruck, während sich das Herz zwischen den Schlägen entspannt und wieder füllt. Beide werden in Millimeter Quecksilbersäule gemessen, und beide tragen unabhängig voneinander ein Risiko — keiner ist also der entscheidende.",
+      a: "Der obere, systolische Wert ist der Druck in deinen Arterien in dem Moment, in dem sich das Herz zusammenzieht und Blut auswirft; der untere, diastolische Wert ist der Restdruck, während sich das Herz zwischen den Schlägen entspannt und wieder füllt. Beide werden in Millimeter Quecksilbersäule gemessen, und beide tragen unabhängig voneinander ein Risiko: keiner ist also der entscheidende.",
     },
     {
       q: "Welcher Blutdruck gilt als hoch?",
@@ -74,19 +74,19 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "your-ecg-recordings": [
     {
       q: "Was misst ein Einkanal-EKG eigentlich?",
-      a: "Es zeichnet einen Kanal der elektrischen Herzaktivität auf – die kleine Spannungsdifferenz zwischen zwei Punkten des Körpers – und stellt sie als Rhythmusstreifen dar. Ein klinisches EKG nutzt zwölf solcher Kanäle, um das Herz aus zwölf Blickwinkeln zu sehen; ein Wearable nutzt einen, was genügt, um Rhythmus und Frequenz zu zeigen, aber ein einzelner Blick ist statt des vollen Bildes.",
+      a: "Es zeichnet einen Kanal der elektrischen Herzaktivität auf (die kleine Spannungsdifferenz zwischen zwei Punkten des Körpers) und stellt sie als Rhythmusstreifen dar. Ein klinisches EKG nutzt zwölf solcher Kanäle, um das Herz aus zwölf Blickwinkeln zu sehen; ein Wearable nutzt einen, was genügt, um Rhythmus und Frequenz zu zeigen, aber ein einzelner Blick ist statt des vollen Bildes.",
     },
     {
       q: "Kann ein Uhren-EKG Vorhofflimmern oder einen Herzinfarkt diagnostizieren?",
-      a: "Nein. Ein Vorhofflimmern-Ergebnis ist ein Screening-Hinweis, keine gesicherte Diagnose – Leitlinien behandeln einen 30-Sekunden-Einkanal-Streifen als Anlass, ein förmliches EKG zu suchen, nicht als Ersatz dafür. Und eine einzige Ableitung kann einen Herzinfarkt überhaupt nicht erkennen, weil die verräterischen Veränderungen auf Ableitungen erscheinen, die eine Handgelenksaufzeichnung nie erfasst. Brustschmerz oder -druck ist immer ein Notfall, gleich was das Gerät zeigt.",
+      a: "Nein. Ein Vorhofflimmern-Ergebnis ist ein Screening-Hinweis, keine gesicherte Diagnose: Leitlinien behandeln einen 30-Sekunden-Einkanal-Streifen als Anlass, ein förmliches EKG zu suchen, nicht als Ersatz dafür. Und eine einzige Ableitung kann einen Herzinfarkt überhaupt nicht erkennen, weil die verräterischen Veränderungen auf Ableitungen erscheinen, die eine Handgelenksaufzeichnung nie erfasst. Brustschmerz oder -druck ist immer ein Notfall, gleich was das Gerät zeigt.",
     },
     {
       q: "Deutet HealthLog mein EKG?",
-      a: "Nein. HealthLog zeigt deine importierte Aufzeichnung auf einem vertrauten EKG-Raster und stellt das Ergebnis dar, das das Aufzeichnungsgerät selbst erzeugt hat, unverändert übernommen. Es liest die Spur nicht, bewertet sie nicht und stellt keine eigene Diagnose – die Lesart, die zählt, ist die einer Ärztin.",
+      a: "Nein. HealthLog zeigt deine importierte Aufzeichnung auf einem vertrauten EKG-Raster und stellt das Ergebnis dar, das das Aufzeichnungsgerät selbst erzeugt hat, unverändert übernommen. Es liest die Spur nicht, bewertet sie nicht und stellt keine eigene Diagnose, die Lesart, die zählt, ist die einer Ärztin.",
     },
     {
       q: "Warum sagt mein EKG „nicht eindeutig“?",
-      a: "Ein nicht eindeutiges Ergebnis heißt meist, dass das Signal nicht sauber genug zum Einordnen war – ein loser Kontakt, eine kalte Hand, Bewegung während der Aufzeichnung oder eine Herzfrequenz außerhalb des einordbaren Bandes. Es ist häufig und selten ein Zeichen, dass etwas nicht stimmt; wiederhole es warm, ruhig und mit gutem Hautkontakt. Anhaltend nicht eindeutige Werte samt Beschwerden sind eine Erwähnung bei einer Ärztin wert.",
+      a: "Ein nicht eindeutiges Ergebnis heißt meist, dass das Signal nicht sauber genug zum Einordnen war, ein loser Kontakt, eine kalte Hand, Bewegung während der Aufzeichnung oder eine Herzfrequenz außerhalb des einordbaren Bandes. Es ist häufig und selten ein Zeichen, dass etwas nicht stimmt; wiederhole es warm, ruhig und mit gutem Hautkontakt. Anhaltend nicht eindeutige Werte samt Beschwerden sind eine Erwähnung bei einer Ärztin wert.",
     },
   ],
   "sleep-consistency": [
@@ -96,11 +96,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Ist Schlafregelmäßigkeit wichtiger als Schlafdauer?",
-      a: "Beides zählt, und das Timing könnte ebenso viel ausmachen wie die Länge. In einer großen Kohorte sagte die Regelmäßigkeit des Schlaftimings die Sterblichkeit mindestens so stark voraus wie die Dauer, sogar nach Berücksichtigung der geschlafenen Stunden. Zwei Menschen können identische Stunden protokollieren — und wer sie jede Nacht zur selben Zeit erreicht, steht messbar besser da.",
+      a: "Beides zählt, und das Timing könnte ebenso viel ausmachen wie die Länge. In einer großen Kohorte sagte die Regelmäßigkeit des Schlaftimings die Sterblichkeit mindestens so stark voraus wie die Dauer, sogar nach Berücksichtigung der geschlafenen Stunden. Zwei Menschen können identische Stunden protokollieren, und wer sie jede Nacht zur selben Zeit erreicht, steht messbar besser da.",
     },
     {
       q: "Kann ich am Wochenende verlorenen Schlaf nachholen?",
-      a: "Nur teilweise. Schlafschuld ist eine fortlaufende Summe zu kurz geratener Nächte, und die Erholung daraus ist unvollständig und nichtlinear — ein langes Wochenende macht mehrere eingeschränkte Nächte also nicht vollständig wett. Ein konsistenter Rhythmus schlägt den Versuch, die Schuld auf einen Schlag zu begleichen.",
+      a: "Nur teilweise. Schlafschuld ist eine fortlaufende Summe zu kurz geratener Nächte, und die Erholung daraus ist unvollständig und nichtlinear: ein langes Wochenende macht mehrere eingeschränkte Nächte also nicht vollständig wett. Ein konsistenter Rhythmus schlägt den Versuch, die Schuld auf einen Schlag zu begleichen.",
     },
     {
       q: "Sind die Tiefschlaf- und REM-Phasen aus meinem Tracker genau?",
@@ -114,11 +114,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Warum wird die Atemfrequenz nachts statt tagsüber gemessen?",
-      a: "Im Wachzustand ist die Atemfrequenz einer der zustandsabhängigsten Werte, die dein Körper erzeugt; Reden, Bewegung, Emotion und sogar das Bewusstsein, gemessen zu werden, verschieben sie alle — eine tagsüber genommene Einzelmessung ist daher fast bedeutungslos. Im Schlaf fallen diese Einflüsse weg und deine nächtliche Frequenz pendelt sich auf einen bemerkenswert stabilen Wert ein, was eine echte Abweichung leicht erkennbar macht.",
+      a: "Im Wachzustand ist die Atemfrequenz einer der zustandsabhängigsten Werte, die dein Körper erzeugt; Reden, Bewegung, Emotion und sogar das Bewusstsein, gemessen zu werden, verschieben sie alle, eine tagsüber genommene Einzelmessung ist daher fast bedeutungslos. Im Schlaf fallen diese Einflüsse weg und deine nächtliche Frequenz pendelt sich auf einen bemerkenswert stabilen Wert ein, was eine echte Abweichung leicht erkennbar macht.",
     },
     {
       q: "Was bedeutet es, wenn meine nächtliche Atemfrequenz steigt?",
-      a: "Ein anhaltender Anstieg um etwa drei Atemzüge pro Minute über deine eigene nächtliche Zahl kann signalisieren, dass sich etwas entwickelt, oft bevor du dich krank fühlst. Das Signal ist infektionsunspezifisch — es sagt dir, dass der Körper mehr arbeitet, nicht was nicht stimmt. Alltägliches wie ein hartes spätes Training, Alkohol oder ein heißes, stickiges Zimmer kann es ebenfalls anheben.",
+      a: "Ein anhaltender Anstieg um etwa drei Atemzüge pro Minute über deine eigene nächtliche Zahl kann signalisieren, dass sich etwas entwickelt, oft bevor du dich krank fühlst. Das Signal ist infektionsunspezifisch: es sagt dir, dass der Körper mehr arbeitet, nicht was nicht stimmt. Alltägliches wie ein hartes spätes Training, Alkohol oder ein heißes, stickiges Zimmer kann es ebenfalls anheben.",
     },
     {
       q: "Wann ist eine Atemfrequenz ein medizinischer Notfall?",
@@ -128,7 +128,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "blood-oxygen-spo2": [
     {
       q: "Was ist ein normaler Sauerstoffgehalt im Blut?",
-      a: "Bei einem gesunden Erwachsenen, der auf Meereshöhe Raumluft atmet, liegt die SpO2 zwischen 95 und 100 Prozent, die meisten Werte gruppieren sich bei 96 bis 99. Die Untergrenze verschiebt sich mit den Umständen — etwa 90 Prozent können in der Höhe normal sein, und Menschen mit chronischer Lungenerkrankung leben mit einer niedrigeren persönlichen Ausgangslinie. Oberhalb des Bereichs gibt es keinen Preis; höher ist nicht besser.",
+      a: "Bei einem gesunden Erwachsenen, der auf Meereshöhe Raumluft atmet, liegt die SpO2 zwischen 95 und 100 Prozent, die meisten Werte gruppieren sich bei 96 bis 99. Die Untergrenze verschiebt sich mit den Umständen, etwa 90 Prozent können in der Höhe normal sein, und Menschen mit chronischer Lungenerkrankung leben mit einer niedrigeren persönlichen Ausgangslinie. Oberhalb des Bereichs gibt es keinen Preis; höher ist nicht besser.",
     },
     {
       q: "Warum ist meine SpO2-Messung am Handgelenk niedrig?",
@@ -136,25 +136,25 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kann ich mit SpO2 eine Schlafapnoe erkennen?",
-      a: "Wiederholte nächtliche Entsättigungen sind Teil davon, wie eine Schlafapnoe abgeklärt wird — ein Wearable, das sie kennzeichnet, kann also ein früher Hinweis sein, ist aber keine Diagnose. Lautes Schnarchen mit beobachteten Atempausen oder nicht erholsamer Schlaf mit Tagesmüdigkeit gehören für eine ordentliche Beurteilung ärztlich besprochen.",
+      a: "Wiederholte nächtliche Entsättigungen sind Teil davon, wie eine Schlafapnoe abgeklärt wird, ein Wearable, das sie kennzeichnet, kann also ein früher Hinweis sein, ist aber keine Diagnose. Lautes Schnarchen mit beobachteten Atempausen oder nicht erholsamer Schlaf mit Tagesmüdigkeit gehören für eine ordentliche Beurteilung ärztlich besprochen.",
     },
     {
       q: "Sind Pulsoximeter bei dunklerer Haut weniger genau?",
-      a: "Ja. Pulsoximeter können die tatsächliche Sauerstoffsättigung bei Menschen mit dunklerer Hautpigmentierung überschätzen und einen beruhigenden Wert anzeigen, während die echte Sättigung niedriger liegt — eine Diskrepanz, die in Krankenhausdaten dokumentiert und von US-Aufsichtsbehörden geprüft wurde. Ein normal wirkender Wert sollte niemals Atemnot, Verwirrtheit oder das klare Gefühl, dass etwas nicht stimmt, übertrumpfen.",
+      a: "Ja. Pulsoximeter können die tatsächliche Sauerstoffsättigung bei Menschen mit dunklerer Hautpigmentierung überschätzen und einen beruhigenden Wert anzeigen, während die echte Sättigung niedriger liegt: eine Diskrepanz, die in Krankenhausdaten dokumentiert und von US-Aufsichtsbehörden geprüft wurde. Ein normal wirkender Wert sollte niemals Atemnot, Verwirrtheit oder das klare Gefühl, dass etwas nicht stimmt, übertrumpfen.",
     },
   ],
   "body-temperature-baseline": [
     {
       q: "Sind 37 Grad Celsius noch die normale Körpertemperatur?",
-      a: "Das ist ein alter Durchschnitt, den moderne Daten nach unten korrigiert haben. Eine große Übersichtsarbeit setzte den Bevölkerungsmittelwert bei 36,59 °C an, mit einem normalen oralen Bereich von etwa 35,7 bis 37,4 °C — weit genug, dass zwei gesunde Menschen fast zwei Grad auseinanderliegen können. Ein Wert von 36,7 °C liegt klar im Normalbereich, nicht darunter.",
+      a: "Das ist ein alter Durchschnitt, den moderne Daten nach unten korrigiert haben. Eine große Übersichtsarbeit setzte den Bevölkerungsmittelwert bei 36,59 °C an, mit einem normalen oralen Bereich von etwa 35,7 bis 37,4 °C: weit genug, dass zwei gesunde Menschen fast zwei Grad auseinanderliegen können. Ein Wert von 36,7 °C liegt klar im Normalbereich, nicht darunter.",
     },
     {
       q: "Warum ändert sich meine Temperatur im Lauf des Tages?",
-      a: "Die Temperatur folgt einer zirkadianen Kurve und schwankt um etwa ein halbes Grad zwischen ihrem Tiefpunkt in den frühen Morgenstunden, etwa 4 bis 8 Uhr, und ihrem Höhepunkt am frühen Abend, gegen 18 bis 20 Uhr. Ein Abendwert, der leicht erhöht aussieht, ist oft nur der normale Tageshöhepunkt — vergleiche deshalb Werte, die zur selben Tageszeit und an derselben Körperstelle genommen wurden.",
+      a: "Die Temperatur folgt einer zirkadianen Kurve und schwankt um etwa ein halbes Grad zwischen ihrem Tiefpunkt in den frühen Morgenstunden, etwa 4 bis 8 Uhr, und ihrem Höhepunkt am frühen Abend, gegen 18 bis 20 Uhr. Ein Abendwert, der leicht erhöht aussieht, ist oft nur der normale Tageshöhepunkt: vergleiche deshalb Werte, die zur selben Tageszeit und an derselben Körperstelle genommen wurden.",
     },
     {
       q: "Ist die Hauttemperatur aus dem Wearable dasselbe wie die Körpertemperatur?",
-      a: "Nein. Die Hauttemperatur aus einem Wearable ist nicht die Kernkörpertemperatur; sie ist die nächtliche Abweichung von deiner eigenen, über mehrere Nächte gebildeten Ausgangslinie, ohne einen verbindlichen klinischen Bereich. Gut genutzt kann sie auf eine subfebrile Verschiebung hindeuten, bevor Symptome auftreten — jede Fiebersorge muss aber gegen eine tatsächliche orale Messung bestätigt werden.",
+      a: "Nein. Die Hauttemperatur aus einem Wearable ist nicht die Kernkörpertemperatur; sie ist die nächtliche Abweichung von deiner eigenen, über mehrere Nächte gebildeten Ausgangslinie, ohne einen verbindlichen klinischen Bereich. Gut genutzt kann sie auf eine subfebrile Verschiebung hindeuten, bevor Symptome auftreten: jede Fiebersorge muss aber gegen eine tatsächliche orale Messung bestätigt werden.",
     },
     {
       q: "Welche Temperatur gilt als Fieber, und wann sollte ich Hilfe suchen?",
@@ -182,7 +182,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "vo2max-and-longevity": [
     {
       q: "Was ist VO2max und warum ist es wichtig?",
-      a: "VO2max ist die maximale Rate, mit der dein Körper bei harter Belastung Sauerstoff aufnehmen und verwerten kann, gemessen in Milliliter Sauerstoff pro Kilogramm pro Minute. Sie erfasst die gesamte Sauerstofftransportkette und ist einer der stärksten einzelnen Vorhersagewerte dafür, wie lange du leben wirst — jeder Fitnesszuwachs ist mit einem deutlich geringeren Sterberisiko verknüpft.",
+      a: "VO2max ist die maximale Rate, mit der dein Körper bei harter Belastung Sauerstoff aufnehmen und verwerten kann, gemessen in Milliliter Sauerstoff pro Kilogramm pro Minute. Sie erfasst die gesamte Sauerstofftransportkette und ist einer der stärksten einzelnen Vorhersagewerte dafür, wie lange du leben wirst: jeder Fitnesszuwachs ist mit einem deutlich geringeren Sterberisiko verknüpft.",
     },
     {
       q: "Wie genau ist die VO2max auf meiner Uhr?",
@@ -190,7 +190,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Was ist eine gute VO2max für mein Alter?",
-      a: "Die VO2max wird als Perzentil innerhalb deiner eigenen Alters- und Geschlechtsgruppe interpretiert, nie gegen ein festes Ziel. Männer testen im selben Alter etwa 15 bis 20 Prozent höher als Frauen, und die Fitness fällt mit dem Alter — ein Wert, der mit 60 hervorragend ist, wäre mit 25 unauffällig. Wichtiger als dein Standort ist, in welche Richtung du dich bewegst.",
+      a: "Die VO2max wird als Perzentil innerhalb deiner eigenen Alters- und Geschlechtsgruppe interpretiert, nie gegen ein festes Ziel. Männer testen im selben Alter etwa 15 bis 20 Prozent höher als Frauen, und die Fitness fällt mit dem Alter: ein Wert, der mit 60 hervorragend ist, wäre mit 25 unauffällig. Wichtiger als dein Standort ist, in welche Richtung du dich bewegst.",
     },
     {
       q: "Wie verbessere ich meine VO2max?",
@@ -200,7 +200,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "beyond-the-scale": [
     {
       q: "Warum ist der BMI ein begrenztes Maß für Gesundheit?",
-      a: "Der BMI ist ein günstiger, wiederholbarer Näherungswert für den Körperfettanteil, kann aber Muskel nicht von Fett unterscheiden — ein muskulöser Mensch kann also im Übergewichtsbereich landen, während ein älterer Mensch, der Muskeln verloren hat, bequem im Normalbereich sitzt. Er ignoriert auch, wo das Fett sitzt, und seine Grenzwerte wurden überwiegend aus europäischen Populationen gezogen und bergen bei niedrigerem BMI ein höheres Risiko für Menschen süd- und ostasiatischer Abstammung.",
+      a: "Der BMI ist ein günstiger, wiederholbarer Näherungswert für den Körperfettanteil, kann aber Muskel nicht von Fett unterscheiden, ein muskulöser Mensch kann also im Übergewichtsbereich landen, während ein älterer Mensch, der Muskeln verloren hat, bequem im Normalbereich sitzt. Er ignoriert auch, wo das Fett sitzt, und seine Grenzwerte wurden überwiegend aus europäischen Populationen gezogen und bergen bei niedrigerem BMI ein höheres Risiko für Menschen süd- und ostasiatischer Abstammung.",
     },
     {
       q: "Warum ist wichtiger, wo ich Fett trage, als mein Gewicht?",
@@ -208,25 +208,25 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Warum springt mein Gewicht über Nacht nach oben?",
-      a: "Das Körpergewicht schwankt im Lauf eines normalen Tages und von einem Tag zum nächsten um ein bis zwei Kilogramm, allein durch Flüssigkeitshaushalt, noch in Verdauung befindliches Essen und Salz — nichts davon ist Fett. Beobachte einen gleitenden Sieben-Tage-Durchschnitt, dann hebt sich das Rauschen auf und es bleibt die Linie, die wirklich etwas bedeutet. Dasselbe gilt für einen Körperfettanteil von einer Waage.",
+      a: "Das Körpergewicht schwankt im Lauf eines normalen Tages und von einem Tag zum nächsten um ein bis zwei Kilogramm, allein durch Flüssigkeitshaushalt, noch in Verdauung befindliches Essen und Salz, nichts davon ist Fett. Beobachte einen gleitenden Sieben-Tage-Durchschnitt, dann hebt sich das Rauschen auf und es bleibt die Linie, die wirklich etwas bedeutet. Dasselbe gilt für einen Körperfettanteil von einer Waage.",
     },
     {
       q: "Wie viel Gewicht muss ich verlieren, um meine Gesundheit zu verbessern?",
-      a: "Bei Erwachsenen mit Übergewicht oder Adipositas verbessert ein dauerhafter Verlust von nur 5 bis 10 Prozent des Körpergewichts Blutzucker, Blutdruck und Blutfette deutlich — ein weit besseres Ziel als jede einzelne Zahl auf der Anzeige. Lohnenswert ist eine moderate, dauerhafte Veränderung, nicht eine dramatische Zahl.",
+      a: "Bei Erwachsenen mit Übergewicht oder Adipositas verbessert ein dauerhafter Verlust von nur 5 bis 10 Prozent des Körpergewichts Blutzucker, Blutdruck und Blutfette deutlich, ein weit besseres Ziel als jede einzelne Zahl auf der Anzeige. Lohnenswert ist eine moderate, dauerhafte Veränderung, nicht eine dramatische Zahl.",
     },
   ],
   "tracking-mood": [
     {
       q: "Was bringt es, meine Stimmung zu verfolgen?",
-      a: "Ein Eintrag ist eine Meinung; ein paar hundert Einträge sind ein Trend, und ein Trend ist Daten. Über Wochen konsequent protokolliert bringt eine einfache Stimmungsskala Muster ans Licht, die kein einzelner Tag verrät — ein langsames Abdriften über eine belastende Phase etwa, den verlässlichen Aufschwung nach Bewegung oder ein Tief, das in einem vorhersehbaren monatlichen Rhythmus eintrifft.",
+      a: "Ein Eintrag ist eine Meinung; ein paar hundert Einträge sind ein Trend, und ein Trend ist Daten. Über Wochen konsequent protokolliert bringt eine einfache Stimmungsskala Muster ans Licht, die kein einzelner Tag verrät: ein langsames Abdriften über eine belastende Phase etwa, den verlässlichen Aufschwung nach Bewegung oder ein Tief, das in einem vorhersehbaren monatlichen Rhythmus eintrifft.",
     },
     {
       q: "Wie sollte ich meine Stimmung festhalten, damit es nützlich ist?",
-      a: "Konsistenz ist die nützlichste Gewohnheit: gleiche Skala, gleiche Tageszeit, jeden Tag. Selbsteinschätzung reagiert empfindlich auf Tageszeit, jüngste Ereignisse und darauf, wie du geschlafen hast — eine einmalige Messung ist also verrauscht. Auf dieselbe Weise gemessen mittelt sich das Schwanken von Tag zu Tag heraus und die zugrunde liegende Richtung wird lesbar.",
+      a: "Konsistenz ist die nützlichste Gewohnheit: gleiche Skala, gleiche Tageszeit, jeden Tag. Selbsteinschätzung reagiert empfindlich auf Tageszeit, jüngste Ereignisse und darauf, wie du geschlafen hast: eine einmalige Messung ist also verrauscht. Auf dieselbe Weise gemessen mittelt sich das Schwanken von Tag zu Tag heraus und die zugrunde liegende Richtung wird lesbar.",
     },
     {
       q: "Was ist ein besorgniserregender Wert in einem Stimmungsfragebogen?",
-      a: "Auf den validierten Screenings deutet ein WHO-5 von 50 Prozent oder darunter auf schlechtes Wohlbefinden hin, und eine PHQ-9- oder GAD-7-Gesamtpunktzahl von 10 oder darüber ist die übliche Handlungsschwelle. Das sind gut etablierte, übereinstimmende Screenings — ein positives Ergebnis ist aber ein Anlass, mit einer Fachperson zu sprechen, keine Diagnose, die du zu Hause stellen kannst.",
+      a: "Auf den validierten Screenings deutet ein WHO-5 von 50 Prozent oder darunter auf schlechtes Wohlbefinden hin, und eine PHQ-9- oder GAD-7-Gesamtpunktzahl von 10 oder darüber ist die übliche Handlungsschwelle. Das sind gut etablierte, übereinstimmende Screenings: ein positives Ergebnis ist aber ein Anlass, mit einer Fachperson zu sprechen, keine Diagnose, die du zu Hause stellen kannst.",
     },
     {
       q: "Wann sollte mich eine gedrückte Stimmung dazu bringen, Hilfe zu suchen?",
@@ -236,7 +236,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "the-cycle-as-a-vital-sign": [
     {
       q: "Warum gilt der Menstruationszyklus als Vitalzeichen?",
-      a: "Fachgesellschaften bitten Behandelnde, den Zyklus so zu behandeln wie Puls, Blutdruck und Temperatur, weil er ein wiederkehrender Rhythmus ist, der stabil bleibt, wenn alles in Ordnung ist — eine Verschiebung darin trägt also Information. Zykluslänge und Regelmäßigkeit sind ein zugänglicher Einblick in die reproduktive und allgemeine Gesundheit.",
+      a: "Fachgesellschaften bitten Behandelnde, den Zyklus so zu behandeln wie Puls, Blutdruck und Temperatur, weil er ein wiederkehrender Rhythmus ist, der stabil bleibt, wenn alles in Ordnung ist, eine Verschiebung darin trägt also Information. Zykluslänge und Regelmäßigkeit sind ein zugänglicher Einblick in die reproduktive und allgemeine Gesundheit.",
     },
     {
       q: "Was ist eine normale Zykluslänge?",
@@ -258,21 +258,21 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Woher kennt meine Uhr meine Schlafphasen?",
-      a: "Sie sieht dein Gehirn nicht. Sie leitet den Schlaf daraus ab, wie wenig du dich bewegst, oft kombiniert mit Herzfrequenz und ihrer Schlag-zu-Schlag-Schwankung, und teilt die Nacht dann in Leicht-, Tief- und REM-Schlaf ein. Gegen den klinischen Laborstandard sind Geräte recht gut bei schlafend-oder-wach und deutlich schwächer bei der Frage, welche Phase — lies Schlafenszeit und Gesamtdauer also mit Zuversicht und behandle die farbigen Phasen als Schätzung.",
+      a: "Sie sieht dein Gehirn nicht. Sie leitet den Schlaf daraus ab, wie wenig du dich bewegst, oft kombiniert mit Herzfrequenz und ihrer Schlag-zu-Schlag-Schwankung, und teilt die Nacht dann in Leicht-, Tief- und REM-Schlaf ein. Gegen den klinischen Laborstandard sind Geräte recht gut bei schlafend-oder-wach und deutlich schwächer bei der Frage, welche Phase: lies Schlafenszeit und Gesamtdauer also mit Zuversicht und behandle die farbigen Phasen als Schätzung.",
     },
     {
       q: "Sind Wearable-Messwerte genau?",
-      a: "Das meiste, was ein Wearable dir zeigt, ist eine Schätzung, keine Labormessung. Optische Herzfrequenz, abgeleitete Schlafphasen, SpO2 am Handgelenk und jeder Erholungs- oder Bereitschaftswert sind Modelle, gebaut auf wenigen echten Signalen — genau genug, um Veränderungen über die Zeit zu zeigen, aber selten präzise genug, um einen einzelnen Wert als Tatsache zu behandeln. Lies sie relativ, nicht absolut.",
+      a: "Das meiste, was ein Wearable dir zeigt, ist eine Schätzung, keine Labormessung. Optische Herzfrequenz, abgeleitete Schlafphasen, SpO2 am Handgelenk und jeder Erholungs- oder Bereitschaftswert sind Modelle, gebaut auf wenigen echten Signalen: genau genug, um Veränderungen über die Zeit zu zeigen, aber selten präzise genug, um einen einzelnen Wert als Tatsache zu behandeln. Lies sie relativ, nicht absolut.",
     },
     {
       q: "Was messen Erholungs- und Bereitschaftswerte eigentlich?",
-      a: "Gemessen werden sie überhaupt nicht; es sind proprietäre Modelle, die rohe Sensordaten — typischerweise nächtliche HRV, Ruheherzfrequenz und Schlaf — mit deinem Alter, Gewicht und Verlauf vermischen, um eine einzelne Zahl zu erzeugen. Sie haben keinen klinischen Referenzbereich und sind über Geräte hinweg nicht standardisiert; lies sie also als täglichen Anhaltspunkt, nicht als klinische Messung.",
+      a: "Gemessen werden sie überhaupt nicht; es sind proprietäre Modelle, die rohe Sensordaten (typischerweise nächtliche HRV, Ruheherzfrequenz und Schlaf) mit deinem Alter, Gewicht und Verlauf vermischen, um eine einzelne Zahl zu erzeugen. Sie haben keinen klinischen Referenzbereich und sind über Geräte hinweg nicht standardisiert; lies sie also als täglichen Anhaltspunkt, nicht als klinische Messung.",
     },
   ],
   "reading-your-trends": [
     {
       q: "Warum ist meine eigene Ausgangslinie besser als der Normbereich?",
-      a: "Ein Referenzbereich ist gebaut, um den kleinen Anteil von Menschen zu kennzeichnen, die weit außerhalb der typischen Streuung liegen; er war nie dafür gedacht, dir zu sagen, ob heute ein guter Tag ist. Weil die Unterschiede zwischen Menschen groß sind, sieht eine Ruheherzfrequenz von 58 gegenüber dem Lehrbuchbereich unauffällig aus, ist aber ein klarer Anstieg um sechs Schläge, wenn deine Ausgangslinie 52 beträgt — eine Veränderung, die der Bevölkerungsbereich völlig verbirgt.",
+      a: "Ein Referenzbereich ist gebaut, um den kleinen Anteil von Menschen zu kennzeichnen, die weit außerhalb der typischen Streuung liegen; er war nie dafür gedacht, dir zu sagen, ob heute ein guter Tag ist. Weil die Unterschiede zwischen Menschen groß sind, sieht eine Ruheherzfrequenz von 58 gegenüber dem Lehrbuchbereich unauffällig aus, ist aber ein klarer Anstieg um sechs Schläge, wenn deine Ausgangslinie 52 beträgt: eine Veränderung, die der Bevölkerungsbereich völlig verbirgt.",
     },
     {
       q: "Wie unterscheide ich ein echtes Signal von zufälligem Rauschen?",
@@ -290,11 +290,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "steps-and-movement": [
     {
       q: "Woher kommt das Ziel von 10.000 Schritten?",
-      a: "Ein Forschungsergebnis war es nie. Es geht auf einen japanischen Schrittzähler zurück, der um die Olympischen Spiele 1964 in Tokio vermarktet wurde und dessen Name Zehntausend-Schritte-Messer bedeutete — teils gewählt, weil das Schriftzeichen für 10.000 einem gehenden Menschen ähnelt, teils weil es eine einprägsame runde Zahl war, um ein Gerät zu verkaufen. Behandle es als Folklore, nicht als Leitlinie.",
+      a: "Ein Forschungsergebnis war es nie. Es geht auf einen japanischen Schrittzähler zurück, der um die Olympischen Spiele 1964 in Tokio vermarktet wurde und dessen Name Zehntausend-Schritte-Messer bedeutete: teils gewählt, weil das Schriftzeichen für 10.000 einem gehenden Menschen ähnelt, teils weil es eine einprägsame runde Zahl war, um ein Gerät zu verkaufen. Behandle es als Folklore, nicht als Leitlinie.",
     },
     {
       q: "Wie viele Schritte am Tag brauche ich tatsächlich?",
-      a: "Der größte Teil des Sterblichkeitsnutzens wird deutlich unter 10.000 erreicht. Studien zeigen sinkende Sterberaten mit steigenden Schritten, wobei die Kurve irgendwo bei 6.000 bis 8.000 Schritten am Tag für ältere Erwachsene und 8.000 bis 10.000 für jüngere abflacht. Die Kurve flacht ab, sie kehrt sich nicht um — mehr zu gehen ist also kein Problem, es bringt nur pro Schritt weniger.",
+      a: "Der größte Teil des Sterblichkeitsnutzens wird deutlich unter 10.000 erreicht. Studien zeigen sinkende Sterberaten mit steigenden Schritten, wobei die Kurve irgendwo bei 6.000 bis 8.000 Schritten am Tag für ältere Erwachsene und 8.000 bis 10.000 für jüngere abflacht. Die Kurve flacht ab, sie kehrt sich nicht um: mehr zu gehen ist also kein Problem, es bringt nur pro Schritt weniger.",
     },
     {
       q: "Ist es besser, auf einmal zu gehen oder über den Tag verteilt?",
@@ -312,7 +312,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Wirkt sich Nachmittagskaffee wirklich auf meinen Schlaf aus?",
-      a: "Oft stärker, als du es spürst. Die Halbwertszeit von Koffein liegt üblicherweise bei etwa fünf Stunden — eine nachmittägliche Tasse hat zur Schlafenszeit also noch die Hälfte ihrer Dosis im Umlauf. In einer kontrollierten Studie reduzierte eine Dosis entsprechend einem starken Kaffee, sechs Stunden vor dem Zubettgehen eingenommen, die Gesamtschlafzeit messbar, obwohl die Teilnehmenden die Störung unterschätzten.",
+      a: "Oft stärker, als du es spürst. Die Halbwertszeit von Koffein liegt üblicherweise bei etwa fünf Stunden: eine nachmittägliche Tasse hat zur Schlafenszeit also noch die Hälfte ihrer Dosis im Umlauf. In einer kontrollierten Studie reduzierte eine Dosis entsprechend einem starken Kaffee, sechs Stunden vor dem Zubettgehen eingenommen, die Gesamtschlafzeit messbar, obwohl die Teilnehmenden die Störung unterschätzten.",
     },
     {
       q: "Warum ist meine HRV niedrig und meine Herzfrequenz hoch nach dem Trinken?",
@@ -320,7 +320,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Heißt das, ich sollte Koffein und Alkohol aufgeben?",
-      a: "Nicht unbedingt. Der Wert liegt in der Zuordnung, nicht im Verzicht. Beobachtest du deine eigenen Daten, siehst du, wie spät zu spät für Koffein ist, bevor dein Schlaf leidet, und wie viel Alkohol es braucht, bis deine nächtliche Herzfrequenz steigt — sodass du aufhörst, einen vorhersehbaren, vorübergehenden Einbruch mit einem Zeichen zu verwechseln, dass etwas nicht stimmt.",
+      a: "Nicht unbedingt. Der Wert liegt in der Zuordnung, nicht im Verzicht. Beobachtest du deine eigenen Daten, siehst du, wie spät zu spät für Koffein ist, bevor dein Schlaf leidet, und wie viel Alkohol es braucht, bis deine nächtliche Herzfrequenz steigt: sodass du aufhörst, einen vorhersehbaren, vorübergehenden Einbruch mit einem Zeichen zu verwechseln, dass etwas nicht stimmt.",
     },
   ],
   "hydration-and-your-body": [
@@ -334,7 +334,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Warum erhöht Flüssigkeitsmangel meine Herzfrequenz?",
-      a: "Wenn du so viel Flüssigkeit verlierst, dass das Blutvolumen fällt, gleicht das Herz aus, indem es schneller schlägt, um den Kreislauf stabil zu halten — Flüssigkeitsmangel schiebt die Ruhe- und Belastungsherzfrequenz also nach oben. Schon milde Defizite von ein bis zwei Prozent der Körpermasse reichen, um die Stimmung zu trüben, das Anstrengungsempfinden zu erhöhen und die Konzentration zu beeinträchtigen.",
+      a: "Wenn du so viel Flüssigkeit verlierst, dass das Blutvolumen fällt, gleicht das Herz aus, indem es schneller schlägt, um den Kreislauf stabil zu halten, Flüssigkeitsmangel schiebt die Ruhe- und Belastungsherzfrequenz also nach oben. Schon milde Defizite von ein bis zwei Prozent der Körpermasse reichen, um die Stimmung zu trüben, das Anstrengungsempfinden zu erhöhen und die Konzentration zu beeinträchtigen.",
     },
     {
       q: "Kann man zu viel Wasser trinken?",
@@ -348,11 +348,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Was ist der Unterschied zwischen akutem und chronischem Stress?",
-      a: "Akute Stressoren wie ein hartes Training oder eine Deadline verschieben die Werte, und nach einer oder zwei Nächten echter Ruhe kehrt alles zur Ausgangslinie zurück; diese Rückkehr ist der Sinn. Bedenklich wird es, wenn die Rückkehr ausbleibt und der Körper die kumulative Last der allostatischen Belastung trägt — in den Daten ablesbar als eine Ausgangslinie, die sich still verschoben hat und verschoben geblieben ist.",
+      a: "Akute Stressoren wie ein hartes Training oder eine Deadline verschieben die Werte, und nach einer oder zwei Nächten echter Ruhe kehrt alles zur Ausgangslinie zurück; diese Rückkehr ist der Sinn. Bedenklich wird es, wenn die Rückkehr ausbleibt und der Körper die kumulative Last der allostatischen Belastung trägt, in den Daten ablesbar als eine Ausgangslinie, die sich still verschoben hat und verschoben geblieben ist.",
     },
     {
       q: "Ist Erholung einfach die Abwesenheit von Stress?",
-      a: "Nein. Erholung ist ein aktiver parasympathischer Prozess: die vagale Bremse greift wieder, die Herzfrequenz fällt und der Tiefschlaf leistet die Reparaturarbeit, weshalb sie sich als positives Signal zeigt, nicht als bloßes Verstummen der Zahlen. Das heißt, sie lässt sich unterstützen, nicht nur abwarten — durch geschützten regelmäßigen Schlaf, leichte aerobe Bewegung und Tageslicht.",
+      a: "Nein. Erholung ist ein aktiver parasympathischer Prozess: die vagale Bremse greift wieder, die Herzfrequenz fällt und der Tiefschlaf leistet die Reparaturarbeit, weshalb sie sich als positives Signal zeigt, nicht als bloßes Verstummen der Zahlen. Das heißt, sie lässt sich unterstützen, nicht nur abwarten: durch geschützten regelmäßigen Schlaf, leichte aerobe Bewegung und Tageslicht.",
     },
     {
       q: "Wann sollte ich anhaltenden Stress ernst nehmen?",
@@ -362,7 +362,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "screening-not-diagnosis": [
     {
       q: "Ist ein hoher PHQ-9- oder GAD-7-Wert eine Diagnose?",
-      a: "Nein. Das sind Screening-Instrumente, keine diagnostischen Tests. Ein Wert, der seine Schwelle überschreitet, bedeutet, dass der Screen positiv ist und ein genaueres Gespräch angebracht ist, nicht dass eine Erkrankung bestätigt wäre. Selbst bei einem PHQ-9-Grenzwert von 10 wird etwa eine von acht Personen, die positiv screenen, bei genauerer Beurteilung keine schwere Depression haben — deshalb ist ein positives Ergebnis ein Anlass, mit einer Fachperson zu sprechen, und kein Urteil, das du selbst fällst.",
+      a: "Nein. Das sind Screening-Instrumente, keine diagnostischen Tests. Ein Wert, der seine Schwelle überschreitet, bedeutet, dass der Screen positiv ist und ein genaueres Gespräch angebracht ist, nicht dass eine Erkrankung bestätigt wäre. Selbst bei einem PHQ-9-Grenzwert von 10 wird etwa eine von acht Personen, die positiv screenen, bei genauerer Beurteilung keine schwere Depression haben: deshalb ist ein positives Ergebnis ein Anlass, mit einer Fachperson zu sprechen, und kein Urteil, das du selbst fällst.",
     },
     {
       q: "Welcher Wert auf dem PHQ-9 oder GAD-7 sollte zum Handeln anstoßen?",
@@ -374,7 +374,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Was ist das PHQ-9-Item zur Selbstverletzung, und was sollte ich tun?",
-      a: "Die neunte PHQ-9-Frage fragt direkt nach Gedanken, lieber tot zu sein oder sich selbst zu schaden, und sie wird für sich allein gelesen, sofort, unabhängig von der Gesamtpunktzahl — ein niedriger Gesamtwert hebt sie niemals auf. Jeder solche Gedanke, auch ein gelegentlicher, ist für sich allein ein Grund, dich jetzt sofort zu melden: Kontaktiere umgehend deine örtliche Notrufnummer oder einen Krisendienst. Diese Gefühle sind behandelbar, und Hilfe ist verfügbar.",
+      a: "Die neunte PHQ-9-Frage fragt direkt nach Gedanken, lieber tot zu sein oder sich selbst zu schaden, und sie wird für sich allein gelesen, sofort, unabhängig von der Gesamtpunktzahl, ein niedriger Gesamtwert hebt sie niemals auf. Jeder solche Gedanke, auch ein gelegentlicher, ist für sich allein ein Grund, dich jetzt sofort zu melden: Kontaktiere umgehend deine örtliche Notrufnummer oder einen Krisendienst. Diese Gefühle sind behandelbar, und Hilfe ist verfügbar.",
     },
   ],
   "longevity-labs-explained": [
@@ -392,7 +392,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Sollte ich meine Laborergebnisse selbst deuten?",
-      a: "Nein. Diese Marker wirken zusammen, die Leitlinienbänder sind sich an den Rändern uneinig, und ein einzelner Wert sitzt in einem Band aus biologischem und analytischem Rauschen — der ehrliche Test für eine echte Veränderung ist also der Reference Change Value über wiederholte Tests, nicht ob ein Ergebnis eine Schwelle überschritten hat. Ein Panel wird als Ganzes gedeutet, gegen dein persönliches Risiko und deine Vorgeschichte, von der behandelnden Person, die es angefordert hat. Behandle einen Wert außerhalb des Bereichs als Anlass, eine Frage zu stellen.",
+      a: "Nein. Diese Marker wirken zusammen, die Leitlinienbänder sind sich an den Rändern uneinig, und ein einzelner Wert sitzt in einem Band aus biologischem und analytischem Rauschen, der ehrliche Test für eine echte Veränderung ist also der Reference Change Value über wiederholte Tests, nicht ob ein Ergebnis eine Schwelle überschritten hat. Ein Panel wird als Ganzes gedeutet, gegen dein persönliches Risiko und deine Vorgeschichte, von der behandelnden Person, die es angefordert hat. Behandle einen Wert außerhalb des Bereichs als Anlass, eine Frage zu stellen.",
     },
   ],
   "waist-and-central-fat": [
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Ist ein niedrigerer Blutsauerstoffwert in der Höhe normal?",
-      a: "Ja. Weiter oben enthält die Luft denselben Sauerstoffanteil bei geringerem Druck, jeder Atemzug liefert also weniger und der Blutsauerstoff fällt — etwa 90 Prozent können bei rund 2.500 m völlig normal sein —, während Atemfrequenz und Herzfrequenz zum Ausgleich steigen. Über ein paar Tage pendelt die Akklimatisierung die Zahlen teilweise ein. Ein sich verschlimmernder Kopfschmerz mit Übelkeit, Atemnot in Ruhe oder Verwirrtheit ist etwas anderes: Das sind Warnzeichen der Höhenkrankheit und ein Grund abzusteigen.",
+      a: "Ja. Weiter oben enthält die Luft denselben Sauerstoffanteil bei geringerem Druck, jeder Atemzug liefert also weniger und der Blutsauerstoff fällt (etwa 90 Prozent können bei rund 2.500 m völlig normal sein), während Atemfrequenz und Herzfrequenz zum Ausgleich steigen. Über ein paar Tage pendelt die Akklimatisierung die Zahlen teilweise ein. Ein sich verschlimmernder Kopfschmerz mit Übelkeit, Atemnot in Ruhe oder Verwirrtheit ist etwas anderes: Das sind Warnzeichen der Höhenkrankheit und ein Grund abzusteigen.",
     },
     {
       q: "Kann die Luftqualität meine Gesundheitswerte beeinflussen?",
@@ -446,17 +446,17 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Wie sollte ich meine Daten lesen, wenn sich die Umgebung ändert?",
-      a: "Protokolliere den Kontext — eine Hitzewelle, eine Reise in die Höhe, einen rauchigen oder smogigen Tag — genauso, wie du ein spätes Abendessen oder ein hartes Training protokollieren würdest, sodass ein einzelner umweltbedingter Wert nicht mit einem sich entwickelnden Problem verwechselt wird. Das Signal, dem Beachtung gebührt, ist eine anhaltende Verschiebung, die bestehen bleibt, sobald die Bedingungen wieder normal sind. Hitzeerkrankung und Höhenkrankheit sind allerdings Notfälle, auf die du danach reagierst, wie du dich fühlst, nicht nach einem Wearable.",
+      a: "Protokolliere den Kontext (eine Hitzewelle, eine Reise in die Höhe, einen rauchigen oder smogigen Tag) genauso, wie du ein spätes Abendessen oder ein hartes Training protokollieren würdest, sodass ein einzelner umweltbedingter Wert nicht mit einem sich entwickelnden Problem verwechselt wird. Das Signal, dem Beachtung gebührt, ist eine anhaltende Verschiebung, die bestehen bleibt, sobald die Bedingungen wieder normal sind. Hitzeerkrankung und Höhenkrankheit sind allerdings Notfälle, auf die du danach reagierst, wie du dich fühlst, nicht nach einem Wearable.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "Was zeigt eine Tages-Herzfrequenzkurve, das eine einzelne Ruhezahl nicht zeigt?",
-      a: "Sie zeigt, wie sich dein Herz verhält, nicht nur, wie tief es im Leerlauf schlagen kann. Die Herzfrequenz folgt einem Tagesrhythmus – am tiefsten im Tiefschlaf, ansteigend vor dem Aufwachen, höher und schwankender über den aktiven Tag –, mit Bewegung, Mahlzeiten, Koffein und Stress obendrauf. Die ganze Kurve zu sehen ist das, was dir erlaubt, eine Frequenz, die oben ist, weil du die Treppe gestiegen bist, von einer zu unterscheiden, die oben ist, während du still sitzt.",
+      a: "Sie zeigt, wie sich dein Herz verhält, nicht nur, wie tief es im Leerlauf schlagen kann. Die Herzfrequenz folgt einem Tagesrhythmus (am tiefsten im Tiefschlaf, ansteigend vor dem Aufwachen, höher und schwankender über den aktiven Tag), mit Bewegung, Mahlzeiten, Koffein und Stress obendrauf. Die ganze Kurve zu sehen ist das, was dir erlaubt, eine Frequenz, die oben ist, weil du die Treppe gestiegen bist, von einer zu unterscheiden, die oben ist, während du still sitzt.",
     },
     {
       q: "Was bedeutet „erhöht in Ruhe“ eigentlich?",
-      a: "Es bedeutet, dass deine Herzfrequenz über deinem üblichen Ruheboden liegt, während du still bist und dich nicht anstrengst. Ein kurzer Anstieg nach Aktivität, Koffein oder Stress ist normal. Information trägt ein Ruheboden, der einen Tag oder länger mehrere Schläge über deiner eigenen Zwei- bis Vier-Wochen-Grundlinie bleibt – was Krankheit, Belastung oder schlechten Schlaf melden kann und sich am klarsten liest, wenn zugleich die Herzfrequenzvariabilität fällt und der Schlaf leidet.",
+      a: "Es bedeutet, dass deine Herzfrequenz über deinem üblichen Ruheboden liegt, während du still bist und dich nicht anstrengst. Ein kurzer Anstieg nach Aktivität, Koffein oder Stress ist normal. Information trägt ein Ruheboden, der einen Tag oder länger mehrere Schläge über deiner eigenen Zwei- bis Vier-Wochen-Grundlinie bleibt, was Krankheit, Belastung oder schlechten Schlaf melden kann und sich am klarsten liest, wenn zugleich die Herzfrequenzvariabilität fällt und der Schlaf leidet.",
     },
     {
       q: "Ist eine einzelne hohe Phase auf der Kurve ein Grund zur Sorge?",
@@ -464,13 +464,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kann die Tageskurve ein Herzproblem diagnostizieren?",
-      a: "Nein. Sie ist eine Wellness-Ansicht. Sie kann zeigen, dass dein Herz schnell oder ungewöhnlich schlägt, aber nicht warum. Ein unregelmäßiger Puls oder eine Ruhefrequenz, die mit Atemnot, Brustbeschwerden, Schwindel oder Ohnmacht hoch bleibt, ist ein Anlass, eine Ärztin aufzusuchen – und nur ein EKG kann ein Rhythmusproblem bestätigen.",
+      a: "Nein. Sie ist eine Wellness-Ansicht. Sie kann zeigen, dass dein Herz schnell oder ungewöhnlich schlägt, aber nicht warum. Ein unregelmäßiger Puls oder eine Ruhefrequenz, die mit Atemnot, Brustbeschwerden, Schwindel oder Ohnmacht hoch bleibt, ist ein Anlass, eine Ärztin aufzusuchen, und nur ein EKG kann ein Rhythmusproblem bestätigen.",
     },
   ],
   "heart-rate-recovery": [
     {
       q: "Was ist die Herzfrequenz-Erholung?",
-      a: "Sie ist, wie schnell deine Herzfrequenz fällt, nachdem du mit dem Training aufhörst, meist angegeben als Zahl der Schläge, um die sie in der ersten Minute sinkt. Dieser Fall in der ersten Minute wird hauptsächlich von deinem parasympathischen Nervensystem angetrieben – der vagalen „Bremse“ –, die wieder einschaltet. Ein schnellerer Abfall geht tendenziell mit besserer kardiovaskulärer Fitness einher; ein träger heißt, dass der Körper hochgefahren bleibt, nachdem die Arbeit getan ist.",
+      a: "Sie ist, wie schnell deine Herzfrequenz fällt, nachdem du mit dem Training aufhörst, meist angegeben als Zahl der Schläge, um die sie in der ersten Minute sinkt. Dieser Fall in der ersten Minute wird hauptsächlich von deinem parasympathischen Nervensystem angetrieben (der vagalen „Bremse“), die wieder einschaltet. Ein schnellerer Abfall geht tendenziell mit besserer kardiovaskulärer Fitness einher; ein träger heißt, dass der Körper hochgefahren bleibt, nachdem die Arbeit getan ist.",
     },
     {
       q: "Was ist ein guter Wert für die Herzfrequenz-Erholung?",
@@ -482,13 +482,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Ist die Herzfrequenz-Erholung nicht dasselbe wie die Herzfrequenzreserve?",
-      a: "Nein – sie klingen nur ähnlich. Die Herzfrequenz-Erholung ist der hier beschriebene Abfall nach der Belastung. Die Herzfrequenzreserve ist der Abstand zwischen deiner Ruhe- und deiner Maximalfrequenz, mit dem Trainingszonen festgelegt werden. Sie messen Verschiedenes.",
+      a: "Nein, sie klingen nur ähnlich. Die Herzfrequenz-Erholung ist der hier beschriebene Abfall nach der Belastung. Die Herzfrequenzreserve ist der Abstand zwischen deiner Ruhe- und deiner Maximalfrequenz, mit dem Trainingszonen festgelegt werden. Sie messen Verschiedenes.",
     },
   ],
   "wrist-temperature-at-night": [
     {
       q: "Ist der Temperaturwert meines Wearables meine tatsächliche Körpertemperatur?",
-      a: "Nein. Es ist eine Hautmessung am Handgelenk, gemeldet als Abweichung von deiner eigenen Mehrnächte-Grundlinie statt als absolutes Grad. Die periphere Hauttemperatur läuft kühler und schwankt stärker als die Kerntemperatur, geformt von Durchblutung, Raum und Bettzeug. Es gibt keinen maßgeblichen klinischen Referenzbereich für eine Handgelenksabweichung – das „normale“ Band, das ein Gerät zieht, ist vom Hersteller definiert und ist nur ein relativer Hinweis.",
+      a: "Nein. Es ist eine Hautmessung am Handgelenk, gemeldet als Abweichung von deiner eigenen Mehrnächte-Grundlinie statt als absolutes Grad. Die periphere Hauttemperatur läuft kühler und schwankt stärker als die Kerntemperatur, geformt von Durchblutung, Raum und Bettzeug. Es gibt keinen maßgeblichen klinischen Referenzbereich für eine Handgelenksabweichung, das „normale“ Band, das ein Gerät zieht, ist vom Hersteller definiert und ist nur ein relativer Hinweis.",
     },
     {
       q: "Warum messen Geräte die Temperatur über Nacht?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kann ein Handgelenkstemperatur-Trend mir sagen, dass ich Fieber habe?",
-      a: "Nein. Er kann kein Fieber bestätigen, das gegen eine gemessene Temperatur definiert ist – oral 38,0 °C (100,4 °F) oder darüber – und ein Thermometer braucht. Eine Geräteabweichung, die hoch aussieht, ist ein Grund, eine echte Messung vorzunehmen, kein Ersatz dafür. Er kann dir auch nicht sagen, warum eine Nacht warm war: Krankheit, ein stickiges Zimmer, Alkohol und eine späte Einheit lesen sich am Handgelenk fast gleich.",
+      a: "Nein. Er kann kein Fieber bestätigen, das gegen eine gemessene Temperatur definiert ist: oral 38,0 °C (100,4 °F) oder darüber, und ein Thermometer braucht. Eine Geräteabweichung, die hoch aussieht, ist ein Grund, eine echte Messung vorzunehmen, kein Ersatz dafür. Er kann dir auch nicht sagen, warum eine Nacht warm war: Krankheit, ein stickiges Zimmer, Alkohol und eine späte Einheit lesen sich am Handgelenk fast gleich.",
     },
     {
       q: "Was kann der Trend nützlich zeigen?",

@@ -14,13 +14,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy wskaźniki zdrowotne z urządzeń noszonych zastępują wizytę u lekarza?",
-      a: "Nie. Tętno spoczynkowe, HRV, oceny snu i cała reszta to wskazówki o twoim samopoczuciu — przydatne, by wychwycić zmianę i zadać lekarzowi lepsze pytania, ale nigdy nie diagnoza. Alert z urządzenia, choćby sygnał nieregularnego rytmu, to powód, żeby się zbadać, a nie gotowy wynik. O wszystkim, co cię niepokoi, porozmawiaj z lekarzem.",
+      a: "Nie. Tętno spoczynkowe, HRV, oceny snu i cała reszta to wskazówki o twoim samopoczuciu: przydatne, by wychwycić zmianę i zadać lekarzowi lepsze pytania, ale nigdy nie diagnoza. Alert z urządzenia, choćby sygnał nieregularnego rytmu, to powód, żeby się zbadać, a nie gotowy wynik. O wszystkim, co cię niepokoi, porozmawiaj z lekarzem.",
     },
   ],
   "resting-heart-rate": [
     {
       q: "Jakie tętno spoczynkowe jest prawidłowe?",
-      a: "Klasyczny zakres dla dorosłych to 60 do 100 uderzeń na minutę, a osoby wytrenowane wytrzymałościowo często schodzą w przedział 40-60. Ten zakres wyznaczono z myślą o bezpieczeństwie klinicznym, a nie o optymalnym zdrowiu, a duże badania pokazują, że ryzyko rośnie dość równomiernie w miarę wzrostu tętna spoczynkowego — dlatego trend liczy się bardziej niż pojedynczy pomiar.",
+      a: "Klasyczny zakres dla dorosłych to 60 do 100 uderzeń na minutę, a osoby wytrenowane wytrzymałościowo często schodzą w przedział 40-60. Ten zakres wyznaczono z myślą o bezpieczeństwie klinicznym, a nie o optymalnym zdrowiu, a duże badania pokazują, że ryzyko rośnie dość równomiernie w miarę wzrostu tętna spoczynkowego: dlatego trend liczy się bardziej niż pojedynczy pomiar.",
     },
     {
       q: "Kiedy najlepiej mierzyć tętno spoczynkowe?",
@@ -28,29 +28,29 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Dlaczego moje tętno spoczynkowe nagle wzrosło na kilka dni?",
-      a: "Nagły, niewyjaśniony skok o kilka uderzeń, który trzyma się przez parę dni, to organizm po cichu daje znać, że coś się dzieje — często początek infekcji, niewyspanie nałożone na stres, odwodnienie, alkohol z poprzedniego wieczoru albo za dużo treningu i za mało regeneracji. Podnoszą je też kofeina, gorączka, upał, lęk i niektóre leki.",
+      a: "Nagły, niewyjaśniony skok o kilka uderzeń, który trzyma się przez parę dni, to organizm po cichu daje znać, że coś się dzieje, często początek infekcji, niewyspanie nałożone na stres, odwodnienie, alkohol z poprzedniego wieczoru albo za dużo treningu i za mało regeneracji. Podnoszą je też kofeina, gorączka, upał, lęk i niektóre leki.",
     },
     {
       q: "Kiedy powinienem martwić się o swoje tętno spoczynkowe?",
-      a: "Z lekarzem warto omówić tętno spoczynkowe, które bez wyraźnego powodu trzyma się powyżej 100, niskie tętno z zawrotami głowy, omdleniami lub dusznością, a także nawracające nieregularne tętno. Alert o nieregularnym rytmie z urządzenia noszonego to powód, żeby się zbadać, a nie diagnoza — tylko EKG może potwierdzić zaburzenie rytmu.",
+      a: "Z lekarzem warto omówić tętno spoczynkowe, które bez wyraźnego powodu trzyma się powyżej 100, niskie tętno z zawrotami głowy, omdleniami lub dusznością, a także nawracające nieregularne tętno. Alert o nieregularnym rytmie z urządzenia noszonego to powód, żeby się zbadać, a nie diagnoza, tylko EKG może potwierdzić zaburzenie rytmu.",
     },
   ],
   "heart-rate-variability": [
     {
       q: "Jakie HRV jest dobre?",
-      a: "Nie ma jednej dobrej wartości dla wszystkich. Różnice HRV między ludźmi są ogromne, więc twoja zdrowa linia bazowa może być jedną trzecią czyjejś — i obie są w porządku. HRV gwałtownie spada z wiekiem, zależy też od długości pomiaru i pozycji ciała, więc bezwzględne liczby nie przekładają się ani między ludźmi, ani między urządzeniami. Czytaj własny trend, a nie cudzy ranking.",
+      a: "Nie ma jednej dobrej wartości dla wszystkich. Różnice HRV między ludźmi są ogromne, więc twoja zdrowa linia bazowa może być jedną trzecią czyjejś, i obie są w porządku. HRV gwałtownie spada z wiekiem, zależy też od długości pomiaru i pozycji ciała, więc bezwzględne liczby nie przekładają się ani między ludźmi, ani między urządzeniami. Czytaj własny trend, a nie cudzy ranking.",
     },
     {
       q: "Dlaczego moje HRV tak bardzo zmienia się z nocy na noc?",
-      a: "HRV jest wyjątkowo czułe na warunki. Zmieniają je pozycja ciała, częstość oddechów, pora dnia, ostatni posiłek, kofeina, choroba, sen i ostry stres, a alkohol tłumi je tym mocniej, im więcej go wypijesz. Wahania z nocy na noc rzędu dziesięciu procent to norma i same w sobie nic nie znaczą — dlatego uczciwą miarą jest siedmiodniowa średnia krocząca.",
+      a: "HRV jest wyjątkowo czułe na warunki. Zmieniają je pozycja ciała, częstość oddechów, pora dnia, ostatni posiłek, kofeina, choroba, sen i ostry stres, a alkohol tłumi je tym mocniej, im więcej go wypijesz. Wahania z nocy na noc rzędu dziesięciu procent to norma i same w sobie nic nie znaczą: dlatego uczciwą miarą jest siedmiodniowa średnia krocząca.",
     },
     {
       q: "Dlaczego moje HRV jest niskie po wypiciu alkoholu?",
-      a: "Alkohol tłumi HRV tym mocniej, im więcej go wypijesz, a najsilniej w noc po spożyciu i następnego ranka — często wtedy, gdy tętno i ciśnienie krwi wciąż wyglądają zupełnie normalnie. Spadek po jednym wieczorze z drinkiem, późną kolacją czy ciężkim treningiem jest do przewidzenia i cofa się sam; zapisywanie takich oczywistych czynników zakłócających pozwala odróżnić go od istotnego, trwałego spadku.",
+      a: "Alkohol tłumi HRV tym mocniej, im więcej go wypijesz, a najsilniej w noc po spożyciu i następnego ranka, często wtedy, gdy tętno i ciśnienie krwi wciąż wyglądają zupełnie normalnie. Spadek po jednym wieczorze z drinkiem, późną kolacją czy ciężkim treningiem jest do przewidzenia i cofa się sam; zapisywanie takich oczywistych czynników zakłócających pozwala odróżnić go od istotnego, trwałego spadku.",
     },
     {
       q: "Kiedy niskie HRV naprawdę ma znaczenie?",
-      a: "Samo HRV jest zbyt zmienne, żeby na nim alarmować. Coś zaczyna oznaczać dopiero wtedy, gdy trwały spadek poniżej twojej osobistej linii bazowej zbiega się z rosnącym tętnem spoczynkowym i wyższą nocną częstością oddechów — to wtedy działa jak delikatne wczesne ostrzeżenie przed chorobą albo przemęczeniem. Spadkowy trend z objawami w rodzaju duszności czy kołatania serca, albo powtarzające się sygnały nieregularnego rytmu, to powód, żeby pójść do lekarza.",
+      a: "Samo HRV jest zbyt zmienne, żeby na nim alarmować. Coś zaczyna oznaczać dopiero wtedy, gdy trwały spadek poniżej twojej osobistej linii bazowej zbiega się z rosnącym tętnem spoczynkowym i wyższą nocną częstością oddechów, to wtedy działa jak delikatne wczesne ostrzeżenie przed chorobą albo przemęczeniem. Spadkowy trend z objawami w rodzaju duszności czy kołatania serca, albo powtarzające się sygnały nieregularnego rytmu, to powód, żeby pójść do lekarza.",
     },
   ],
   "reading-your-blood-pressure": [
@@ -60,29 +60,29 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Jakie ciśnienie krwi uznaje się za wysokie?",
-      a: "Obie główne grupy eksperckie zgadzają się, że nadciśnienie jako choroba zaczyna się od 140/90 zmierzonego w gabinecie. Różnią się tym, jak nazywają wartości poniżej tego progu: wytyczne amerykańskie nazywają 130 do 139 na 80 do 89 nadciśnieniem stopnia 1, a europejskie te same liczby — jedynie podwyższonym ciśnieniem. Ryzyko rośnie płynnie już od mniej więcej 115/75 w górę, bez wyraźnej granicy, poniżej której znikałoby zupełnie.",
+      a: "Obie główne grupy eksperckie zgadzają się, że nadciśnienie jako choroba zaczyna się od 140/90 zmierzonego w gabinecie. Różnią się tym, jak nazywają wartości poniżej tego progu: wytyczne amerykańskie nazywają 130 do 139 na 80 do 89 nadciśnieniem stopnia 1, a europejskie te same liczby, jedynie podwyższonym ciśnieniem. Ryzyko rośnie płynnie już od mniej więcej 115/75 w górę, bez wyraźnej granicy, poniżej której znikałoby zupełnie.",
     },
     {
       q: "Jak prawidłowo mierzyć ciśnienie krwi w domu?",
-      a: "Najpierw posiedź spokojnie pięć minut, z podpartymi plecami i stopami płasko na podłodze, z ramieniem opartym na wysokości serca i prawidłowo dobranym mankietem. Wcześniej odpuść sobie kofeinę, papierosa i rozmowę. Technika zmienia wynik bardziej niż niemal wszystko, co tego dnia dzieje się w twoim organizmie, a uznanym standardem są uśrednione pomiary z kilku dni poza gabinetem — przy czym o nadciśnieniu domowym mówimy od mniej więcej 135/85.",
+      a: "Najpierw posiedź spokojnie pięć minut, z podpartymi plecami i stopami płasko na podłodze, z ramieniem opartym na wysokości serca i prawidłowo dobranym mankietem. Wcześniej odpuść sobie kofeinę, papierosa i rozmowę. Technika zmienia wynik bardziej niż niemal wszystko, co tego dnia dzieje się w twoim organizmie, a uznanym standardem są uśrednione pomiary z kilku dni poza gabinetem, przy czym o nadciśnieniu domowym mówimy od mniej więcej 135/85.",
     },
     {
       q: "Kiedy wysoki odczyt ciśnienia krwi jest stanem nagłym?",
-      a: "Pojedynczy wysoki odczyt to jeszcze nie stan nagły — zmierz ponownie po minucie. Jeśli bez żadnych objawów wciąż wynosi 180/120 lub więcej, niezwłocznie skontaktuj się z lekarzem. Jeśli sięga 180/120 lub więcej i towarzyszy mu ból w klatce piersiowej, duszność, objaw neurologiczny lub zaburzenie widzenia albo silny ból głowy, potraktuj to jak stan nagły i wezwij pogotowie.",
+      a: "Pojedynczy wysoki odczyt to jeszcze nie stan nagły, zmierz ponownie po minucie. Jeśli bez żadnych objawów wciąż wynosi 180/120 lub więcej, niezwłocznie skontaktuj się z lekarzem. Jeśli sięga 180/120 lub więcej i towarzyszy mu ból w klatce piersiowej, duszność, objaw neurologiczny lub zaburzenie widzenia albo silny ból głowy, potraktuj to jak stan nagły i wezwij pogotowie.",
     },
   ],
   "your-ecg-recordings": [
     {
       q: "Co właściwie mierzy jednoodprowadzeniowe EKG?",
-      a: "Rejestruje jeden kanał aktywności elektrycznej serca — małą różnicę napięcia między dwoma punktami ciała — i kreśli go jako pasek rytmu. Kliniczne EKG używa dwunastu takich kanałów, by zobaczyć serce z dwunastu kątów; urządzenie noszone używa jednego, co wystarcza, by pokazać rytm i częstość, ale jest jednym widokiem zamiast pełnego obrazu.",
+      a: "Rejestruje jeden kanał aktywności elektrycznej serca (małą różnicę napięcia między dwoma punktami ciała) i kreśli go jako pasek rytmu. Kliniczne EKG używa dwunastu takich kanałów, by zobaczyć serce z dwunastu kątów; urządzenie noszone używa jednego, co wystarcza, by pokazać rytm i częstość, ale jest jednym widokiem zamiast pełnego obrazu.",
     },
     {
       q: "Czy EKG z zegarka może zdiagnozować migotanie przedsionków albo zawał?",
-      a: "Nie. Wynik migotania przedsionków to sygnał przesiewowy, nie potwierdzona diagnoza — wytyczne traktują 30-sekundowy pasek z jednego odprowadzenia jako powód, by poszukać formalnego EKG, a nie jego zamiennik. A jedno odprowadzenie w ogóle nie potrafi wykryć zawału, bo zmiany, które go sygnalizują, pojawiają się w odprowadzeniach, których zapis z nadgarstka nigdy nie uchwyci. Ból lub ucisk w klatce piersiowej to nagły przypadek, bez względu na to, co pokazuje urządzenie.",
+      a: "Nie. Wynik migotania przedsionków to sygnał przesiewowy, nie potwierdzona diagnoza: wytyczne traktują 30-sekundowy pasek z jednego odprowadzenia jako powód, by poszukać formalnego EKG, a nie jego zamiennik. A jedno odprowadzenie w ogóle nie potrafi wykryć zawału, bo zmiany, które go sygnalizują, pojawiają się w odprowadzeniach, których zapis z nadgarstka nigdy nie uchwyci. Ból lub ucisk w klatce piersiowej to nagły przypadek, bez względu na to, co pokazuje urządzenie.",
     },
     {
       q: "Czy HealthLog interpretuje moje EKG?",
-      a: "Nie. HealthLog pokazuje twój zaimportowany zapis na znajomej siatce EKG i wyświetla wynik wytworzony przez samo urządzenie rejestrujące, przeniesiony bez zmian. Nie czyta śladu, nie ocenia go ani nie proponuje własnej diagnozy — odczyt, który się liczy, należy do klinicysty.",
+      a: "Nie. HealthLog pokazuje twój zaimportowany zapis na znajomej siatce EKG i wyświetla wynik wytworzony przez samo urządzenie rejestrujące, przeniesiony bez zmian. Nie czyta śladu, nie ocenia go ani nie proponuje własnej diagnozy: odczyt, który się liczy, należy do klinicysty.",
     },
     {
       q: "Dlaczego moje EKG pokazuje „niejednoznaczny”?",
@@ -92,11 +92,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "sleep-consistency": [
     {
       q: "Ile godzin snu naprawdę potrzebują dorośli?",
-      a: "Krajowe wytyczne dają dorosłym w wieku 18 do 64 lat 7 do 9 godzin na dobę, a osobom starszym 7 do 8, z uzgodnioną dolną granicą: regularnie co najmniej 7 godzin. Zależność ma kształt litery U, a nie zasady „im więcej, tym lepiej” — ryzyko niosą zarówno sen nawykowo krótki, jak i nawykowo bardzo długi.",
+      a: "Krajowe wytyczne dają dorosłym w wieku 18 do 64 lat 7 do 9 godzin na dobę, a osobom starszym 7 do 8, z uzgodnioną dolną granicą: regularnie co najmniej 7 godzin. Zależność ma kształt litery U, a nie zasady „im więcej, tym lepiej”: ryzyko niosą zarówno sen nawykowo krótki, jak i nawykowo bardzo długi.",
     },
     {
       q: "Czy regularność snu jest ważniejsza niż jego długość?",
-      a: "Liczy się jedno i drugie, a pora bywa równie ważna co długość. W dużym badaniu regularność godzin snu przewidywała śmiertelność co najmniej tak mocno jak jego długość — nawet po uwzględnieniu liczby przespanych godzin. Dwie osoby mogą wypracować identyczną liczbę godzin, ale ta, która kładzie się o tej samej porze każdej nocy, wychodzi na tym wymiernie lepiej.",
+      a: "Liczy się jedno i drugie, a pora bywa równie ważna co długość. W dużym badaniu regularność godzin snu przewidywała śmiertelność co najmniej tak mocno jak jego długość, nawet po uwzględnieniu liczby przespanych godzin. Dwie osoby mogą wypracować identyczną liczbę godzin, ale ta, która kładzie się o tej samej porze każdej nocy, wychodzi na tym wymiernie lepiej.",
     },
     {
       q: "Czy mogę odespać utracony sen w weekend?",
@@ -104,7 +104,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy fazy snu głębokiego i REM z mojego trackera są dokładne?",
-      a: "Do podziału na fazy podchodź sceptycznie. Urządzenia konsumenckie rozdzielają sen na głęboki, REM i lekki tylko z umiarkowaną zgodnością ze standardem z laboratorium snu i zwykle zawyżają, ile naprawdę spałeś. Całkowity czas snu i godzina zaśnięcia są znacznie bardziej wiarygodne niż jakikolwiek odsetek snu głębokiego — fazy traktuj jako orientacyjny, osobisty trend.",
+      a: "Do podziału na fazy podchodź sceptycznie. Urządzenia konsumenckie rozdzielają sen na głęboki, REM i lekki tylko z umiarkowaną zgodnością ze standardem z laboratorium snu i zwykle zawyżają, ile naprawdę spałeś. Całkowity czas snu i godzina zaśnięcia są znacznie bardziej wiarygodne niż jakikolwiek odsetek snu głębokiego: fazy traktuj jako orientacyjny, osobisty trend.",
     },
   ],
   "respiratory-rate": [
@@ -114,11 +114,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Dlaczego częstość oddechów mierzy się w nocy, a nie w ciągu dnia?",
-      a: "Na jawie częstość oddechów to jedna z najbardziej zmiennych liczb, jakie wytwarza organizm; rozchwiewają ją mówienie, ruch, emocje, a nawet sama świadomość, że ktoś cię mierzy, więc pojedynczy pomiar w ciągu dnia jest prawie bez wartości. We śnie te wpływy zanikają, a twoja nocna częstość ustala się na zaskakująco równym poziomie — i właśnie dlatego prawdziwe odchylenie łatwo wychwycić.",
+      a: "Na jawie częstość oddechów to jedna z najbardziej zmiennych liczb, jakie wytwarza organizm; rozchwiewają ją mówienie, ruch, emocje, a nawet sama świadomość, że ktoś cię mierzy, więc pojedynczy pomiar w ciągu dnia jest prawie bez wartości. We śnie te wpływy zanikają, a twoja nocna częstość ustala się na zaskakująco równym poziomie, i właśnie dlatego prawdziwe odchylenie łatwo wychwycić.",
     },
     {
       q: "Co oznacza, jeśli moja nocna częstość oddechów wzrasta?",
-      a: "Trwały wzrost o jakieś trzy oddechy na minutę ponad twoją własną nocną liczbę może zwiastować, że coś się rozwija — często jeszcze zanim poczujesz się źle. To sygnał ogólny, typowy dla infekcji: mówi, że organizm pracuje ciężej, a nie co konkretnie szwankuje. Podbić go potrafią też zwykłe rzeczy, jak ciężki późny trening, alkohol czy gorące, duszne pomieszczenie.",
+      a: "Trwały wzrost o jakieś trzy oddechy na minutę ponad twoją własną nocną liczbę może zwiastować, że coś się rozwija, często jeszcze zanim poczujesz się źle. To sygnał ogólny, typowy dla infekcji: mówi, że organizm pracuje ciężej, a nie co konkretnie szwankuje. Podbić go potrafią też zwykłe rzeczy, jak ciężki późny trening, alkohol czy gorące, duszne pomieszczenie.",
     },
     {
       q: "Kiedy częstość oddechów jest stanem nagłym?",
@@ -128,7 +128,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "blood-oxygen-spo2": [
     {
       q: "Jaki jest prawidłowy poziom natlenienia krwi?",
-      a: "U zdrowego dorosłego oddychającego zwykłym powietrzem na poziomie morza SpO2 mieści się między 95 a 100 procent, a większość odczytów skupia się w przedziale 96 do 99. Dolna granica zależy od okoliczności: na dużej wysokości normą bywa około 90 procent, a osoby z przewlekłą chorobą płuc żyją z niższą osobistą linią bazową. Powyżej tego zakresu nie ma żadnej nagrody — wyżej nie znaczy lepiej.",
+      a: "U zdrowego dorosłego oddychającego zwykłym powietrzem na poziomie morza SpO2 mieści się między 95 a 100 procent, a większość odczytów skupia się w przedziale 96 do 99. Dolna granica zależy od okoliczności: na dużej wysokości normą bywa około 90 procent, a osoby z przewlekłą chorobą płuc żyją z niższą osobistą linią bazową. Powyżej tego zakresu nie ma żadnej nagrody: wyżej nie znaczy lepiej.",
     },
     {
       q: "Dlaczego mój odczyt SpO2 na nadgarstku jest niski?",
@@ -136,25 +136,25 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy mogę użyć SpO2 do wykrycia bezdechu sennego?",
-      a: "Powtarzające się nocne spadki natlenienia to jeden z elementów badania przesiewowego w kierunku bezdechu sennego, więc urządzenie, które je wyłapuje, może dać wczesną wskazówkę — ale nie diagnozę. Głośne chrapanie z zauważalnymi przerwami w oddychaniu albo sen, który nie daje wypoczynku, plus senność w ciągu dnia, warto omówić z lekarzem, żeby porządnie to ocenić.",
+      a: "Powtarzające się nocne spadki natlenienia to jeden z elementów badania przesiewowego w kierunku bezdechu sennego, więc urządzenie, które je wyłapuje, może dać wczesną wskazówkę, ale nie diagnozę. Głośne chrapanie z zauważalnymi przerwami w oddychaniu albo sen, który nie daje wypoczynku, plus senność w ciągu dnia, warto omówić z lekarzem, żeby porządnie to ocenić.",
     },
     {
       q: "Czy pulsoksymetry są mniej dokładne na ciemniejszej skórze?",
-      a: "Tak. U osób o ciemniejszej karnacji pulsoksymetry potrafią zawyżać rzeczywiste wysycenie tlenem — pokazują uspokajającą liczbę, choć faktyczne wysycenie jest niższe. Udokumentowano to w danych szpitalnych i poddano przeglądowi przez amerykańskie organy nadzoru. Normalnie wyglądający odczyt nigdy nie powinien brać góry nad dusznością, splątaniem ani zwykłym poczuciem, że coś jest nie tak.",
+      a: "Tak. U osób o ciemniejszej karnacji pulsoksymetry potrafią zawyżać rzeczywiste wysycenie tlenem: pokazują uspokajającą liczbę, choć faktyczne wysycenie jest niższe. Udokumentowano to w danych szpitalnych i poddano przeglądowi przez amerykańskie organy nadzoru. Normalnie wyglądający odczyt nigdy nie powinien brać góry nad dusznością, splątaniem ani zwykłym poczuciem, że coś jest nie tak.",
     },
   ],
   "body-temperature-baseline": [
     {
       q: "Czy 37 stopni Celsjusza to wciąż prawidłowa temperatura ciała?",
-      a: "To stara średnia, którą współczesne dane trochę obniżyły. Obszerny przegląd ustalił średnią populacyjną na 36,59 C, z prawidłowym zakresem pomiaru w jamie ustnej mniej więcej od 35,7 do 37,4 C — na tyle szerokim, że dwie zdrowe osoby mogą różnić się o prawie dwa stopnie. Odczyt 36,7 C mieści się dokładnie w normie, a nie poniżej niej.",
+      a: "To stara średnia, którą współczesne dane trochę obniżyły. Obszerny przegląd ustalił średnią populacyjną na 36,59 C, z prawidłowym zakresem pomiaru w jamie ustnej mniej więcej od 35,7 do 37,4 C, na tyle szerokim, że dwie zdrowe osoby mogą różnić się o prawie dwa stopnie. Odczyt 36,7 C mieści się dokładnie w normie, a nie poniżej niej.",
     },
     {
       q: "Dlaczego moja temperatura zmienia się w ciągu dnia?",
-      a: "Temperatura idzie za rytmem dobowym i waha się o jakieś pół stopnia między najniższym punktem nad ranem, mniej więcej od 4 do 8 rano, a szczytem wczesnym wieczorem, około 18 do 20. Wieczorny odczyt, który wydaje się nieco za wysoki, to często zwyczajny dobowy szczyt — dlatego porównuj pomiary robione o tej samej porze dnia i w tym samym miejscu na ciele.",
+      a: "Temperatura idzie za rytmem dobowym i waha się o jakieś pół stopnia między najniższym punktem nad ranem, mniej więcej od 4 do 8 rano, a szczytem wczesnym wieczorem, około 18 do 20. Wieczorny odczyt, który wydaje się nieco za wysoki, to często zwyczajny dobowy szczyt: dlatego porównuj pomiary robione o tej samej porze dnia i w tym samym miejscu na ciele.",
     },
     {
       q: "Czy temperatura skóry z urządzenia noszonego to to samo co temperatura ciała?",
-      a: "Nie. Temperatura skóry z urządzenia noszonego to nie temperatura głęboka ciała, tylko nocne odchylenie od twojej własnej linii bazowej z wielu nocy — bez wiarygodnego zakresu klinicznego. Dobrze wykorzystana potrafi podpowiedzieć przejście w stan podgorączkowy, zanim pojawią się objawy, ale każdy niepokój o gorączkę trzeba potwierdzić rzeczywistym pomiarem w jamie ustnej.",
+      a: "Nie. Temperatura skóry z urządzenia noszonego to nie temperatura głęboka ciała, tylko nocne odchylenie od twojej własnej linii bazowej z wielu nocy, bez wiarygodnego zakresu klinicznego. Dobrze wykorzystana potrafi podpowiedzieć przejście w stan podgorączkowy, zanim pojawią się objawy, ale każdy niepokój o gorączkę trzeba potwierdzić rzeczywistym pomiarem w jamie ustnej.",
     },
     {
       q: "Jaka temperatura liczy się jako gorączka i kiedy szukać pomocy?",
@@ -164,11 +164,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "blood-sugar-beyond-diabetes": [
     {
       q: "Jaki jest prawidłowy poziom cukru we krwi na czczo?",
-      a: "Poniżej 100 mg/dl (poniżej 5,6 mmol/l) to norma według Amerykańskiego Towarzystwa Diabetologicznego, a przedział stanu przedcukrzycowego sięga od 100 do 125; WHO zaczyna stan przedcukrzycowy dopiero przy 110. Obie instytucje przyjmują ten sam próg cukrzycy: 126 mg/dl lub więcej. Pojedynczy nieprawidłowy odczyt niczego nie rozstrzyga — potwierdzenie wymaga powtórki w innym dniu.",
+      a: "Poniżej 100 mg/dl (poniżej 5,6 mmol/l) to norma według Amerykańskiego Towarzystwa Diabetologicznego, a przedział stanu przedcukrzycowego sięga od 100 do 125; WHO zaczyna stan przedcukrzycowy dopiero przy 110. Obie instytucje przyjmują ten sam próg cukrzycy: 126 mg/dl lub więcej. Pojedynczy nieprawidłowy odczyt niczego nie rozstrzyga: potwierdzenie wymaga powtórki w innym dniu.",
     },
     {
       q: "Jaka jest różnica między odczytem glukozy a HbA1c?",
-      a: "Odczyt glukozy na czczo lub po posiłku to zdjęcie jednej chwili — prawdziwe dla momentu, w którym pobrano próbkę, i łatwe do zachwiania przez wczorajszą kolację czy nadciągające przeziębienie. HbA1c to raczej film poklatkowy: pokazuje twój średni poziom cukru przez mniej więcej dwu- do trzymiesięczny okres życia czerwonej krwinki. Najwięcej mówią czytane obok siebie.",
+      a: "Odczyt glukozy na czczo lub po posiłku to zdjęcie jednej chwili, prawdziwe dla momentu, w którym pobrano próbkę, i łatwe do zachwiania przez wczorajszą kolację czy nadciągające przeziębienie. HbA1c to raczej film poklatkowy: pokazuje twój średni poziom cukru przez mniej więcej dwu- do trzymiesięczny okres życia czerwonej krwinki. Najwięcej mówią czytane obok siebie.",
     },
     {
       q: "Dlaczego mój poranny poziom cukru jest wyższy po źle przespanej nocy?",
@@ -176,17 +176,17 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kiedy odczyt poziomu cukru jest niebezpieczny?",
-      a: "Glukoza poniżej 70 mg/dl (poniżej 3,9 mmol/l) to alert hipoglikemii — sięgnij po szybko działający węglowodan i sprawdź ponownie po 15 minutach, a poniżej 54 mg/dl trzeba działać natychmiast. Utrzymująca się bardzo wysoka glukoza z pragnieniem, częstym oddawaniem moczu, wymiotami, szybkim oddechem lub zmąconym myśleniem wymaga pilnej pomocy. To nie są diagnozy, które stawiasz sam — porozmawiaj z lekarzem.",
+      a: "Glukoza poniżej 70 mg/dl (poniżej 3,9 mmol/l) to alert hipoglikemii, sięgnij po szybko działający węglowodan i sprawdź ponownie po 15 minutach, a poniżej 54 mg/dl trzeba działać natychmiast. Utrzymująca się bardzo wysoka glukoza z pragnieniem, częstym oddawaniem moczu, wymiotami, szybkim oddechem lub zmąconym myśleniem wymaga pilnej pomocy. To nie są diagnozy, które stawiasz sam: porozmawiaj z lekarzem.",
     },
   ],
   "vo2max-and-longevity": [
     {
       q: "Co to jest VO2max i dlaczego ma znaczenie?",
-      a: "VO2max to maksymalne tempo, w jakim organizm potrafi pobierać i wykorzystywać tlen podczas ciężkiego wysiłku, podawane w mililitrach tlenu na kilogram na minutę. Obejmuje cały łańcuch dostarczania tlenu i jest jednym z najmocniejszych pojedynczych predyktorów tego, jak długo pożyjesz — każdy przyrost sprawności wiąże się z wyraźnie niższym ryzykiem zgonu.",
+      a: "VO2max to maksymalne tempo, w jakim organizm potrafi pobierać i wykorzystywać tlen podczas ciężkiego wysiłku, podawane w mililitrach tlenu na kilogram na minutę. Obejmuje cały łańcuch dostarczania tlenu i jest jednym z najmocniejszych pojedynczych predyktorów tego, jak długo pożyjesz: każdy przyrost sprawności wiąże się z wyraźnie niższym ryzykiem zgonu.",
     },
     {
       q: "Jak dokładny jest VO2max na moim zegarku?",
-      a: "Twoje urządzenie noszone tę wartość raczej szacuje, niż mierzy — wylicza ją z zależności między tętnem a tempem i opiera się na założonym tętnie maksymalnym. Bezwzględna liczba może być o kilka punktów obok, a teren, upał i sposób noszenia jeszcze ją rozmywają. Najuczciwiej czytać ją jako linię trendu: stały wzrost w skali tygodni jest prawdziwy.",
+      a: "Twoje urządzenie noszone tę wartość raczej szacuje, niż mierzy, wylicza ją z zależności między tętnem a tempem i opiera się na założonym tętnie maksymalnym. Bezwzględna liczba może być o kilka punktów obok, a teren, upał i sposób noszenia jeszcze ją rozmywają. Najuczciwiej czytać ją jako linię trendu: stały wzrost w skali tygodni jest prawdziwy.",
     },
     {
       q: "Jaki VO2max jest dobry dla mojego wieku?",
@@ -200,7 +200,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "beyond-the-scale": [
     {
       q: "Dlaczego BMI jest ograniczoną miarą zdrowia?",
-      a: "BMI to tani i powtarzalny zamiennik pomiaru otłuszczenia, ale nie odróżnia mięśni od tłuszczu, więc osoba umięśniona może wylądować w przedziale nadwagi, a starszy dorosły, który stracił mięśnie, wygodnie zmieścić się w normie. Pomija też, gdzie tłuszcz się odkłada, a jego progi wyznaczono głównie na populacjach europejskich — u osób pochodzenia południowo- i wschodnioazjatyckiego wyższe ryzyko pojawia się już przy niższym BMI.",
+      a: "BMI to tani i powtarzalny zamiennik pomiaru otłuszczenia, ale nie odróżnia mięśni od tłuszczu, więc osoba umięśniona może wylądować w przedziale nadwagi, a starszy dorosły, który stracił mięśnie, wygodnie zmieścić się w normie. Pomija też, gdzie tłuszcz się odkłada, a jego progi wyznaczono głównie na populacjach europejskich: u osób pochodzenia południowo- i wschodnioazjatyckiego wyższe ryzyko pojawia się już przy niższym BMI.",
     },
     {
       q: "Dlaczego to, gdzie odkłada się tłuszcz, ma większe znaczenie niż moja waga?",
@@ -208,11 +208,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Dlaczego moja waga skacze w górę z dnia na dzień?",
-      a: "W ciągu zwykłego dnia i z dnia na dzień masa ciała waha się o jeden do dwóch kilogramów wyłącznie za sprawą nawodnienia, jedzenia wciąż w trakcie trawienia i soli — a żadne z tego nie jest tłuszczem. Patrz na siedmiodniową średnią kroczącą, a szum się zniesie i zostanie linia, która naprawdę coś znaczy. Tak samo jest z odsetkiem tkanki tłuszczowej z wagi.",
+      a: "W ciągu zwykłego dnia i z dnia na dzień masa ciała waha się o jeden do dwóch kilogramów wyłącznie za sprawą nawodnienia, jedzenia wciąż w trakcie trawienia i soli, a żadne z tego nie jest tłuszczem. Patrz na siedmiodniową średnią kroczącą, a szum się zniesie i zostanie linia, która naprawdę coś znaczy. Tak samo jest z odsetkiem tkanki tłuszczowej z wagi.",
     },
     {
       q: "Ile wagi muszę zrzucić, by poprawić swoje zdrowie?",
-      a: "U dorosłych z nadwagą lub otyłością trwałe zrzucenie zaledwie 5 do 10 procent masy ciała wyraźnie poprawia poziom cukru, ciśnienie krwi i lipidy — i jest znacznie lepszym celem niż jakakolwiek pojedyncza liczba na wadze. Warto gonić za umiarkowaną, utrzymaną zmianą, a nie za spektakularnym wynikiem.",
+      a: "U dorosłych z nadwagą lub otyłością trwałe zrzucenie zaledwie 5 do 10 procent masy ciała wyraźnie poprawia poziom cukru, ciśnienie krwi i lipidy, i jest znacznie lepszym celem niż jakakolwiek pojedyncza liczba na wadze. Warto gonić za umiarkowaną, utrzymaną zmianą, a nie za spektakularnym wynikiem.",
     },
   ],
   "tracking-mood": [
@@ -222,7 +222,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Jak powinienem zapisywać swój nastrój, by było to przydatne?",
-      a: "Najcenniejszy jest tu jeden nawyk — konsekwencja: ta sama skala, ta sama pora dnia, codziennie. Samoocena zależy od pory dnia, świeżych wydarzeń i tego, jak się wyspałeś, więc jednorazowy odczyt jest zaszumiony. Mierzona zawsze tak samo, codzienna huśtawka się uśrednia, a kierunek pod spodem staje się czytelny.",
+      a: "Najcenniejszy jest tu jeden nawyk, konsekwencja: ta sama skala, ta sama pora dnia, codziennie. Samoocena zależy od pory dnia, świeżych wydarzeń i tego, jak się wyspałeś, więc jednorazowy odczyt jest zaszumiony. Mierzona zawsze tak samo, codzienna huśtawka się uśrednia, a kierunek pod spodem staje się czytelny.",
     },
     {
       q: "Jaki wynik w kwestionariuszu nastroju jest niepokojący?",
@@ -230,13 +230,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kiedy obniżony nastrój powinien skłonić mnie do szukania pomocy?",
-      a: "Wtedy, gdy się utrzymuje. Spadkowy trend trwający dwa tygodnie lub dłużej albo taki, który zaczyna przeszkadzać w codziennym życiu, to powód, by porozmawiać z lekarzem lub specjalistą zdrowia psychicznego — i nie musisz czekać, aż zrobi się naprawdę źle. Każda myśl o zrobieniu sobie krzywdy jest sama w sobie powodem, by natychmiast zadzwonić pod lokalny numer alarmowy lub na telefon zaufania.",
+      a: "Wtedy, gdy się utrzymuje. Spadkowy trend trwający dwa tygodnie lub dłużej albo taki, który zaczyna przeszkadzać w codziennym życiu, to powód, by porozmawiać z lekarzem lub specjalistą zdrowia psychicznego, i nie musisz czekać, aż zrobi się naprawdę źle. Każda myśl o zrobieniu sobie krzywdy jest sama w sobie powodem, by natychmiast zadzwonić pod lokalny numer alarmowy lub na telefon zaufania.",
     },
   ],
   "the-cycle-as-a-vital-sign": [
     {
       q: "Dlaczego cykl menstruacyjny uznaje się za parametr życiowy?",
-      a: "Towarzystwa lekarskie zalecają, by traktować cykl tak jak tętno, ciśnienie krwi i temperaturę, bo to powracający rytm, który pozostaje stabilny, dopóki wszystko jest w porządku — a więc jego zmiana coś znaczy. Długość i regularność cyklu to łatwo dostępne okno na zdrowie reprodukcyjne i ogólne.",
+      a: "Towarzystwa lekarskie zalecają, by traktować cykl tak jak tętno, ciśnienie krwi i temperaturę, bo to powracający rytm, który pozostaje stabilny, dopóki wszystko jest w porządku, a więc jego zmiana coś znaczy. Długość i regularność cyklu to łatwo dostępne okno na zdrowie reprodukcyjne i ogólne.",
     },
     {
       q: "Jaka jest prawidłowa długość cyklu menstruacyjnego?",
@@ -248,31 +248,31 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Kiedy powinnam udać się do lekarza w sprawie cyklu?",
-      a: "Warto omówić to z lekarzem, gdy cykle stale wykraczają poza typowy zakres — z odstępami krótszymi niż około 21 dni lub dłuższymi niż około 45 — albo gdy widać wyraźną, trwałą zmianę względem twojego własnego wzorca. Oceny wymagają też przerwa wynosząca 90 dni lub więcej, krwawienie trwające dłużej niż 7 dni, przesiąkanie podpaski częściej niż co jedną do dwóch godzin oraz krwawienie między miesiączkami.",
+      a: "Warto omówić to z lekarzem, gdy cykle stale wykraczają poza typowy zakres (z odstępami krótszymi niż około 21 dni lub dłuższymi niż około 45) albo gdy widać wyraźną, trwałą zmianę względem twojego własnego wzorca. Oceny wymagają też przerwa wynosząca 90 dni lub więcej, krwawienie trwające dłużej niż 7 dni, przesiąkanie podpaski częściej niż co jedną do dwóch godzin oraz krwawienie między miesiączkami.",
     },
   ],
   "how-wearables-measure-you": [
     {
       q: "Jak urządzenie noszone mierzy moje tętno?",
-      a: "Większość używa fotopletyzmografii: zielona dioda LED świeci w skórę, krew częściowo pochłania to światło, a czujnik liczy pulsacje, gdy z każdym uderzeniem objętość krwi rośnie i opada. W spoczynku działa to dobrze, ale gorzej radzi sobie z ruchem — dlatego tętno z nadgarstka podczas interwałów czy podnoszenia ciężarów to najmniej wiarygodny odczyt, jakim większość ludzi dysponuje. Pas piersiowy pozostaje dokładny także w ruchu.",
+      a: "Większość używa fotopletyzmografii: zielona dioda LED świeci w skórę, krew częściowo pochłania to światło, a czujnik liczy pulsacje, gdy z każdym uderzeniem objętość krwi rośnie i opada. W spoczynku działa to dobrze, ale gorzej radzi sobie z ruchem: dlatego tętno z nadgarstka podczas interwałów czy podnoszenia ciężarów to najmniej wiarygodny odczyt, jakim większość ludzi dysponuje. Pas piersiowy pozostaje dokładny także w ruchu.",
     },
     {
       q: "Skąd mój zegarek zna moje fazy snu?",
-      a: "Nie zagląda ci do mózgu. Sen wnioskuje z tego, jak mało się ruszasz, często łącząc to z tętnem i jego zmiennością między uderzeniami, a potem rozpisuje noc na sen lekki, głęboki i REM. W porównaniu ze standardem z laboratorium snu urządzenia całkiem dobrze odróżniają sen od czuwania, a znacznie gorzej rozpoznają konkretną fazę — dlatego godzinę zaśnięcia i całkowitą długość czytaj z ufnością, a kolorowe fazy traktuj jako oszacowanie.",
+      a: "Nie zagląda ci do mózgu. Sen wnioskuje z tego, jak mało się ruszasz, często łącząc to z tętnem i jego zmiennością między uderzeniami, a potem rozpisuje noc na sen lekki, głęboki i REM. W porównaniu ze standardem z laboratorium snu urządzenia całkiem dobrze odróżniają sen od czuwania, a znacznie gorzej rozpoznają konkretną fazę: dlatego godzinę zaśnięcia i całkowitą długość czytaj z ufnością, a kolorowe fazy traktuj jako oszacowanie.",
     },
     {
       q: "Czy odczyty z urządzeń noszonych są dokładne?",
-      a: "Większość tego, co pokazuje urządzenie noszone, to oszacowanie, a nie pomiar laboratoryjny. Optyczne tętno, wywnioskowane fazy snu, SpO2 z nadgarstka i każdy wynik regeneracji czy gotowości to modele zbudowane na kilku rzeczywistych sygnałach — wystarczająco dokładne, by uchwycić zmianę w czasie, ale rzadko na tyle precyzyjne, by pojedynczą wartość brać za świętość. Czytaj je względnie, a nie bezwzględnie.",
+      a: "Większość tego, co pokazuje urządzenie noszone, to oszacowanie, a nie pomiar laboratoryjny. Optyczne tętno, wywnioskowane fazy snu, SpO2 z nadgarstka i każdy wynik regeneracji czy gotowości to modele zbudowane na kilku rzeczywistych sygnałach: wystarczająco dokładne, by uchwycić zmianę w czasie, ale rzadko na tyle precyzyjne, by pojedynczą wartość brać za świętość. Czytaj je względnie, a nie bezwzględnie.",
     },
     {
       q: "Co tak naprawdę mierzą wyniki regeneracji i gotowości?",
-      a: "Tak naprawdę nic tu się nie mierzy — to autorskie modele, które łączą surowe strumienie z czujników, zwykle nocne HRV, tętno spoczynkowe i sen, z twoim wiekiem, wagą i historią, by wypluć jedną liczbę. Nie mają klinicznego zakresu odniesienia ani wspólnego standardu między urządzeniami, więc czytaj je jak codzienną podpowiedź, a nie pomiar kliniczny.",
+      a: "Tak naprawdę nic tu się nie mierzy, to autorskie modele, które łączą surowe strumienie z czujników, zwykle nocne HRV, tętno spoczynkowe i sen, z twoim wiekiem, wagą i historią, by wypluć jedną liczbę. Nie mają klinicznego zakresu odniesienia ani wspólnego standardu między urządzeniami, więc czytaj je jak codzienną podpowiedź, a nie pomiar kliniczny.",
     },
   ],
   "reading-your-trends": [
     {
       q: "Dlaczego moja własna linia bazowa jest lepsza niż zakres normy?",
-      a: "Zakres odniesienia zbudowano po to, by wyłapać niewielki odsetek osób plasujących się daleko poza typowym rozrzutem; nigdy nie po to, by mówić ci, czy dziś masz dobry dzień. Ponieważ różnice między ludźmi są spore, tętno spoczynkowe 58 wygląda przeciętnie na tle podręcznikowego zakresu, ale przy linii bazowej 52 jest już wyraźnym wzrostem o sześć uderzeń — zmianą, którą zakres populacyjny całkowicie zamazuje.",
+      a: "Zakres odniesienia zbudowano po to, by wyłapać niewielki odsetek osób plasujących się daleko poza typowym rozrzutem; nigdy nie po to, by mówić ci, czy dziś masz dobry dzień. Ponieważ różnice między ludźmi są spore, tętno spoczynkowe 58 wygląda przeciętnie na tle podręcznikowego zakresu, ale przy linii bazowej 52 jest już wyraźnym wzrostem o sześć uderzeń: zmianą, którą zakres populacyjny całkowicie zamazuje.",
     },
     {
       q: "Jak odróżnić prawdziwy sygnał od losowego szumu?",
@@ -280,7 +280,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Jak długo trwa, zanim linia bazowa stanie się wiarygodna?",
-      a: "Pojedynczy pomiar to punkt bez kontekstu. Nowy sygnał potrzebuje kilku tygodni konsekwentnych odczytów, zanim pojedyncza liczba zacznie cokolwiek znaczyć — dopiero wtedy codzienny szum uśredni się w linię bazową, na której naprawdę można się oprzeć.",
+      a: "Pojedynczy pomiar to punkt bez kontekstu. Nowy sygnał potrzebuje kilku tygodni konsekwentnych odczytów, zanim pojedyncza liczba zacznie cokolwiek znaczyć: dopiero wtedy codzienny szum uśredni się w linię bazową, na której naprawdę można się oprzeć.",
     },
     {
       q: "Dlaczego pomiar w tych samych warunkach ma aż takie znaczenie?",
@@ -290,51 +290,51 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "steps-and-movement": [
     {
       q: "Skąd wziął się cel 10 000 kroków?",
-      a: "Nigdy nie wyniknął z badań. Pochodzi od japońskiego krokomierza wypuszczonego na rynek mniej więcej w czasie igrzysk olimpijskich w Tokio w 1964 roku, którego nazwa znaczyła „krokomierz dziesięciu tysięcy kroków” — wybrano ją po części dlatego, że znak liczby 10 000 przypomina idącego człowieka, a po części dlatego, że to chwytliwa, okrągła liczba, która dobrze się sprzedawała. Traktuj to jak folklor, a nie wytyczną.",
+      a: "Nigdy nie wyniknął z badań. Pochodzi od japońskiego krokomierza wypuszczonego na rynek mniej więcej w czasie igrzysk olimpijskich w Tokio w 1964 roku, którego nazwa znaczyła „krokomierz dziesięciu tysięcy kroków”: wybrano ją po części dlatego, że znak liczby 10 000 przypomina idącego człowieka, a po części dlatego, że to chwytliwa, okrągła liczba, która dobrze się sprzedawała. Traktuj to jak folklor, a nie wytyczną.",
     },
     {
       q: "Ile kroków dziennie naprawdę potrzebuję?",
-      a: "Większość korzyści dla długości życia zbiera się znacznie poniżej 10 000. Badania pokazują, że śmiertelność spada w miarę wzrostu liczby kroków, a krzywa wypłaszcza się gdzieś koło 6000 do 8000 kroków dziennie u osób starszych i 8000 do 10 000 u młodszych. Krzywa się wypłaszcza, ale nie zawraca, więc więcej chodzenia nie szkodzi — po prostu każdy kolejny krok dodaje coraz mniej.",
+      a: "Większość korzyści dla długości życia zbiera się znacznie poniżej 10 000. Badania pokazują, że śmiertelność spada w miarę wzrostu liczby kroków, a krzywa wypłaszcza się gdzieś koło 6000 do 8000 kroków dziennie u osób starszych i 8000 do 10 000 u młodszych. Krzywa się wypłaszcza, ale nie zawraca, więc więcej chodzenia nie szkodzi, po prostu każdy kolejny krok dodaje coraz mniej.",
     },
     {
       q: "Czy lepiej chodzić wszystko naraz, czy w ciągu całego dnia?",
-      a: "Rozłożenie ruchu na cały dzień pomaga. Długie, nieprzerwane siedzenie coraz częściej traktuje się jako osobny czynnik ryzyka, do pewnego stopnia niezależny od tego, czy w ogóle ćwiczysz — dlatego dzisiejsze wytyczne łączą „ruszaj się więcej” z „siedź mniej”. Kilka minut spaceru co godzinę, schody zamiast windy i przechadzka po posiłkach — wszystko to się sumuje.",
+      a: "Rozłożenie ruchu na cały dzień pomaga. Długie, nieprzerwane siedzenie coraz częściej traktuje się jako osobny czynnik ryzyka, do pewnego stopnia niezależny od tego, czy w ogóle ćwiczysz: dlatego dzisiejsze wytyczne łączą „ruszaj się więcej” z „siedź mniej”. Kilka minut spaceru co godzinę, schody zamiast windy i przechadzka po posiłkach: wszystko to się sumuje.",
     },
     {
       q: "Czego liczba kroków nie mówi mi o moim zdrowiu?",
-      a: "To miara ilości, a nie test sprawności. Nic nie mówi o intensywności ani sile, nie odróżni żwawego marszu pod górę od dreptania po kuchni i nie mierzy wydolności krążeniowo-oddechowej — jednego z najmocniejszych predyktorów zdrowia w dłuższej perspektywie. Kroki należą do całego panelu, obok innych sygnałów, a nie na piedestał.",
+      a: "To miara ilości, a nie test sprawności. Nic nie mówi o intensywności ani sile, nie odróżni żwawego marszu pod górę od dreptania po kuchni i nie mierzy wydolności krążeniowo-oddechowej: jednego z najmocniejszych predyktorów zdrowia w dłuższej perspektywie. Kroki należą do całego panelu, obok innych sygnałów, a nie na piedestał.",
     },
   ],
   "caffeine-alcohol-and-your-readings": [
     {
       q: "Jak kofeina wpływa na moje tętno i ciśnienie krwi?",
-      a: "Kofeina blokuje adenozynę i puszcza nieco luzem współczulny pedał gazu, więc tętno przyspiesza, a ciśnienie krwi przejściowo rośnie — najmocniej u osób, które nie piją jej na co dzień. Kawa wypita na godzinę przed pomiarem potrafi podnieść i twoje tętno spoczynkowe, i ciśnienie krwi na tyle, że to widać.",
+      a: "Kofeina blokuje adenozynę i puszcza nieco luzem współczulny pedał gazu, więc tętno przyspiesza, a ciśnienie krwi przejściowo rośnie, najmocniej u osób, które nie piją jej na co dzień. Kawa wypita na godzinę przed pomiarem potrafi podnieść i twoje tętno spoczynkowe, i ciśnienie krwi na tyle, że to widać.",
     },
     {
       q: "Czy popołudniowa kawa naprawdę wpływa na mój sen?",
-      a: "Często bardziej, niż jesteś w stanie to odczuć. Okres półtrwania kofeiny to zwykle jakieś pięć godzin, więc popołudniowa filiżanka ma o porze snu wciąż połowę dawki w obiegu. W kontrolowanym badaniu dawka odpowiadająca mocnej kawie, przyjęta sześć godzin przed snem, wymiernie skróciła całkowity czas snu — choć sami uczestnicy lekceważyli to zakłócenie.",
+      a: "Często bardziej, niż jesteś w stanie to odczuć. Okres półtrwania kofeiny to zwykle jakieś pięć godzin, więc popołudniowa filiżanka ma o porze snu wciąż połowę dawki w obiegu. W kontrolowanym badaniu dawka odpowiadająca mocnej kawie, przyjęta sześć godzin przed snem, wymiernie skróciła całkowity czas snu, choć sami uczestnicy lekceważyli to zakłócenie.",
     },
     {
       q: "Dlaczego po wypiciu mam niskie HRV i wysokie tętno?",
-      a: "Gdy organizm przez noc rozkłada alkohol, strona współczulna zostaje włączona, więc tętno spoczynkowe trzyma się podwyższone, a HRV spada — im więcej wypijesz, tym mocniejszy i dłużej trwający efekt. Dlatego pojedyncza lampka do kolacji potrafi po cichu zaniżyć twój wynik regeneracji, choć przesypiasz całe to zdarzenie.",
+      a: "Gdy organizm przez noc rozkłada alkohol, strona współczulna zostaje włączona, więc tętno spoczynkowe trzyma się podwyższone, a HRV spada, im więcej wypijesz, tym mocniejszy i dłużej trwający efekt. Dlatego pojedyncza lampka do kolacji potrafi po cichu zaniżyć twój wynik regeneracji, choć przesypiasz całe to zdarzenie.",
     },
     {
       q: "Czy to oznacza, że powinienem zrezygnować z kofeiny i alkoholu?",
-      a: "Niekoniecznie. Wartość tkwi w przypisaniu przyczyny, a nie w abstynencji. Patrząc na własne dane, widzisz, jak późno jest już za późno na kofeinę, zanim twój sen zacznie się sypać, i ile alkoholu wystarczy, by nocne tętno poszło w górę — i przestajesz mylić przewidywalny, przejściowy spadek z sygnałem, że coś jest nie tak.",
+      a: "Niekoniecznie. Wartość tkwi w przypisaniu przyczyny, a nie w abstynencji. Patrząc na własne dane, widzisz, jak późno jest już za późno na kofeinę, zanim twój sen zacznie się sypać, i ile alkoholu wystarczy, by nocne tętno poszło w górę, i przestajesz mylić przewidywalny, przejściowy spadek z sygnałem, że coś jest nie tak.",
     },
   ],
   "hydration-and-your-body": [
     {
       q: "Czy naprawdę potrzebuję ośmiu szklanek wody dziennie?",
-      a: "Uniwersalna zasada ośmiu szklanek nie ma mocnych podstaw naukowych — przeglądy, które tropiły to twierdzenie, nie znalazły za nim wiarygodnych dowodów. Renomowane instytucje podają populacyjne wartości odniesienia dla całej wody ze wszystkich źródeł, mniej więcej 2 do 2,7 litra dziennie dla kobiet i 2,5 do 3,7 dla mężczyzn, i podkreślają, że potrzeby bardzo się różnią zależnie od masy ciała, aktywności, klimatu i diety.",
+      a: "Uniwersalna zasada ośmiu szklanek nie ma mocnych podstaw naukowych, przeglądy, które tropiły to twierdzenie, nie znalazły za nim wiarygodnych dowodów. Renomowane instytucje podają populacyjne wartości odniesienia dla całej wody ze wszystkich źródeł, mniej więcej 2 do 2,7 litra dziennie dla kobiet i 2,5 do 3,7 dla mężczyzn, i podkreślają, że potrzeby bardzo się różnią zależnie od masy ciała, aktywności, klimatu i diety.",
     },
     {
       q: "Skąd mam wiedzieć, czy piję wystarczająco dużo?",
-      a: "U większości zdrowych osób w zwykły dzień rozsądną wskazówką są własne sygnały organizmu. Pragnienie to prawdziwy, sprawnie działający czujnik, a picie wedle pragnienia utrzymuje większość zdrowych dorosłych w dobrym nawodnieniu. Kolor moczu to domowy sygnał orientacyjny: blada słoma sugeruje, że jest w porządku, a uporczywie ciemny — że mógłbyś pić więcej.",
+      a: "U większości zdrowych osób w zwykły dzień rozsądną wskazówką są własne sygnały organizmu. Pragnienie to prawdziwy, sprawnie działający czujnik, a picie wedle pragnienia utrzymuje większość zdrowych dorosłych w dobrym nawodnieniu. Kolor moczu to domowy sygnał orientacyjny: blada słoma sugeruje, że jest w porządku, a uporczywie ciemny, że mógłbyś pić więcej.",
     },
     {
       q: "Dlaczego odwodnienie podnosi moje tętno?",
-      a: "Gdy stracisz tyle płynu, że spada objętość krwi, serce nadrabia to szybszym biciem, byle utrzymać stabilne krążenie — i właśnie dlatego odwodnienie podnosi tętno spoczynkowe i wysiłkowe. Wystarczą nawet łagodne niedobory płynów rzędu jednego do dwóch procent masy ciała, by popsuć nastrój, podbić poczucie wysiłku i osłabić koncentrację.",
+      a: "Gdy stracisz tyle płynu, że spada objętość krwi, serce nadrabia to szybszym biciem, byle utrzymać stabilne krążenie, i właśnie dlatego odwodnienie podnosi tętno spoczynkowe i wysiłkowe. Wystarczą nawet łagodne niedobory płynów rzędu jednego do dwóch procent masy ciała, by popsuć nastrój, podbić poczucie wysiłku i osłabić koncentrację.",
     },
     {
       q: "Czy można wypić zbyt dużo wody?",
@@ -348,11 +348,11 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Jaka jest różnica między stresem ostrym a przewlekłym?",
-      a: "Ostre czynniki stresowe, jak ciężki trening czy termin oddania pracy, ruszają wskaźnikami, ale po nocy czy dwóch prawdziwego odpoczynku wszystko wraca do linii bazowej — i właśnie ten powrót jest tu kluczowy. Niepokój zaczyna się wtedy, gdy powrót przestaje przychodzić, a organizm płaci skumulowany koszt obciążenia allostatycznego — w danych widać go jako linię bazową, która po cichu się przesunęła i taka została.",
+      a: "Ostre czynniki stresowe, jak ciężki trening czy termin oddania pracy, ruszają wskaźnikami, ale po nocy czy dwóch prawdziwego odpoczynku wszystko wraca do linii bazowej, i właśnie ten powrót jest tu kluczowy. Niepokój zaczyna się wtedy, gdy powrót przestaje przychodzić, a organizm płaci skumulowany koszt obciążenia allostatycznego, w danych widać go jako linię bazową, która po cichu się przesunęła i taka została.",
     },
     {
       q: "Czy regeneracja to po prostu brak stresu?",
-      a: "Nie. Regeneracja to aktywny proces przywspółczulny — ponownie załącza się hamulec nerwu błędnego, tętno opada, a sen głęboki wykonuje pracę naprawczą — dlatego pojawia się jako pozytywny sygnał, a nie zwykłe wyciszenie liczb. To znaczy, że można ją wspierać, a nie tylko na nią czekać: chronionym, regularnym snem, lekkim ruchem tlenowym i światłem dziennym.",
+      a: "Nie. Regeneracja to aktywny proces przywspółczulny (ponownie załącza się hamulec nerwu błędnego, tętno opada, a sen głęboki wykonuje pracę naprawczą) dlatego pojawia się jako pozytywny sygnał, a nie zwykłe wyciszenie liczb. To znaczy, że można ją wspierać, a nie tylko na nią czekać: chronionym, regularnym snem, lekkim ruchem tlenowym i światłem dziennym.",
     },
     {
       q: "Kiedy powinienem potraktować utrzymujący się stres poważnie?",
@@ -362,7 +362,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "screening-not-diagnosis": [
     {
       q: "Czy wysoki wynik PHQ-9 lub GAD-7 jest diagnozą?",
-      a: "Nie. To narzędzia przesiewowe, a nie testy diagnostyczne. Wynik przekraczający swój próg oznacza, że przesiew jest dodatni i uzasadniona jest bliższa rozmowa, a nie że schorzenie zostało potwierdzone. Nawet przy progu PHQ-9 równym 10 mniej więcej jedna na osiem osób z dodatnim przesiewem nie będzie miała dużej depresji przy pełniejszej ocenie — dlatego dodatni wynik to zachęta do rozmowy ze specjalistą, a nie werdykt, który stawiasz sam.",
+      a: "Nie. To narzędzia przesiewowe, a nie testy diagnostyczne. Wynik przekraczający swój próg oznacza, że przesiew jest dodatni i uzasadniona jest bliższa rozmowa, a nie że schorzenie zostało potwierdzone. Nawet przy progu PHQ-9 równym 10 mniej więcej jedna na osiem osób z dodatnim przesiewem nie będzie miała dużej depresji przy pełniejszej ocenie: dlatego dodatni wynik to zachęta do rozmowy ze specjalistą, a nie werdykt, który stawiasz sam.",
     },
     {
       q: "Jaki wynik PHQ-9 lub GAD-7 powinien skłonić do działania?",
@@ -374,7 +374,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czym jest pozycja PHQ-9 dotycząca samookaleczenia i co powinienem zrobić?",
-      a: "Dziewiąte pytanie PHQ-9 pyta wprost o myśli, że lepiej byłoby nie żyć, lub o zrobienie sobie krzywdy, i czyta się je osobno, natychmiast, niezależnie od sumy — niski wynik ogólny nigdy go nie unieważnia. Każda taka myśl, choćby przelotna, sama w sobie jest powodem, by sięgnąć po pomoc od razu: zadzwoń bezzwłocznie pod lokalny numer alarmowy lub do służby kryzysowej. Te uczucia są uleczalne, a pomoc jest na wyciągnięcie ręki.",
+      a: "Dziewiąte pytanie PHQ-9 pyta wprost o myśli, że lepiej byłoby nie żyć, lub o zrobienie sobie krzywdy, i czyta się je osobno, natychmiast, niezależnie od sumy, niski wynik ogólny nigdy go nie unieważnia. Każda taka myśl, choćby przelotna, sama w sobie jest powodem, by sięgnąć po pomoc od razu: zadzwoń bezzwłocznie pod lokalny numer alarmowy lub do służby kryzysowej. Te uczucia są uleczalne, a pomoc jest na wyciągnięcie ręki.",
     },
   ],
   "longevity-labs-explained": [
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy niższy odczyt natlenienia krwi jest normalny na wysokości?",
-      a: "Tak. Wyżej powietrze zawiera ten sam ułamek tlenu pod niższym ciśnieniem, więc każdy oddech dostarcza go mniej i natlenienie krwi spada — około 90 procent może być zupełnie normalne na mniej więcej 2500 m — podczas gdy częstość oddechów i tętno rosną, by to skompensować. Przez kilka dni aklimatyzacja częściowo uspokaja liczby. Nasilający się ból głowy z nudnościami, duszność w spoczynku lub splątanie to co innego: to objawy ostrzegawcze choroby wysokościowej i powód, by zejść.",
+      a: "Tak. Wyżej powietrze zawiera ten sam ułamek tlenu pod niższym ciśnieniem, więc każdy oddech dostarcza go mniej i natlenienie krwi spada (około 90 procent może być zupełnie normalne na mniej więcej 2500 m) podczas gdy częstość oddechów i tętno rosną, by to skompensować. Przez kilka dni aklimatyzacja częściowo uspokaja liczby. Nasilający się ból głowy z nudnościami, duszność w spoczynku lub splątanie to co innego: to objawy ostrzegawcze choroby wysokościowej i powód, by zejść.",
     },
     {
       q: "Czy jakość powietrza może wpływać na moje odczyty zdrowotne?",
@@ -446,31 +446,31 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Jak powinienem czytać dane, gdy zmienia się otoczenie?",
-      a: "Zapisuj kontekst — falę upałów, wyjazd na wysokość, dzień zadymiony lub smogowy — tak samo, jak zapisałbyś późną kolację czy ciężki trening, żeby pojedynczy odczyt napędzany otoczeniem nie został wzięty za rozwijający się problem. Sygnałem wartym uwagi jest utrzymujący się dryf, który trzyma się po powrocie warunków do normy. Choroba cieplna i choroba wysokościowa to jednak stany nagłe, na które reaguje się po tym, jak się czujesz, a nie po wskazaniu urządzenia noszonego.",
+      a: "Zapisuj kontekst (falę upałów, wyjazd na wysokość, dzień zadymiony lub smogowy) tak samo, jak zapisałbyś późną kolację czy ciężki trening, żeby pojedynczy odczyt napędzany otoczeniem nie został wzięty za rozwijający się problem. Sygnałem wartym uwagi jest utrzymujący się dryf, który trzyma się po powrocie warunków do normy. Choroba cieplna i choroba wysokościowa to jednak stany nagłe, na które reaguje się po tym, jak się czujesz, a nie po wskazaniu urządzenia noszonego.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "Co pokazuje śróddobowa krzywa tętna, czego nie pokaże pojedyncza liczba spoczynkowa?",
-      a: "Pokazuje, jak zachowuje się twoje serce, a nie tylko jak nisko potrafi pracować na jałowym biegu. Tętno podąża za rytmem dobowym — najniższe w głębokim śnie, rosnące przed przebudzeniem, wyższe i bardziej zmienne przez aktywny dzień — a na to nakładają się ruch, posiłki, kofeina i stres. To widok całej krzywej pozwala odróżnić tempo wysokie dlatego, że wszedłeś po schodach, od tempa wysokiego, gdy siedzisz nieruchomo.",
+      a: "Pokazuje, jak zachowuje się twoje serce, a nie tylko jak nisko potrafi pracować na jałowym biegu. Tętno podąża za rytmem dobowym (najniższe w głębokim śnie, rosnące przed przebudzeniem, wyższe i bardziej zmienne przez aktywny dzień) a na to nakładają się ruch, posiłki, kofeina i stres. To widok całej krzywej pozwala odróżnić tempo wysokie dlatego, że wszedłeś po schodach, od tempa wysokiego, gdy siedzisz nieruchomo.",
     },
     {
       q: "Co właściwie znaczy „podwyższone w spoczynku”?",
-      a: "Znaczy, że twoje tętno utrzymuje się powyżej twojej zwykłej podłogi spoczynkowej, gdy jesteś nieruchomy i się nie wysilasz. Krótki wzrost po aktywności, kofeinie czy stresie jest normalny. Informację niesie podłoga spoczynkowa, która pozostaje kilka uderzeń powyżej twojej własnej dwu- do czterotygodniowej linii bazowej przez dzień lub dłużej — co może sygnalizować chorobę, obciążenie lub zły sen i najwyraźniej odczytuje się, gdy zmienność rytmu serca spada, a sen jednocześnie cierpi.",
+      a: "Znaczy, że twoje tętno utrzymuje się powyżej twojej zwykłej podłogi spoczynkowej, gdy jesteś nieruchomy i się nie wysilasz. Krótki wzrost po aktywności, kofeinie czy stresie jest normalny. Informację niesie podłoga spoczynkowa, która pozostaje kilka uderzeń powyżej twojej własnej dwu- do czterotygodniowej linii bazowej przez dzień lub dłużej, co może sygnalizować chorobę, obciążenie lub zły sen i najwyraźniej odczytuje się, gdy zmienność rytmu serca spada, a sen jednocześnie cierpi.",
     },
     {
       q: "Czy pojedynczy wysoki odcinek na krzywej to powód do niepokoju?",
-      a: "Prawie nigdy sam w sobie. Ciepły pokój, ciężki wysiłek, stresująca godzina czy obfity posiłek — wszystko to na krótko podnosi linię. Znaczenie kryje się w utrzymującym się przesunięciu przez kilka dni oraz w dwóch czy trzech sygnałach przechylających się w tę samą stronę, a nie w którymkolwiek pojedynczym skoku.",
+      a: "Prawie nigdy sam w sobie. Ciepły pokój, ciężki wysiłek, stresująca godzina czy obfity posiłek: wszystko to na krótko podnosi linię. Znaczenie kryje się w utrzymującym się przesunięciu przez kilka dni oraz w dwóch czy trzech sygnałach przechylających się w tę samą stronę, a nie w którymkolwiek pojedynczym skoku.",
     },
     {
       q: "Czy śróddobowa krzywa może zdiagnozować problem z sercem?",
-      a: "Nie. To widok wellness. Może pokazać, że twoje serce bije szybko lub nietypowo, ale nie dlaczego. Nieregularny puls albo tętno spoczynkowe, które pozostaje wysokie wraz z dusznością, dyskomfortem w klatce piersiowej, zawrotami głowy czy omdleniem, to powód, by udać się do lekarza — a potwierdzić problem z rytmem może wyłącznie EKG.",
+      a: "Nie. To widok wellness. Może pokazać, że twoje serce bije szybko lub nietypowo, ale nie dlaczego. Nieregularny puls albo tętno spoczynkowe, które pozostaje wysokie wraz z dusznością, dyskomfortem w klatce piersiowej, zawrotami głowy czy omdleniem, to powód, by udać się do lekarza, a potwierdzić problem z rytmem może wyłącznie EKG.",
     },
   ],
   "heart-rate-recovery": [
     {
       q: "Czym jest regeneracja tętna?",
-      a: "To jak szybko twoje tętno opada po tym, jak przestajesz ćwiczyć, zwykle podawane jako liczba uderzeń, o którą spada w pierwszej minucie. Ten spadek w pierwszej minucie napędza głównie twój przywspółczulny układ nerwowy — „hamulec” nerwu błędnego — który włącza się z powrotem. Szybszy spadek zwykle idzie w parze z lepszą wydolnością sercowo-naczyniową; ospały oznacza, że ciało pozostaje rozpędzone, gdy praca już się skończyła.",
+      a: "To jak szybko twoje tętno opada po tym, jak przestajesz ćwiczyć, zwykle podawane jako liczba uderzeń, o którą spada w pierwszej minucie. Ten spadek w pierwszej minucie napędza głównie twój przywspółczulny układ nerwowy („hamulec” nerwu błędnego) który włącza się z powrotem. Szybszy spadek zwykle idzie w parze z lepszą wydolnością sercowo-naczyniową; ospały oznacza, że ciało pozostaje rozpędzone, gdy praca już się skończyła.",
     },
     {
       q: "Jaka wartość regeneracji tętna jest dobra?",
@@ -482,13 +482,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy regeneracja tętna to nie to samo co rezerwa tętna?",
-      a: "Nie — po prostu brzmią podobnie. Regeneracja tętna to opisany tutaj powysiłkowy spadek. Rezerwa tętna to odstęp między tętnem spoczynkowym a maksymalnym, używany do wyznaczania stref treningowych. Mierzą różne rzeczy.",
+      a: "Nie, po prostu brzmią podobnie. Regeneracja tętna to opisany tutaj powysiłkowy spadek. Rezerwa tętna to odstęp między tętnem spoczynkowym a maksymalnym, używany do wyznaczania stref treningowych. Mierzą różne rzeczy.",
     },
   ],
   "wrist-temperature-at-night": [
     {
       q: "Czy odczyt temperatury z mojego urządzenia noszonego to moja rzeczywista temperatura ciała?",
-      a: "Nie. To pomiar skóry na nadgarstku, podawany jako odchylenie od twojej własnej wielonocnej linii bazowej, a nie bezwzględna liczba stopni. Obwodowa temperatura skóry biegnie chłodniej i waha się mocniej niż temperatura rdzenia, kształtowana przez przepływ krwi, pokój i pościel. Nie istnieje żaden miarodajny kliniczny zakres odniesienia dla odchylenia na nadgarstku — „normalne” pasmo, które rysuje urządzenie, definiuje producent i jest to jedynie wskazówka względna.",
+      a: "Nie. To pomiar skóry na nadgarstku, podawany jako odchylenie od twojej własnej wielonocnej linii bazowej, a nie bezwzględna liczba stopni. Obwodowa temperatura skóry biegnie chłodniej i waha się mocniej niż temperatura rdzenia, kształtowana przez przepływ krwi, pokój i pościel. Nie istnieje żaden miarodajny kliniczny zakres odniesienia dla odchylenia na nadgarstku: „normalne” pasmo, które rysuje urządzenie, definiuje producent i jest to jedynie wskazówka względna.",
     },
     {
       q: "Dlaczego urządzenia mierzą temperaturę przez noc?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Czy trend temperatury nadgarstka może mi powiedzieć, że mam gorączkę?",
-      a: "Nie. Nie potrafi potwierdzić gorączki, która jest definiowana względem zmierzonej temperatury — doustnie 38,0 °C (100,4 °F) lub powyżej — i wymaga termometru. Odchylenie urządzenia, które wygląda wysoko, to powód, by wykonać prawdziwy pomiar, a nie jego zamiennik. Nie potrafi też powiedzieć, dlaczego noc była ciepła: choroba, duszny pokój, alkohol i późny trening odczytują się na nadgarstku niemal tak samo.",
+      a: "Nie. Nie potrafi potwierdzić gorączki, która jest definiowana względem zmierzonej temperatury: doustnie 38,0 °C (100,4 °F) lub powyżej, i wymaga termometru. Odchylenie urządzenia, które wygląda wysoko, to powód, by wykonać prawdziwy pomiar, a nie jego zamiennik. Nie potrafi też powiedzieć, dlaczego noc była ciepła: choroba, duszny pokój, alkohol i późny trening odczytują się na nadgarstku niemal tak samo.",
     },
     {
       q: "Co trend może użytecznie pokazać?",

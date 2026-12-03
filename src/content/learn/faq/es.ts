@@ -74,7 +74,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "your-ecg-recordings": [
     {
       q: "¿Qué mide en realidad un ECG de una derivación?",
-      a: "Registra un canal de la actividad eléctrica del corazón —la pequeña diferencia de voltaje entre dos puntos del cuerpo— y lo dibuja como una tira de ritmo. Un ECG clínico usa doce de esos canales para ver el corazón desde doce ángulos; un ponible usa uno, suficiente para mostrar el ritmo y la frecuencia, pero una sola vista en lugar del cuadro completo.",
+      a: "Registra un canal de la actividad eléctrica del corazón (la pequeña diferencia de voltaje entre dos puntos del cuerpo) y lo dibuja como una tira de ritmo. Un ECG clínico usa doce de esos canales para ver el corazón desde doce ángulos; un ponible usa uno, suficiente para mostrar el ritmo y la frecuencia, pero una sola vista en lugar del cuadro completo.",
     },
     {
       q: "¿Puede un ECG de reloj diagnosticar una fibrilación auricular o un infarto?",
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "¿Es normal una lectura de oxígeno en sangre más baja en altitud?",
-      a: "Sí. Más arriba, el aire mantiene la misma fracción de oxígeno a menor presión, así que cada respiración aporta menos y el oxígeno en sangre cae —alrededor del 90 por ciento puede ser perfectamente normal a unos 2.500 m— mientras la frecuencia respiratoria y cardíaca suben para compensar. A lo largo de unos días, la aclimatación asienta en parte los números. Un dolor de cabeza que empeora con náuseas, la falta de aire en reposo o la confusión es distinto: esos son signos de alarma de enfermedad de altitud y un motivo para descender.",
+      a: "Sí. Más arriba, el aire mantiene la misma fracción de oxígeno a menor presión, así que cada respiración aporta menos y el oxígeno en sangre cae (alrededor del 90 por ciento puede ser perfectamente normal a unos 2.500 m) mientras la frecuencia respiratoria y cardíaca suben para compensar. A lo largo de unos días, la aclimatación asienta en parte los números. Un dolor de cabeza que empeora con náuseas, la falta de aire en reposo o la confusión es distinto: esos son signos de alarma de enfermedad de altitud y un motivo para descender.",
     },
     {
       q: "¿Puede la calidad del aire afectar a mis lecturas de salud?",
@@ -446,13 +446,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "¿Cómo debería leer mis datos cuando cambia el entorno?",
-      a: "Anota el contexto —una ola de calor, un viaje a la altitud, un día con humo o esmog— igual que anotarías una cena tardía o un entrenamiento duro, para que una sola lectura impulsada por el entorno no se confunda con un problema que se está gestando. La señal que merece la pena atender es una deriva sostenida que se mantiene una vez que las condiciones vuelven a la normalidad. La enfermedad por calor y la de altitud, sin embargo, son emergencias sobre las que actuar según cómo te sientes, no según un dispositivo.",
+      a: "Anota el contexto (una ola de calor, un viaje a la altitud, un día con humo o esmog) igual que anotarías una cena tardía o un entrenamiento duro, para que una sola lectura impulsada por el entorno no se confunda con un problema que se está gestando. La señal que merece la pena atender es una deriva sostenida que se mantiene una vez que las condiciones vuelven a la normalidad. La enfermedad por calor y la de altitud, sin embargo, son emergencias sobre las que actuar según cómo te sientes, no según un dispositivo.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "¿Qué muestra una curva de frecuencia cardíaca intradía que un solo número en reposo no muestra?",
-      a: "Muestra cómo se comporta tu corazón, no solo hasta qué punto puede bajar al ralentí. La frecuencia cardíaca sigue un ritmo diario —más baja en el sueño profundo, subiendo antes de que despiertes, más alta y más variable a lo largo del día activo—, con el movimiento, las comidas, la cafeína y el estrés superpuestos encima. Ver la curva entera es lo que te permite distinguir una frecuencia que está alta porque subiste la escalera de una frecuencia que está alta mientras estás sentado sin moverte.",
+      a: "Muestra cómo se comporta tu corazón, no solo hasta qué punto puede bajar al ralentí. La frecuencia cardíaca sigue un ritmo diario, más baja en el sueño profundo, subiendo antes de que despiertes, más alta y más variable a lo largo del día activo, con el movimiento, las comidas, la cafeína y el estrés superpuestos encima. Ver la curva entera es lo que te permite distinguir una frecuencia que está alta porque subiste la escalera de una frecuencia que está alta mientras estás sentado sin moverte.",
     },
     {
       q: "¿Qué significa de verdad «elevada en reposo»?",
@@ -470,7 +470,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "heart-rate-recovery": [
     {
       q: "¿Qué es la recuperación de la frecuencia cardíaca?",
-      a: "Es lo rápido que cae tu frecuencia cardíaca después de que dejas de hacer ejercicio, normalmente expresada como el número de latidos que baja en el primer minuto. Esa caída del primer minuto la impulsa sobre todo tu sistema nervioso parasimpático —el «freno» vagal— al volver a activarse. Una caída más rápida tiende a ir de la mano de una mejor forma cardiovascular; una lenta significa que el cuerpo sigue revolucionado una vez terminado el trabajo.",
+      a: "Es lo rápido que cae tu frecuencia cardíaca después de que dejas de hacer ejercicio, normalmente expresada como el número de latidos que baja en el primer minuto. Esa caída del primer minuto la impulsa sobre todo tu sistema nervioso parasimpático (el «freno» vagal) al volver a activarse. Una caída más rápida tiende a ir de la mano de una mejor forma cardiovascular; una lenta significa que el cuerpo sigue revolucionado una vez terminado el trabajo.",
     },
     {
       q: "¿Qué es un buen número de recuperación de la frecuencia cardíaca?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "¿Puede una tendencia de temperatura de la muñeca decirme que tengo fiebre?",
-      a: "No. No puede confirmar una fiebre, que se define frente a una temperatura medida —oral de 38,0 °C (100,4 °F) o superior— y necesita un termómetro. Una desviación del dispositivo que parece alta es una razón para tomar una lectura real, no un sustituto de ella. Tampoco puede decirte por qué una noche fue cálida: la enfermedad, una habitación cargada, el alcohol y un entrenamiento tardío se leen casi igual en la muñeca.",
+      a: "No. No puede confirmar una fiebre, que se define frente a una temperatura medida: oral de 38,0 °C (100,4 °F) o superior, y necesita un termómetro. Una desviación del dispositivo que parece alta es una razón para tomar una lectura real, no un sustituto de ella. Tampoco puede decirte por qué una noche fue cálida: la enfermedad, una habitación cargada, el alcohol y un entrenamiento tardío se leen casi igual en la muñeca.",
     },
     {
       q: "¿Qué puede mostrar de forma útil la tendencia?",

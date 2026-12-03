@@ -25,7 +25,7 @@ export interface LearnArticle {
   knowledgeSlug: string | null;
   /**
    * English, language-neutral topic tags. Deliberately not localized (like the
-   * source labels) — shown as quiet chips and folded into the hub search index
+   * source labels): shown as quiet chips and folded into the hub search index
    * so a reader can find a guide by topic in any language.
    */
   tags: readonly string[];
