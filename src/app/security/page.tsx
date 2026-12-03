@@ -12,7 +12,7 @@ import { JsonLd, SkipLink } from "@/components/PageMeta";
  * A trust-focused deep page that expands the homepage privacy block: how data
  * is encrypted, how sign-in and tokens work, what self-hosting means in
  * practice, and the deliberate absence of telemetry. Self-contained dark
- * Dracula chrome, minimal top bar, footer back-link. Server component.
+ * Minimal top bar, footer back-link. Server component.
  */
 
 const TITLE = "Security and privacy: your data, your server";
@@ -41,38 +41,28 @@ export const metadata: Metadata = {
   },
 };
 
-const LABEL_COLORS: Record<string, string> = {
-  purple: "text-purple border-purple/15 bg-purple/[0.03]",
-  cyan: "text-cyan border-cyan/15 bg-cyan/[0.03]",
-  pink: "text-pink border-pink/15 bg-pink/[0.03]",
-  green: "text-green border-green/15 bg-green/[0.03]",
-  orange: "text-orange border-orange/15 bg-orange/[0.03]",
-};
-
 function SecuritySection({
   id,
   label,
-  color,
   title,
   children,
 }: {
   id: string;
   label: string;
-  color: keyof typeof LABEL_COLORS | string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className="scroll-mt-24 space-y-4 sm:scroll-mt-28">
       <span
-        className={`section-label inline-block ${LABEL_COLORS[color] ?? LABEL_COLORS.green}`}
+        className="section-label inline-block"
       >
         {label}
       </span>
-      <h2 className="font-display text-text-primary text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+      <h2 className="font-display text-foreground text-2xl font-bold tracking-[-0.02em] md:text-3xl">
         {title}
       </h2>
-      <div className="text-text-secondary space-y-4 text-sm leading-relaxed md:text-base">
+      <div className="text-muted-foreground space-y-4 text-sm leading-relaxed md:text-base">
         {children}
       </div>
     </section>
@@ -94,7 +84,7 @@ const TOC = [
 
 export default function SecurityPage() {
   return (
-    <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+    <div className="bg-background text-foreground relative min-h-dvh overflow-x-clip">
       <JsonLd
         data={pageJsonLd({
           path: "/security",
@@ -104,23 +94,22 @@ export default function SecurityPage() {
         })}
       />
       <SkipLink />
-      <div className="noise-overlay" />
 
       {/* Top bar */}
       <header
-        className="bg-void/80 sticky top-0 z-10 border-b border-[rgba(98,114,164,0.08)] backdrop-blur"
+        className="bg-background/80 sticky top-0 z-10 border-b border-border backdrop-blur"
         role="banner"
       >
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-6">
           <Link
             href="/"
-            className="text-text-primary hover:text-purple font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
+            className="text-foreground font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
           >
             HealthLog
           </Link>
           <Link
             href="/privacy"
-            className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
           >
             Privacy policy
           </Link>
@@ -133,13 +122,13 @@ export default function SecurityPage() {
       >
         {/* Intro */}
         <div className="space-y-4">
-          <p className="text-text-tertiary font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
             Security &amp; privacy
           </p>
-          <h1 className="font-display text-text-primary text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">
+          <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">
             Your data, your server
           </h1>
-          <p className="text-text-secondary text-base leading-relaxed md:text-lg">
+          <p className="text-muted-foreground text-base leading-relaxed md:text-lg">
             Health data is about as sensitive as personal data gets, so
             HealthLog is built so that it stays on infrastructure you control,
             with its sensitive text encrypted at rest and no central HealthLog
@@ -151,16 +140,16 @@ export default function SecurityPage() {
         {/* Table of contents */}
         <nav
           aria-label="Security contents"
-          className="glass-card rounded-md p-5"
+          className="surface-card rounded-md p-5"
         >
           <ol className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
             {TOC.map((item, i) => (
               <li key={item.id}>
                 <a
-                  className="text-text-secondary hover:text-purple hover:underline"
+                  className="text-muted-foreground hover:text-foreground hover:underline"
                   href={`#${item.id}`}
                 >
-                  <span className="text-text-tertiary font-mono text-xs">
+                  <span className="text-muted-foreground font-mono text-xs">
                     {String(i + 1).padStart(2, "0")}
                   </span>{" "}
                   {item.label}
@@ -173,7 +162,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="self-hosting"
           label="Self-hosted by design"
-          color="green"
           title="No cloud in the middle"
         >
           <p>
@@ -197,15 +185,15 @@ export default function SecurityPage() {
             one container, or split the web and worker processes for larger
             installs. Either way, you are the operator and the data controller.
           </p>
-          <div className="glass-card overflow-hidden p-3">
+          <div className="surface-card overflow-hidden p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/diagrams/03-self-hosting-topology.svg"
+              src="/diagrams/03-self-hosting-topology.svg?v=2"
               alt="Diagram of a self-hosting topology: the HealthLog app and PostgreSQL running on the operator's own server, with optional outbound integrations"
               loading="lazy"
               className="h-auto w-full rounded-md"
             />
-            <p className="text-text-tertiary mt-3 px-1 text-xs leading-relaxed">
+            <p className="text-muted-foreground mt-3 px-1 text-xs leading-relaxed">
               A self-hosted topology: app and database on infrastructure you
               control, integrations opt-in.
             </p>
@@ -215,7 +203,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="encryption"
           label="Encryption at rest"
-          color="purple"
           title="AES-256-GCM with versioned keys"
         >
           <p>
@@ -235,15 +222,15 @@ export default function SecurityPage() {
             data re-encrypts in the background. Missing or malformed keys fail
             closed rather than quietly falling back to plaintext.
           </p>
-          <div className="glass-card overflow-hidden p-3">
+          <div className="surface-card overflow-hidden p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/diagrams/05-security-model.svg"
+              src="/diagrams/05-security-model.svg?v=2"
               alt="Diagram of the HealthLog security model: encrypted columns, key versioning, authentication, sessions, and hashed tokens"
               loading="lazy"
               className="h-auto w-full rounded-md"
             />
-            <p className="text-text-tertiary mt-3 px-1 text-xs leading-relaxed">
+            <p className="text-muted-foreground mt-3 px-1 text-xs leading-relaxed">
               The security model: what is encrypted, what is hashed, and how
               sign-in fits together.
             </p>
@@ -253,7 +240,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="auth"
           label="Passkeys & passwords"
-          color="cyan"
           title="Phishing-resistant sign-in first"
         >
           <p>
@@ -277,7 +263,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="sessions"
           label="Sessions & API tokens"
-          color="orange"
           title="Server-side sessions, hashed tokens"
         >
           <p>
@@ -305,7 +290,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="sharing"
           label="Shared access"
-          color="cyan"
           title="A grant between two accounts, refused by default"
         >
           <p>
@@ -429,7 +413,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="connector"
           label="AI assistant connector"
-          color="purple"
           title="Off by default, scoped by design"
         >
           <p>
@@ -450,7 +433,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="documents"
           label="Document vault"
-          color="green"
           title="Encrypted, indexed blind, shared on a leash"
         >
           <p>
@@ -489,7 +471,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="dedup"
           label="Source-priority dedup"
-          color="cyan"
           title="One canonical reading per day"
         >
           <p>
@@ -498,15 +479,15 @@ export default function SecurityPage() {
             stacking three. That keeps your trends honest and avoids the
             double-counting that quietly corrupts a merged health history.
           </p>
-          <div className="glass-card overflow-hidden p-3">
+          <div className="surface-card overflow-hidden p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/diagrams/04-source-priority.svg"
+              src="/diagrams/04-source-priority.svg?v=2"
               alt="Diagram of source-priority dedup: multiple sources reporting the same day resolve to a single canonical reading"
               loading="lazy"
               className="h-auto w-full rounded-md"
             />
-            <p className="text-text-tertiary mt-3 px-1 text-xs leading-relaxed">
+            <p className="text-muted-foreground mt-3 px-1 text-xs leading-relaxed">
               Several sources, one day, one canonical reading.
             </p>
           </div>
@@ -515,7 +496,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="telemetry"
           label="No usage telemetry"
-          color="green"
           title="Nothing watching over your shoulder"
         >
           <p>
@@ -533,7 +513,6 @@ export default function SecurityPage() {
         <SecuritySection
           id="license"
           label="Source available"
-          color="purple"
           title="Auditable, line by line"
         >
           <p>
@@ -542,7 +521,7 @@ export default function SecurityPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple hover:text-cyan underline underline-offset-2"
+              className="text-foreground underline underline-offset-2"
             >
               PolyForm Noncommercial License 1.0.0
             </a>
@@ -553,8 +532,8 @@ export default function SecurityPage() {
         </SecuritySection>
 
         {/* CTAs */}
-        <section className="border-t border-[rgba(98,114,164,0.08)] pt-12">
-          <h2 className="font-display text-text-primary mb-6 text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+        <section className="border-t border-border pt-12">
+          <h2 className="font-display text-foreground mb-6 text-2xl font-bold tracking-[-0.02em] md:text-3xl">
             Go deeper
           </h2>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -580,18 +559,18 @@ export default function SecurityPage() {
           </div>
         </section>
 
-        <footer className="text-text-tertiary mt-4 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
+        <footer className="text-muted-foreground mt-4 border-t border-border pt-6 text-xs">
           <p>
             <Link
               href="/"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               Back to home
             </Link>{" "}
             ·{" "}
             <Link
               href="/features"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               Features
             </Link>{" "}
@@ -600,14 +579,14 @@ export default function SecurityPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               PolyForm Noncommercial 1.0.0
             </a>
             .
           </p>
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-text-primary cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="hover:text-foreground cursor-pointer underline-offset-2 hover:underline" />
           </p>
         </footer>
       </main>
