@@ -23,7 +23,7 @@ function LogoIcon({ className = "" }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       className={className}
-      aria-label="HealthLog Logo"
+      aria-hidden="true"
     >
       <defs>
         <clipPath id="heart-clip">
@@ -92,6 +92,24 @@ function FileIcon({ className = "w-6 h-6" }: { className?: string }) {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
+    </svg>
+  );
+}
+
+function LockFooterIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </svg>
   );
 }
@@ -504,12 +522,12 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
   {
     group: "Track",
     items: [
-      ["heart", "Vitals, sleep, body composition"],
+      ["heart", "Vitals, sleep and naps, body composition"],
       ["activity", "ECG recordings"],
       ["drop", "Blood glucose and CGM"],
       ["smile", "Mood and wellbeing check-ins"],
       ["drop", "Cycle tracking"],
-      ["drop", "Energy and macronutrients"],
+      ["drop", "Meals, energy and macronutrients"],
       ["drop", "Daily energy balance"],
       ["wind", "Weather, air quality, pollen"],
       ["spark", "Health score and correlations"],
@@ -538,7 +556,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
       ["qr", "Share links with a QR code"],
       ["users", "Family access, read or write"],
       ["user", "Records for a child"],
-      ["globe", "10 languages"],
+      ["globe", "11 languages"],
     ],
   },
   {
@@ -547,7 +565,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
       ["watch", "Withings, WHOOP, Oura, Polar"],
       ["watch", "Fitbit and Pixel through Google Health"],
       ["link", "Strava, Nightscout, Dawarich"],
-      ["phone", "Health Connect import"],
+      ["phone", "Android sync and Health Connect import"],
       ["file", "FIT files from your watch"],
       ["watch", "Garmin, directly"],
       ["bell", "Push, Telegram, ntfy, e-mail"],
@@ -577,7 +595,7 @@ const faqs = [
   {
     question: "Which devices and services does HealthLog integrate with?",
     answer:
-      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync over OAuth or your own endpoints, and Apple Health syncs live through the iOS app or via export import, lab results from Health Records included. On Android you can import a Health Connect export. Activity files (FIT) from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token. AI insights run against OpenAI, Anthropic, your ChatGPT subscription, or a local model (Ollama, LM Studio, vLLM).",
+      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync over OAuth or your own endpoints, and Apple Health syncs live through the iOS app or via export import, lab results from Health Records included. On Android, the HealthLog Sync app (in early preview) sends Health Connect data as it arrives, or you upload an export. Activity files (FIT) from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token. AI insights run against OpenAI, Anthropic, your ChatGPT subscription, or a local model (Ollama, LM Studio, vLLM).",
   },
   {
     question: "Can I connect HealthLog to an AI assistant?",
@@ -592,17 +610,17 @@ const faqs = [
   {
     question: "Can I let a family member see my health record?",
     answer:
-      "Yes, if they have an account on the same instance. You send them an invitation from Settings and it gives them nothing until they accept it. The invitation names a level: they can read your record, read it and add to it, or manage it, which can also correct and remove what is already recorded. It also names how much of the record it opens. You can pick from readings, medications, lab results, health background, illness, mood and mind, cycle and documents, and everything you do not pick stays closed and is refused exactly the way a record you never shared would be. Managing always covers the whole record, because a note in one section can be about any other. Deferring one of your reminders, and overturning a dose you have already decided, stay with you at every level. What somebody adds is stored as yours, because it is a fact about your body, with their name in the audit trail rather than on the row, and the activity panel names each act with a verb that says what it was. They can never reach your password, your second factor, your connected services, your notification channels, your exports or the sharing controls themselves. An invitation can name the day the access lapses, and either side can end it sooner, with effect on their next request rather than their next login. This is a grant between two accounts, so nobody ever shares a login.",
+      "Yes, if they have an account on the same instance. You send an invitation from Settings, and it gives them nothing until they accept it. The invitation names a level (read, read and add, or manage) and the sections of your record it opens, and everything you leave out stays closed. What they add is stored as yours, with their name in the audit trail. They never reach your password, your second factor, your connected services or your exports, and either of you can end the access at any time.",
   },
   {
     question: "Can I keep a record for my child, or for somebody I care for?",
     answer:
-      "Yes. A managed profile is a health record for a person who does not sign in at all. It has no password and no e-mail address of its own. When the person is ready to look after it themselves, a guardian can hand the profile over with a one-time link, and it becomes their own account with all of its history, while they decide who keeps access. You give it a name, optionally a date of birth and a gender, and the language and timezone its own days and reminders are measured in, and you become its first guardian in the same step, so the record is never left unattended. A guardian can change any of those later, behind the same second factor. You can invite a second guardian, who accepts the way any invitation is accepted. Its reminders reach the people looking after it rather than a phone it does not have: medication and measurement reminders, safety-floor and low-stock alerts all go to the guardians, each in their own language, naming whose record they are about. The record can never be left with nobody, so the last guardian may delete the profile but may not simply walk away from it. Creating one asks for your second factor.",
+      "Yes. A managed profile is a health record for a person who does not sign in: no password and no e-mail address of its own. You create it with a name, a language and a timezone, and you become its first guardian in the same step. Its reminders and alerts go to the guardians, each in their own language. You can invite a second guardian, and when the person is ready, a one-time link turns the profile into their own account with all of its history.",
   },
   {
     question: "Is there an Android app?",
     answer:
-      "Not a native one. HealthLog is a web app you can install to your home screen from the browser, and it runs on Android like on any other platform. For what your phone and watch record, Health Connect is the way in: export your data from Health Connect to a cloud folder, then upload that file on the import page in HealthLog's settings. Steps, heart rate, sleep, workouts and more arrive with their history, and apps you already connect to HealthLog directly are left out so nothing counts twice. It is an import rather than a live sync, so you repeat it when you want newer data.",
+      "A sync app is in early preview. HealthLog Sync reads Health Connect on your phone and sends new readings, sleep, workouts, meals, water and periods to your own server, and a server on 1.50 is ready for it. Until the app is out you can upload a Health Connect export on the import page, and apps you already connect to HealthLog directly are left out so nothing counts twice. HealthLog itself is a web app you can install to your home screen from the browser.",
   },
   {
     question: "Is HealthLog a medical device?",
@@ -696,17 +714,17 @@ export default function Home() {
       </nav>
 
       {/* ─── HERO ─────────────────────────────────── */}
-      <header
-        id="main-content"
+      <main id="main-content">
+      <section
+        aria-labelledby="hero-heading"
         className="relative flex flex-col items-center overflow-hidden px-4 pt-16 pb-20 sm:px-6 sm:pt-24 md:pt-28 md:pb-24"
-        role="banner"
       >
         <div className="aurora" />
         <div className="aurora-pink" />
         <div className="grid-pattern" />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="font-display mb-6 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-6xl md:text-[5rem]">
+          <h1 id="hero-heading" className="font-display mb-6 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-6xl md:text-[5rem]">
             <span className="text-text-primary">Your Health.</span>
             <br />
             <span
@@ -766,9 +784,8 @@ export default function Home() {
             </figcaption>
           </figure>
         </div>
-      </header>
+      </section>
 
-      <main>
         {/* ─── SELF-HOSTED ──────────────────────────── */}
         <section
           id="self-hosted"
@@ -875,7 +892,8 @@ export default function Home() {
               <p className="text-text-secondary mb-8 text-base leading-relaxed md:text-lg">
                 The native iPhone app keeps Apple Health in two-way sync with
                 your server. On Android, or anywhere else, install the web app
-                from the browser.
+                from the browser. A sync app for Android phones is in early
+                preview.
               </p>
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
                 <a
@@ -1108,6 +1126,13 @@ export default function Home() {
               <RssIcon className="w-4 h-4" />
               RSS
             </a>
+            <Link
+              href="/security"
+              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+            >
+              <LockFooterIcon className="w-4 h-4" />
+              Security
+            </Link>
             <Link
               href="/privacy"
               className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"

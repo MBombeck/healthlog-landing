@@ -70,29 +70,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/dashboard-dark-960.92e5b23c.avif"
+          "src": "/screenshots/app/dashboard-dark-960.5e9e8b74.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/dashboard-dark-1680.92e5b23c.avif"
+          "src": "/screenshots/app/dashboard-dark-1680.5e9e8b74.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/dashboard-dark-2400.92e5b23c.avif"
+          "src": "/screenshots/app/dashboard-dark-2400.5e9e8b74.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/dashboard-dark-960.92e5b23c.webp"
+          "src": "/screenshots/app/dashboard-dark-960.5e9e8b74.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/dashboard-dark-1680.92e5b23c.webp"
+          "src": "/screenshots/app/dashboard-dark-1680.5e9e8b74.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/dashboard-dark-2400.92e5b23c.webp"
+          "src": "/screenshots/app/dashboard-dark-2400.5e9e8b74.webp"
         }
       ]
     },
@@ -100,29 +100,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/dashboard-light-960.d034bd74.avif"
+          "src": "/screenshots/app/dashboard-light-960.28319d44.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/dashboard-light-1680.d034bd74.avif"
+          "src": "/screenshots/app/dashboard-light-1680.28319d44.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/dashboard-light-2400.d034bd74.avif"
+          "src": "/screenshots/app/dashboard-light-2400.28319d44.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/dashboard-light-960.d034bd74.webp"
+          "src": "/screenshots/app/dashboard-light-960.28319d44.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/dashboard-light-1680.d034bd74.webp"
+          "src": "/screenshots/app/dashboard-light-1680.28319d44.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/dashboard-light-2400.d034bd74.webp"
+          "src": "/screenshots/app/dashboard-light-2400.28319d44.webp"
         }
       ]
     }
@@ -134,29 +134,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/day-panel-dark-960.99f4d9da.avif"
+          "src": "/screenshots/app/day-panel-dark-960.6fe43b3b.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/day-panel-dark-1680.99f4d9da.avif"
+          "src": "/screenshots/app/day-panel-dark-1680.6fe43b3b.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/day-panel-dark-2400.99f4d9da.avif"
+          "src": "/screenshots/app/day-panel-dark-2400.6fe43b3b.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/day-panel-dark-960.99f4d9da.webp"
+          "src": "/screenshots/app/day-panel-dark-960.6fe43b3b.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/day-panel-dark-1680.99f4d9da.webp"
+          "src": "/screenshots/app/day-panel-dark-1680.6fe43b3b.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/day-panel-dark-2400.99f4d9da.webp"
+          "src": "/screenshots/app/day-panel-dark-2400.6fe43b3b.webp"
         }
       ]
     },
@@ -164,29 +164,93 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/day-panel-light-960.bb21bd2f.avif"
+          "src": "/screenshots/app/day-panel-light-960.63cc4e54.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/day-panel-light-1680.bb21bd2f.avif"
+          "src": "/screenshots/app/day-panel-light-1680.63cc4e54.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/day-panel-light-2400.bb21bd2f.avif"
+          "src": "/screenshots/app/day-panel-light-2400.63cc4e54.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/day-panel-light-960.bb21bd2f.webp"
+          "src": "/screenshots/app/day-panel-light-960.63cc4e54.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/day-panel-light-1680.bb21bd2f.webp"
+          "src": "/screenshots/app/day-panel-light-1680.63cc4e54.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/day-panel-light-2400.bb21bd2f.webp"
+          "src": "/screenshots/app/day-panel-light-2400.63cc4e54.webp"
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "width": 3360,
+    "height": 2100,
+    "dark": {
+      "avif": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/integrations-dark-960.96ab8d89.avif"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/integrations-dark-1680.96ab8d89.avif"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/integrations-dark-2400.96ab8d89.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/integrations-dark-960.96ab8d89.webp"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/integrations-dark-1680.96ab8d89.webp"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/integrations-dark-2400.96ab8d89.webp"
+        }
+      ]
+    },
+    "light": {
+      "avif": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/integrations-light-960.e2b692a2.avif"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/integrations-light-1680.e2b692a2.avif"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/integrations-light-2400.e2b692a2.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/integrations-light-960.e2b692a2.webp"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/integrations-light-1680.e2b692a2.webp"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/integrations-light-2400.e2b692a2.webp"
         }
       ]
     }
@@ -198,29 +262,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/labs-dark-960.7bc7a756.avif"
+          "src": "/screenshots/app/labs-dark-960.228cc453.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/labs-dark-1680.7bc7a756.avif"
+          "src": "/screenshots/app/labs-dark-1680.228cc453.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/labs-dark-2400.7bc7a756.avif"
+          "src": "/screenshots/app/labs-dark-2400.228cc453.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/labs-dark-960.7bc7a756.webp"
+          "src": "/screenshots/app/labs-dark-960.228cc453.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/labs-dark-1680.7bc7a756.webp"
+          "src": "/screenshots/app/labs-dark-1680.228cc453.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/labs-dark-2400.7bc7a756.webp"
+          "src": "/screenshots/app/labs-dark-2400.228cc453.webp"
         }
       ]
     },
@@ -228,29 +292,93 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/labs-light-960.c576e480.avif"
+          "src": "/screenshots/app/labs-light-960.96b7cdd2.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/labs-light-1680.c576e480.avif"
+          "src": "/screenshots/app/labs-light-1680.96b7cdd2.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/labs-light-2400.c576e480.avif"
+          "src": "/screenshots/app/labs-light-2400.96b7cdd2.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/labs-light-960.c576e480.webp"
+          "src": "/screenshots/app/labs-light-960.96b7cdd2.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/labs-light-1680.c576e480.webp"
+          "src": "/screenshots/app/labs-light-1680.96b7cdd2.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/labs-light-2400.c576e480.webp"
+          "src": "/screenshots/app/labs-light-2400.96b7cdd2.webp"
+        }
+      ]
+    }
+  },
+  "meal-after": {
+    "width": 3360,
+    "height": 2100,
+    "dark": {
+      "avif": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/meal-after-dark-960.f3f7c481.avif"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/meal-after-dark-1680.f3f7c481.avif"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/meal-after-dark-2400.f3f7c481.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/meal-after-dark-960.f3f7c481.webp"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/meal-after-dark-1680.f3f7c481.webp"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/meal-after-dark-2400.f3f7c481.webp"
+        }
+      ]
+    },
+    "light": {
+      "avif": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/meal-after-light-960.ed087c30.avif"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/meal-after-light-1680.ed087c30.avif"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/meal-after-light-2400.ed087c30.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 960,
+          "src": "/screenshots/app/meal-after-light-960.ed087c30.webp"
+        },
+        {
+          "w": 1680,
+          "src": "/screenshots/app/meal-after-light-1680.ed087c30.webp"
+        },
+        {
+          "w": 2400,
+          "src": "/screenshots/app/meal-after-light-2400.ed087c30.webp"
         }
       ]
     }
@@ -326,21 +454,21 @@
       "avif": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-dashboard-dark-390.8d0a474d.avif"
+          "src": "/screenshots/app/phone-dashboard-dark-390.6c51a651.avif"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-dashboard-dark-780.8d0a474d.avif"
+          "src": "/screenshots/app/phone-dashboard-dark-780.6c51a651.avif"
         }
       ],
       "webp": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-dashboard-dark-390.8d0a474d.webp"
+          "src": "/screenshots/app/phone-dashboard-dark-390.6c51a651.webp"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-dashboard-dark-780.8d0a474d.webp"
+          "src": "/screenshots/app/phone-dashboard-dark-780.6c51a651.webp"
         }
       ]
     },
@@ -348,21 +476,21 @@
       "avif": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-dashboard-light-390.63c086e3.avif"
+          "src": "/screenshots/app/phone-dashboard-light-390.656ac978.avif"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-dashboard-light-780.63c086e3.avif"
+          "src": "/screenshots/app/phone-dashboard-light-780.656ac978.avif"
         }
       ],
       "webp": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-dashboard-light-390.63c086e3.webp"
+          "src": "/screenshots/app/phone-dashboard-light-390.656ac978.webp"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-dashboard-light-780.63c086e3.webp"
+          "src": "/screenshots/app/phone-dashboard-light-780.656ac978.webp"
         }
       ]
     }
@@ -374,21 +502,21 @@
       "avif": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-day-dark-390.16824cf5.avif"
+          "src": "/screenshots/app/phone-day-dark-390.e2e84ae9.avif"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-day-dark-780.16824cf5.avif"
+          "src": "/screenshots/app/phone-day-dark-780.e2e84ae9.avif"
         }
       ],
       "webp": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-day-dark-390.16824cf5.webp"
+          "src": "/screenshots/app/phone-day-dark-390.e2e84ae9.webp"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-day-dark-780.16824cf5.webp"
+          "src": "/screenshots/app/phone-day-dark-780.e2e84ae9.webp"
         }
       ]
     },
@@ -396,55 +524,55 @@
       "avif": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-day-light-390.e098b20c.avif"
+          "src": "/screenshots/app/phone-day-light-390.6a53c009.avif"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-day-light-780.e098b20c.avif"
+          "src": "/screenshots/app/phone-day-light-780.6a53c009.avif"
         }
       ],
       "webp": [
         {
           "w": 390,
-          "src": "/screenshots/app/phone-day-light-390.e098b20c.webp"
+          "src": "/screenshots/app/phone-day-light-390.6a53c009.webp"
         },
         {
           "w": 780,
-          "src": "/screenshots/app/phone-day-light-780.e098b20c.webp"
+          "src": "/screenshots/app/phone-day-light-780.6a53c009.webp"
         }
       ]
     }
   },
-  "search": {
+  "sleep-night": {
     "width": 3360,
     "height": 2100,
     "dark": {
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/search-dark-960.5a580983.avif"
+          "src": "/screenshots/app/sleep-night-dark-960.38f1a68d.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/search-dark-1680.5a580983.avif"
+          "src": "/screenshots/app/sleep-night-dark-1680.38f1a68d.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/search-dark-2400.5a580983.avif"
+          "src": "/screenshots/app/sleep-night-dark-2400.38f1a68d.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/search-dark-960.5a580983.webp"
+          "src": "/screenshots/app/sleep-night-dark-960.38f1a68d.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/search-dark-1680.5a580983.webp"
+          "src": "/screenshots/app/sleep-night-dark-1680.38f1a68d.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/search-dark-2400.5a580983.webp"
+          "src": "/screenshots/app/sleep-night-dark-2400.38f1a68d.webp"
         }
       ]
     },
@@ -452,93 +580,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/search-light-960.edf194ab.avif"
+          "src": "/screenshots/app/sleep-night-light-960.1941cc04.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/search-light-1680.edf194ab.avif"
+          "src": "/screenshots/app/sleep-night-light-1680.1941cc04.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/search-light-2400.edf194ab.avif"
+          "src": "/screenshots/app/sleep-night-light-2400.1941cc04.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/search-light-960.edf194ab.webp"
+          "src": "/screenshots/app/sleep-night-light-960.1941cc04.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/search-light-1680.edf194ab.webp"
+          "src": "/screenshots/app/sleep-night-light-1680.1941cc04.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/search-light-2400.edf194ab.webp"
-        }
-      ]
-    }
-  },
-  "sources": {
-    "width": 3360,
-    "height": 2100,
-    "dark": {
-      "avif": [
-        {
-          "w": 960,
-          "src": "/screenshots/app/sources-dark-960.bdd3dba9.avif"
-        },
-        {
-          "w": 1680,
-          "src": "/screenshots/app/sources-dark-1680.bdd3dba9.avif"
-        },
-        {
-          "w": 2400,
-          "src": "/screenshots/app/sources-dark-2400.bdd3dba9.avif"
-        }
-      ],
-      "webp": [
-        {
-          "w": 960,
-          "src": "/screenshots/app/sources-dark-960.bdd3dba9.webp"
-        },
-        {
-          "w": 1680,
-          "src": "/screenshots/app/sources-dark-1680.bdd3dba9.webp"
-        },
-        {
-          "w": 2400,
-          "src": "/screenshots/app/sources-dark-2400.bdd3dba9.webp"
-        }
-      ]
-    },
-    "light": {
-      "avif": [
-        {
-          "w": 960,
-          "src": "/screenshots/app/sources-light-960.b1005dab.avif"
-        },
-        {
-          "w": 1680,
-          "src": "/screenshots/app/sources-light-1680.b1005dab.avif"
-        },
-        {
-          "w": 2400,
-          "src": "/screenshots/app/sources-light-2400.b1005dab.avif"
-        }
-      ],
-      "webp": [
-        {
-          "w": 960,
-          "src": "/screenshots/app/sources-light-960.b1005dab.webp"
-        },
-        {
-          "w": 1680,
-          "src": "/screenshots/app/sources-light-1680.b1005dab.webp"
-        },
-        {
-          "w": 2400,
-          "src": "/screenshots/app/sources-light-2400.b1005dab.webp"
+          "src": "/screenshots/app/sleep-night-light-2400.1941cc04.webp"
         }
       ]
     }
@@ -550,29 +614,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/timeline-dark-960.babd4916.avif"
+          "src": "/screenshots/app/timeline-dark-960.1fb58365.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/timeline-dark-1680.babd4916.avif"
+          "src": "/screenshots/app/timeline-dark-1680.1fb58365.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/timeline-dark-2400.babd4916.avif"
+          "src": "/screenshots/app/timeline-dark-2400.1fb58365.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/timeline-dark-960.babd4916.webp"
+          "src": "/screenshots/app/timeline-dark-960.1fb58365.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/timeline-dark-1680.babd4916.webp"
+          "src": "/screenshots/app/timeline-dark-1680.1fb58365.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/timeline-dark-2400.babd4916.webp"
+          "src": "/screenshots/app/timeline-dark-2400.1fb58365.webp"
         }
       ]
     },
@@ -580,29 +644,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/timeline-light-960.b93cd1e7.avif"
+          "src": "/screenshots/app/timeline-light-960.20817340.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/timeline-light-1680.b93cd1e7.avif"
+          "src": "/screenshots/app/timeline-light-1680.20817340.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/timeline-light-2400.b93cd1e7.avif"
+          "src": "/screenshots/app/timeline-light-2400.20817340.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/timeline-light-960.b93cd1e7.webp"
+          "src": "/screenshots/app/timeline-light-960.20817340.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/timeline-light-1680.b93cd1e7.webp"
+          "src": "/screenshots/app/timeline-light-1680.20817340.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/timeline-light-2400.b93cd1e7.webp"
+          "src": "/screenshots/app/timeline-light-2400.20817340.webp"
         }
       ]
     }

@@ -5,6 +5,8 @@ import { AppScreen, type AppScreenName } from "@/components/AppScreen";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Marketing features page.
@@ -16,7 +18,7 @@ import { AnalyticsSettingsButton } from "@/components/analytics";
 
 const TITLE = "Features: everything HealthLog tracks";
 const DESCRIPTION =
-  "Everything HealthLog tracks, in one list: vitals, nutrition, medications, labs, documents, visits, the day view and timeline, record search, an optional AI Coach, sharing and export, device sync, and what it takes to run it on your own server.";
+  "Everything HealthLog tracks, one line each: vitals, sleep, meals, medications, labs, documents, device sync, sharing, and what it takes to run it.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,13 +32,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -60,16 +62,22 @@ const groups: Group[] = [
       ["Today", "A health score, the day's lead read and what needs a look, prepared overnight."],
       ["Vitals and trends", "Weight, blood pressure, heart rate, glucose, SpO₂, sleep, steps and more, each against your own target range."],
       ["Heart rate through the day", "The whole curve, not one resting number. Fine detail is kept for 90 days."],
-      ["Night timeline", "Each night's sleep stages in the order they came, night by night, at the top of the sleep page."],
+      ["Night timeline", "Each night's sleep stages in the order they came, with two lines of your choice over them: pulse, HRV, breathing rate, SpO₂ or temperature. A nap is listed on its own and never counts into the night."],
       ["ECG", "Single-lead recordings from a compatible watch, shown on an ECG grid and never interpreted."],
       ["Mood", "A one-tap face or five optional sliders, trended over 7, 30 and 90 days."],
-      ["Mental wellbeing", "WHO-5, PHQ-9 and GAD-7 self-checks. Off until you switch them on, answers encrypted."],
+      ["Mental wellbeing", "WHO-5, PHQ-9 and GAD-7 self-checks, one card each that says when you last filled it in and when it is due. Off until you switch them on, answers encrypted."],
       ["Cycle", "Symptothermal tracking with a careful forecast, which you can subscribe to in your own calendar. Off until you switch it on."],
       ["Nutrition", "Energy, protein, carbs, fat, sugar, fiber, sodium, potassium and alcohol next to water, caffeine, vitamins and minerals, from Apple Health and the supplements you take, as context rather than a verdict."],
+      ["Meals", "What your food tracker recorded, listed per day with energy and protein. HealthLog has no meal form of its own."],
       ["Energy balance", "What you ate set against resting and active energy, day by day, with a seven-day average. A day with something missing is left out, not counted as zero."],
       ["Daily targets", "An amount to reach or a limit to stay under for any nutrient, drawn on its chart instead of the reference. A food tracker can push its daily totals with a measurement token."],
       ["Weather and air", "Weather, air quality, pollen and UV for your city, compared with your days after the season is taken out."],
     ],
+    shot: {
+      name: "sleep-night",
+      alt: "HealthLog sleep page with last night's stages drawn in the order they came and pulse and HRV as lines over them, above a week of stage totals",
+      caption: "Last night, with pulse and HRV over the stages.",
+    },
   },
   {
     id: "medications",
@@ -118,16 +126,17 @@ const groups: Group[] = [
     color: "#ff79c6",
     items: [
       ["Day view", "Any date opens its day beside the page you are on, or as a sheet on a phone."],
-      ["Timeline", "Conditions, medications, vaccinations, visits, labs and life events on one axis, from years down to weeks. Your values, lab markers and your own symptoms run underneath, each lab reading as measured against its reference range."],
+      ["Timeline", "Conditions, medications, vaccinations, visits, labs and life events on one axis, from years down to weeks. Your values, lab markers and your own symptoms run underneath, each lab reading as measured against its reference range. On a wide screen the page uses the width."],
+      ["After a meal", "Open a meal to see pulse, glucose and symptoms one, two, three or six hours later."],
       ["Record search", "⌘K finds visits, conditions, document text, lab results, medications, workouts and your own notes."],
       ["AI Coach", "Answers from your own numbers and shows the steps it took. It asks when a question is ambiguous and remembers health details only with your consent."],
       ["AI providers", "Your ChatGPT subscription, an OpenAI or Anthropic key, a local model on Ollama, LM Studio or vLLM, or none. Named chains send each task where you choose, documents only to a local model if you like. A frugal, standard or full usage level, within the limit the admin sets, and Coach limits you can size to your own local model."],
       ["Correlations", "Sleep, mood, vitals and the weather side by side, without double-counting the season."],
     ],
     shot: {
-      name: "search",
-      alt: "HealthLog search with the query ramipril, showing the medication and three visits whose notes mention it",
-      caption: "One search, four hits: the medication and three visit notes.",
+      name: "meal-after",
+      alt: "A meal opened in HealthLog: lentil soup with its energy, protein, carbohydrates, fat and fiber, and the glucose reading three hours later with its peak",
+      caption: "Three hours after lunch: glucose, its peak and where it started.",
     },
   },
   {
@@ -149,22 +158,23 @@ const groups: Group[] = [
     title: "Connect",
     color: "#8be9fd",
     items: [
-      ["Withings, WHOOP, Oura, Polar, Strava", "OAuth sync, Withings with webhooks."],
+      ["Withings, WHOOP, Oura, Polar, Strava", "OAuth sync, Withings with webhooks. WHOOP brings its own sleep debt, the strain of each workout and naps."],
       ["Garmin", "Directly through Garmin's Personal API, with a key you create in Garmin Connect, including the heart-rate curve of each activity. Or through Apple Health or Health Connect."],
       ["Fitbit and Pixel Watch", "Through the Google Health API and your own Google Cloud client. Google shut the old Fitbit API on 30 October 2026; what you imported from it stays."],
       ["Nightscout", "Continuous glucose from your own instance."],
       ["Dawarich", "Distance, travel days and time away from home from your own instance. No places or coordinates are stored."],
       ["Apple Health", "Live two-way sync in the iPhone app, or an export.zip with your full history."],
+      ["Android", "HealthLog Sync, in early preview, pairs with a QR code and sends what Health Connect records as it arrives: readings, sleep, workouts, meals, water and periods."],
       ["Health Connect", "Upload an export. Apps you already connect directly are skipped."],
       ["Activity files (FIT)", "A .fit file or a Garmin export ZIP from Garmin, Wahoo, Coros, Polar or Strava becomes a workout with its heart-rate, speed, power and cadence curve, plus the training effect, load, recovery time and running dynamics the watch computed."],
       ["Source priority", "Per metric, you pick which source counts when two report the same day."],
-      ["Notifications", "Push, Telegram, ntfy, e-mail or a webhook. A tap opens the right page."],
+      ["Notifications", "Push, Telegram, ntfy, e-mail or a webhook, all set up in one place in the settings. A tap opens the right page."],
       ["Push relay", "Opt-in, for the iPhone app from the App Store: your server encrypts each notification for one device, and the relay run by the HealthLog project passes it to Apple without being able to read it."],
     ],
     shot: {
-      name: "sources",
-      alt: "HealthLog source priority settings ranking Apple Health, Withings and manual entry for steps, with the winning source for each other metric",
-      caption: "Source priority. The other readings stay stored.",
+      name: "integrations",
+      alt: "HealthLog integrations settings with two lists: Apple Health and HealthLog Sync as data sources and ntfy as a delivery channel, each marked Active with the time of its last delivery",
+      caption: "What is connected, and whether it is working.",
     },
   },
   {
@@ -179,7 +189,7 @@ const groups: Group[] = [
       ["Sign-in", "Passkeys, password with 2FA, or OpenID Connect single sign-on."],
       ["No telemetry", "Three small checks (update, password breach, sign-in location), none with health data, each can be switched off."],
       ["API", "A documented REST API with scoped tokens and an OpenAPI 3.1 contract."],
-      ["Languages", "English, German, Spanish, French, Italian, Polish, Korean, Dutch, Brazilian Portuguese and Russian."],
+      ["Languages", "English, German, Spanish, French, Italian, Polish, Korean, Dutch, Brazilian Portuguese, Russian and Simplified Chinese."],
       ["Not a medical device", "HealthLog shows and explains your data. It does not diagnose."],
     ],
   },
@@ -188,6 +198,15 @@ const groups: Group[] = [
 export default function FeaturesPage() {
   return (
     <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+      <JsonLd
+        data={pageJsonLd({
+          path: "/features",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumb: "Features",
+        })}
+      />
+      <SkipLink />
       <div className="noise-overlay" />
 
       {/* Top bar */}
@@ -249,7 +268,7 @@ export default function FeaturesPage() {
           <p className="text-text-secondary text-base leading-relaxed md:text-lg">
             One line each. The{" "}
             <a
-              className="text-purple hover:underline"
+              className="text-purple underline underline-offset-2"
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
@@ -257,7 +276,7 @@ export default function FeaturesPage() {
               docs
             </a>{" "}
             have the detail, the{" "}
-            <Link className="text-purple hover:underline" href="/security">
+            <Link className="text-purple underline underline-offset-2" href="/security">
               security page
             </Link>{" "}
             the threat model.
@@ -366,7 +385,7 @@ export default function FeaturesPage() {
             >
               Security &amp; privacy
             </Link>{" "}
-            · HealthLog — source available under{" "}
+            · HealthLog, source available under{" "}
             <a
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
