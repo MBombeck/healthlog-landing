@@ -940,10 +940,14 @@ p, li, summary {
   color: var(--text-primary);
   font-weight: 600;
 }
-/* Body links: coloured, no underline (underlines in running text distract). */
+/* Body links: coloured, with a faint underline. Colour alone does not tell a
+   link from the text around it for every reader. */
 .prose-learn a {
   color: var(--cyan);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 233, 253, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   border-bottom: none;
   transition: color 0.15s ease;
 }
@@ -952,11 +956,13 @@ p, li, summary {
 }
 /* Footnote reference markers in the text: no underline, just the coloured number. */
 .prose-learn sup a {
+  text-decoration: none;
   border-bottom: none;
   font-weight: 600;
 }
 /* But inside the Sources list, the link to each source IS underlined. */
 .prose-learn .footnotes a {
+  text-decoration: none;
   border-bottom: 1px solid rgba(139, 233, 253, 0.3);
 }
 .prose-learn .footnotes a:hover {

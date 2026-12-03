@@ -25,7 +25,8 @@ export function LanguageSwitcher({
     <details className="lang-switcher">
       <summary
         className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm transition-colors"
-        aria-label={label}
+        // The visible language name stays part of the accessible name.
+        aria-label={`${label}: ${LOCALE_LABELS[current]}`}
       >
         <GlobeIcon />
         {LOCALE_LABELS[current]}

@@ -72,17 +72,19 @@ export function LearnHub({ locale }: { locale: Locale }) {
           if (articles.length === 0) return null;
           return (
             <section key={category} data-learn-section className="space-y-5">
-              <Link
-                href={`${learnHubPath(locale)}/topic/${category}`}
-                className="section-label inline-flex w-fit transition-opacity hover:opacity-80"
-                style={{
-                  color: CATEGORY_COLOR[category],
-                  borderColor: `${CATEGORY_COLOR[category]}33`,
-                  backgroundColor: `${CATEGORY_COLOR[category]}0d`,
-                }}
-              >
-                {meta.categories[category]}
-              </Link>
+              <h2>
+                <Link
+                  href={`${learnHubPath(locale)}/topic/${category}`}
+                  className="section-label inline-flex w-fit transition-opacity hover:opacity-80"
+                  style={{
+                    color: CATEGORY_COLOR[category],
+                    borderColor: `${CATEGORY_COLOR[category]}33`,
+                    backgroundColor: `${CATEGORY_COLOR[category]}0d`,
+                  }}
+                >
+                  {meta.categories[category]}
+                </Link>
+              </h2>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {articles.map((a) => {
                   const am = meta.articles[a.slug];

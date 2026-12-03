@@ -63,6 +63,7 @@ server { \
     server_name _; \
     root /usr/share/nginx/html; \
     index index.html; \
+    absolute_redirect off; \
     \
     add_header X-Content-Type-Options "nosniff" always; \
     add_header Referrer-Policy "strict-origin-when-cross-origin" always; \
@@ -107,7 +108,7 @@ server { \
         return 301 /$1; \
     } \
     \
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ { \
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|webp|avif)$ { \
         expires 1y; \
         add_header Cache-Control "public, immutable"; \
     } \

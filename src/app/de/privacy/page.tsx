@@ -19,6 +19,7 @@ import {
   type SubProcessorLabels,
 } from "@/components/privacy/privacy-layout";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
 
 /**
  * Deutsche Fassung der Datenschutzerklaerung (/de/privacy).
@@ -48,13 +49,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "de_DE",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -93,6 +94,14 @@ const TOC = [
 export default function DatenschutzSeite() {
   return (
     <PrivacyShell
+      skipLabel="Zum Inhalt springen"
+      jsonLd={pageJsonLd({
+        path: PRIVACY_PATH_DE,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumb: "Datenschutzerklärung",
+        lang: "de",
+      })}
       supportLabel="Support"
       switchHref={PRIVACY_PATH_EN}
       switchLabel="English"
@@ -237,7 +246,7 @@ export default function DatenschutzSeite() {
           im{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             Impressum
           </Link>
@@ -1084,7 +1093,7 @@ export default function DatenschutzSeite() {
           Fragen zum Relay richten Sie an{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             privacy@healthlog.dev
           </a>
@@ -1379,7 +1388,7 @@ export default function DatenschutzSeite() {
           iOS-Anwendung schreiben Sie an{" "}
           <a
             href="mailto:support@healthlog.dev?subject=DSGVO-Anfrage"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             support@healthlog.dev
           </a>
@@ -1404,14 +1413,14 @@ export default function DatenschutzSeite() {
           Allgemeine Supportfragen gehören auf die{" "}
           <Link
             href="/support"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             Support-Seite
           </Link>
           . Die Postanschrift des Betreibers steht im{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             Impressum
           </Link>

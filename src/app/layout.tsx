@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -5,6 +8,7 @@ import "./globals.css";
 import { Analytics } from "@/components/analytics";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
+import { OG_IMAGE } from "@/content/site";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-display",
@@ -25,79 +29,64 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",
+  // Small labels only; not worth a place in front of the hero image.
+  preload: false,
 });
 
+// public/locale-redirect.js stays the single source (its test imports it);
+// comments are dropped here so the inline copy is small.
+const localeRedirect = readFileSync(
+  join(process.cwd(), "public/locale-redirect.js"),
+  "utf8",
+)
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/^\s*\/\/.*$/gm, "")
+  .replace(/\n\s*\n/g, "\n");
+
+const TITLE = "HealthLog: Self-Hosted Health Tracker and Health Record";
+const DESCRIPTION =
+  "A self-hosted health record: Apple Health, Withings, Garmin, labs, medications and doctor visits on one timeline on your own server. Free for noncommercial use.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://healthlog.dev"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "HealthLog: Self-Hosted Health Tracker and Health Record",
+    default: TITLE,
     template: "%s | HealthLog",
   },
-  description:
-    "A self-hosted health record: Apple Health, Withings, Garmin, labs, medications and doctor visits on one timeline on your own server. Free for noncommercial use.",
-  keywords: [
-    "self-hosted health tracker",
-    "health tracking app",
-    "source available health app",
-    "Apple Health sync",
-    "HealthKit self-hosted",
-    "iOS health app self-hosted",
-    "medication management",
-    "medication compliance tracker",
-    "blood pressure tracker",
-    "blood glucose tracker",
-    "weight tracker",
-    "mood tracker",
-    "self-hosted PWA",
-    "health dashboard",
-    "Withings integration",
-    "Withings self-hosted",
-    "AI health insights",
-    "doctor report PDF",
-    "privacy-first health app",
-    "Docker health app",
-  ],
+  description: DESCRIPTION,
   manifest: "/site.webmanifest",
   icons: {
     icon: "/favicon.svg",
     apple: [{ rel: "apple-touch-icon", url: "/apple-touch-icon.png" }],
   },
   alternates: {
-    canonical: "https://healthlog.dev",
+    canonical: SITE_ORIGIN,
     // The home page exists in English only; the learn articles carry their
     // own per-locale alternates. Naming the language here keeps crawlers from
     // guessing, and x-default points them at the same page.
     languages: {
-      en: "https://healthlog.dev",
-      "x-default": "https://healthlog.dev",
+      en: SITE_ORIGIN,
+      "x-default": SITE_ORIGIN,
     },
     types: {
       "application/rss+xml": `${SITE_ORIGIN}/learn/feed.xml`,
     },
   },
+  // Search result, link preview and card say the same thing.
   openGraph: {
-    title: "HealthLog — Self-Hosted Health Tracking with Full Data Ownership",
-    description:
-      "Track weight, blood pressure, glucose, medications, and mood on your own server. Native iOS app with live Apple Health sync, Withings devices, AI insights. AES-256-GCM encrypted, source available.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
-    url: "https://healthlog.dev",
+    url: SITE_ORIGIN,
     siteName: "HealthLog",
     locale: "en_US",
-    images: [
-      {
-        url: "https://healthlog.dev/og-image-source-available.png",
-        width: 1200,
-        height: 630,
-        alt: "HealthLog dashboard with the health score, today's medications, sleep and cycle, and tiles for weight, blood pressure, resting heart rate, heart-rate variability and mood",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HealthLog — Self-Hosted Health Tracking App",
-    description:
-      "Track weight, blood pressure, glucose, medications, and mood on your own server. Native iOS app with live Apple Health sync. AES-256-GCM encrypted, source available, Docker-ready.",
-    images: ["https://healthlog.dev/og-image-source-available.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -158,15 +147,14 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/*
-          Render-blocking, runs before the body paints: selects the matching
-          /learn locale on first visit (browser language) and honours an
-          explicit switcher choice on return visits, with no flash. Static
-          export has no server/edge layer, so detection lives here. The
-          synchronous (render-blocking) load is deliberate — it must resolve
-          before the body paints, otherwise the wrong language flashes first.
+          Selects the matching /learn locale on first visit (browser language)
+          and honours an explicit switcher choice on return visits. It has to
+          run before the body paints or the wrong language flashes first, so
+          it is inlined: the same script as a file cost every page a
+          render-blocking request. The build hashes it into the CSP like every
+          other inline script.
         */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/locale-redirect.js" />
+        <script dangerouslySetInnerHTML={{ __html: localeRedirect }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}

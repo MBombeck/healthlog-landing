@@ -19,6 +19,7 @@ import {
   type SubProcessorLabels,
 } from "@/components/privacy/privacy-layout";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
 
 /**
  * Public privacy policy for the marketing site (English).
@@ -57,13 +58,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -99,6 +100,14 @@ const TOC = [
 export default function PrivacyPage() {
   return (
     <PrivacyShell
+      skipLabel="Skip to content"
+      jsonLd={pageJsonLd({
+        path: PRIVACY_PATH_EN,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumb: "Privacy policy",
+        lang: "en",
+      })}
       supportLabel="Support"
       switchHref={PRIVACY_PATH_DE}
       switchLabel="Deutsch"
@@ -232,7 +241,7 @@ export default function PrivacyPage() {
           are on the{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             imprint
           </Link>
@@ -1045,7 +1054,7 @@ export default function PrivacyPage() {
           the device. Questions about the relay go to{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             privacy@healthlog.dev
           </a>
@@ -1322,7 +1331,7 @@ export default function PrivacyPage() {
           application, write to{" "}
           <a
             href="mailto:support@healthlog.dev?subject=GDPR%20request"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             support@healthlog.dev
           </a>
@@ -1345,14 +1354,14 @@ export default function PrivacyPage() {
           General support questions belong on the{" "}
           <Link
             href="/support"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             support page
           </Link>
           . The postal address of the operator is on the{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-purple hover:text-cyan underline underline-offset-2"
           >
             imprint
           </Link>

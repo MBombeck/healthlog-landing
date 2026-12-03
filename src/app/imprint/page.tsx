@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Legal notice / Impressum for the marketing site.
@@ -28,13 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -60,6 +62,15 @@ function Section({ id, title, children }: SectionProps) {
 export default function ImprintPage() {
   return (
     <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+      <JsonLd
+        data={pageJsonLd({
+          path: "/imprint",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumb: "Imprint",
+        })}
+      />
+      <SkipLink />
       <div className="noise-overlay" />
 
       <header
@@ -114,7 +125,7 @@ export default function ImprintPage() {
             Email:{" "}
             <a
               href="mailto:support@healthlog.dev"
-              className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+              className="text-purple hover:text-cyan underline underline-offset-2"
             >
               support@healthlog.dev
             </a>
@@ -153,7 +164,7 @@ export default function ImprintPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+              className="text-purple hover:text-cyan underline underline-offset-2"
             >
               PolyForm Noncommercial License 1.0.0
             </a>
@@ -166,7 +177,7 @@ export default function ImprintPage() {
 
         <footer className="text-text-tertiary mt-12 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
           <p>
-            HealthLog — source available under{" "}
+            HealthLog, source available under{" "}
             <a
               href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
               target="_blank"

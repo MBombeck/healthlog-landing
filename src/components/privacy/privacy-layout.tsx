@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Layout pieces shared by the English (/privacy) and German (/de/privacy)
@@ -47,7 +48,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+      className="text-purple hover:text-cyan underline underline-offset-2"
     >
       {children}
     </a>
@@ -114,6 +115,10 @@ interface TocEntry {
 }
 
 interface PrivacyShellProps {
+  /** Label of the jump link past the top bar, in the page's language. */
+  skipLabel: string;
+  /** WebPage and BreadcrumbList for this rendering. */
+  jsonLd: object;
   /** Header link to the support page. */
   supportLabel: string;
   /** Language switch: where the other rendering lives and what to call it. */
@@ -132,6 +137,8 @@ interface PrivacyShellProps {
 }
 
 export function PrivacyShell({
+  skipLabel,
+  jsonLd,
   supportLabel,
   switchHref,
   switchLabel,
@@ -147,6 +154,8 @@ export function PrivacyShell({
 }: PrivacyShellProps) {
   return (
     <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+      <JsonLd data={jsonLd} />
+      <SkipLink label={skipLabel} />
       <div className="noise-overlay" />
 
       {/* Top bar: a visible home link so an App Store reviewer can confirm

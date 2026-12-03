@@ -7,7 +7,7 @@ import Link from "next/link";
  */
 export default function NotFound() {
   return (
-    <div className="bg-void text-text-primary relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-20 text-center">
+    <main className="bg-void text-text-primary relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-20 text-center">
       <div className="noise-overlay" />
       <div className="aurora" aria-hidden="true" />
       <div className="aurora-pink" aria-hidden="true" />
@@ -27,14 +27,12 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="text-text-secondary mx-auto mt-4 max-w-md text-base leading-relaxed">
-          The page you were looking for has moved or never existed. Let&apos;s
-          get you back on track.
+          This page has moved or never existed.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link href="/" className="cta-button group">
             <span>Back home</span>
-            <span aria-hidden="true">→</span>
           </Link>
           <Link href="/learn" className="cta-secondary group">
             <span>Browse the guides</span>
@@ -49,6 +47,6 @@ export default function NotFound() {
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Marketing security & privacy page.
@@ -13,9 +15,9 @@ import { AnalyticsSettingsButton } from "@/components/analytics";
  * Dracula chrome, minimal top bar, footer back-link. Server component.
  */
 
-const TITLE = "Security & privacy — your data, your server";
+const TITLE = "Security and privacy: your data, your server";
 const DESCRIPTION =
-  "How HealthLog protects health data: AES-256-GCM at rest with versioned key rotation, passkeys, Argon2id and two-factor auth, server-side sessions and hashed API tokens, revocable access between two accounts at a read or an add-only level, refused by default on every route, an off-by-default OAuth-scoped AI assistant connector, an encrypted document vault with blind-index search and untrusted-document chat, self-hosting on your own infrastructure, and no usage telemetry. Source available.";
+  "How HealthLog protects health data: AES-256-GCM at rest, passkeys and two-factor sign-in, hashed API tokens, no telemetry, all on your own server.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -93,6 +95,15 @@ const TOC = [
 export default function SecurityPage() {
   return (
     <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+      <JsonLd
+        data={pageJsonLd({
+          path: "/security",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumb: "Security and privacy",
+        })}
+      />
+      <SkipLink />
       <div className="noise-overlay" />
 
       {/* Top bar */}
@@ -195,7 +206,7 @@ export default function SecurityPage() {
               className="h-auto w-full rounded-md"
             />
             <p className="text-text-tertiary mt-3 px-1 text-xs leading-relaxed">
-              A self-hosted topology — app and database on infrastructure you
+              A self-hosted topology: app and database on infrastructure you
               control, integrations opt-in.
             </p>
           </div>
@@ -233,7 +244,7 @@ export default function SecurityPage() {
               className="h-auto w-full rounded-md"
             />
             <p className="text-text-tertiary mt-3 px-1 text-xs leading-relaxed">
-              The security model — what is encrypted, what is hashed, and how
+              The security model: what is encrypted, what is hashed, and how
               sign-in fits together.
             </p>
           </div>
@@ -246,8 +257,8 @@ export default function SecurityPage() {
           title="Phishing-resistant sign-in first"
         >
           <p>
-            HealthLog supports passkeys (WebAuthn) as the primary sign-in path —
-            phishing-resistant, with nothing to type and nothing to leak. On iOS
+            HealthLog supports passkeys (WebAuthn) as the primary sign-in path.
+            They resist phishing, with nothing to type and nothing to leak. On iOS
             that means Face ID or Touch ID against your own server.
           </p>
           <p>
@@ -257,8 +268,8 @@ export default function SecurityPage() {
           </p>
           <p>
             Two-factor authentication is available with TOTP authenticator apps
-            or a WebAuthn security key, and sensitive actions — changing your
-            password among them — require a fresh second-factor check rather
+            or a WebAuthn security key, and sensitive actions, changing your
+            password among them, require a fresh second-factor check rather
             than riding on an old session.
           </p>
         </SecuritySection>
@@ -274,7 +285,7 @@ export default function SecurityPage() {
             client could replay. The session cookie carries a purpose-generated
             random secret and only its keyed HMAC-SHA-256 hash is stored, so the
             value in the browser exists nowhere on the server. API tokens are
-            held the same way — never as plaintext, so a database read alone
+            held the same way, never as plaintext, so a database read alone
             never yields a usable credential.
           </p>
           <p>
@@ -423,7 +434,7 @@ export default function SecurityPage() {
         >
           <p>
             The optional Model Context Protocol server lets an MCP-compatible
-            assistant read your record — and, with a write-scoped token, log a
+            assistant read your record and, with a write-scoped token, log a
             confirmed entry. It is off until you enable the module, and it stays
             dark unless an instance URL is configured.
           </p>
@@ -445,7 +456,7 @@ export default function SecurityPage() {
           <p>
             The optional document vault keeps your letters, reports and scans
             encrypted at rest, alongside the rest of your record. It is off
-            until you switch it on, and — as with every AI surface — a document
+            until you switch it on, and as with every AI surface a document
             is only sent to an AI provider for a read you consented to. By
             default that is one document at a time, on the action you tap.
             Automatic reading is a separate, off-by-default switch; turning it
@@ -462,7 +473,7 @@ export default function SecurityPage() {
           <p>
             A share link is time-boxed and revocable: you set when it expires
             and you can pull it back at any moment. Photos are stripped of their
-            camera metadata — location included — before a shared copy ever
+            camera metadata, location included, before a shared copy ever
             leaves your server, and the QR code simply carries that same
             short-lived link.
           </p>
@@ -531,7 +542,7 @@ export default function SecurityPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+              className="text-purple hover:text-cyan underline underline-offset-2"
             >
               PolyForm Noncommercial License 1.0.0
             </a>
@@ -584,7 +595,7 @@ export default function SecurityPage() {
             >
               Features
             </Link>{" "}
-            · HealthLog — source available under{" "}
+            · HealthLog, source available under{" "}
             <a
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"

@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Public support landing.
@@ -27,9 +29,9 @@ import { AnalyticsSettingsButton } from "@/components/analytics";
 const LAST_UPDATED = "2026-05-16";
 const SUPPORT_EMAIL = "support@healthlog.dev";
 
-const TITLE = "Support";
+const TITLE = "Support: install, configure and get help";
 const DESCRIPTION =
-  "How to install, configure, and get help with HealthLog — the self-hosted health-tracking PWA.";
+  "How to install and configure HealthLog, the self-hosted health record, where to ask questions and how to report a problem.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,13 +45,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -106,6 +108,15 @@ function ResourceCard({
 export default function SupportPage() {
   return (
     <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+      <JsonLd
+        data={pageJsonLd({
+          path: "/support",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumb: "Support",
+        })}
+      />
+      <SkipLink />
       <div className="noise-overlay" />
 
       <header
@@ -206,9 +217,9 @@ export default function SupportPage() {
           </h2>
           <div className="glass-card space-y-4 p-6">
             <p className="text-text-secondary text-sm leading-relaxed">
-              For matters that cannot be discussed in public — security
+              For matters that cannot be discussed in public (security
               disclosures, GDPR data-subject requests, or App Store review
-              correspondence — email the maintainer directly:
+              correspondence), email the maintainer directly:
             </p>
             <p className="text-text-primary font-mono text-base">
               <a
@@ -271,7 +282,7 @@ export default function SupportPage() {
               Privacy and data-handling details are covered separately on the{" "}
               <Link
                 href="/privacy"
-                className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+                className="text-purple hover:text-cyan underline underline-offset-2"
               >
                 privacy policy
               </Link>
@@ -282,7 +293,7 @@ export default function SupportPage() {
 
         <footer className="text-text-tertiary mt-12 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
           <p>
-            HealthLog — source available under{" "}
+            HealthLog, source available under{" "}
             <a
               href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
               target="_blank"
