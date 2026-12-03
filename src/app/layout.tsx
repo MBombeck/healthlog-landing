@@ -2,36 +2,15 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
+// Inter's faces, self-hosted; see the module. Before globals.css, where the
+// stack that names them lives.
+import "./fonts/inter";
 import "./globals.css";
 
 import { Analytics } from "@/components/analytics";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { OG_IMAGE } from "@/content/site";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  // Small labels only; not worth a place in front of the hero image.
-  preload: false,
-});
 
 // public/locale-redirect.js stays the single source (its test imports it);
 // comments are dropped here so the inline copy is small.
@@ -168,7 +147,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
+        className="antialiased"
       >
         {children}
         {/*
