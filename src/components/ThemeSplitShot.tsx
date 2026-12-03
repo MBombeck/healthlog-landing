@@ -1,10 +1,10 @@
 const DESKTOP = [
-  { w: 1200, src: "/screenshots/theme/theme-split-desktop-1200.d5de4468.webp" },
-  { w: 2400, src: "/screenshots/theme/theme-split-desktop-2400.d5de4468.webp" },
+  { w: 1200, src: "/screenshots/theme/theme-split-desktop-1200.dda37304.webp" },
+  { w: 2400, src: "/screenshots/theme/theme-split-desktop-2400.dda37304.webp" },
 ];
 const PHONE = [
-  { w: 585, src: "/screenshots/theme/theme-split-phone-585.fd7a0908.webp" },
-  { w: 1170, src: "/screenshots/theme/theme-split-phone-1170.fd7a0908.webp" },
+  { w: 585, src: "/screenshots/theme/theme-split-phone-585.827993f5.webp" },
+  { w: 1170, src: "/screenshots/theme/theme-split-phone-1170.827993f5.webp" },
 ];
 
 const srcSet = (list: { w: number; src: string }[]) =>
