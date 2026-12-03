@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// A missing page is not the home page: no canonical pointing there, and one
+// robots answer instead of the layout's "index" beside the built-in "noindex".
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+  alternates: {},
+};
 
 /**
  * Branded 404 for the marketing site. Self-contained server component that
