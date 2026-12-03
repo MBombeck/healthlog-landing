@@ -433,19 +433,88 @@ export default function PrivacyPage() {
 
         <SubHeading>4.3 Apple Health (iOS application)</SubHeading>
         <p>
-          When the user grants the iOS application read access to Apple
-          HealthKit, HealthLog reads samples for a fixed set of identifiers
-          (body mass, body fat percentage, body temperature, blood pressure
-          systolic / diastolic, blood glucose, oxygen saturation, heart rate,
-          resting heart rate, heart-rate variability SDNN, VO₂ max, step count,
-          active energy burned, flights climbed, walking / running distance,
-          environmental and headphone audio exposure, time in daylight, and
-          sleep analysis with full per-stage granularity). HealthKit data
-          remains on the user&apos;s device and the user&apos;s iCloud-backed
-          Health store; the iOS application copies relevant samples to the
-          user&apos;s HealthLog account so the web surface can render the same
-          trends.
+          The iOS application asks for Apple Health access through Apple&apos;s
+          own permission screen, type by type, and the user decides for each
+          type whether to allow it. Apple Health keeps its data on the
+          user&apos;s device and in the user&apos;s iCloud-backed Health store.
+          The app copies samples of the allowed types to the user&apos;s own
+          HealthLog instance so the web surface can show the same trends. It
+          sends a type only once that instance accepts it.
         </p>
+        <p>The permission screen shown during setup asks to read these types:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Heart and vitals: heart rate, resting heart rate, walking heart rate
+            average, heart rate recovery after one minute, heart rate
+            variability (SDNN, and RMSSD on iOS 27 and later), atrial
+            fibrillation burden, blood pressure (systolic and diastolic), blood
+            oxygen, respiratory rate, body temperature, blood glucose, VO₂ max,
+            sleeping wrist temperature and breathing disturbances during sleep.
+          </li>
+          <li>
+            Heart and safety notifications: irregular rhythm, high and low heart
+            rate, walking steadiness, sleep apnea, and loud environmental or
+            headphone audio.
+          </li>
+          <li>ECG: electrocardiogram recordings made with Apple Watch.</li>
+          <li>
+            Body measurements: weight, body mass index, body fat percentage,
+            lean body mass and waist circumference.
+          </li>
+          <li>
+            Activity: steps, active energy, resting energy, exercise minutes,
+            stand minutes and stand hours, flights climbed, walking and running
+            distance, cycling distance, rowing distance and speed, running
+            speed, power, stride length, ground contact time and vertical
+            oscillation, physical effort, workout effort (rated and estimated)
+            and time in daylight.
+          </li>
+          <li>
+            Mobility: walking speed, step length, walking asymmetry, double
+            support time, walking steadiness, stair ascent and descent speed,
+            six-minute walk distance and number of falls.
+          </li>
+          <li>Workouts: workout sessions.</li>
+          <li>Sleep: sleep analysis with each sleep stage.</li>
+          <li>
+            Mood and mindfulness: State of Mind entries and mindful sessions.
+          </li>
+          <li>
+            Breathing and treatment: inhaler usage, forced expiratory volume in
+            one second, forced vital capacity, peak expiratory flow and insulin
+            delivery.
+          </li>
+          <li>Hearing: environmental and headphone sound levels.</li>
+        </ul>
+        <p>
+          Other types are asked for only after the user switches the matching
+          feature on, each in a permission request of its own:
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Workout routes: the GPS track of a workout, when the user switches
+            on sending routes.
+          </li>
+          <li>
+            Cycle, when cycle tracking is on: menstrual flow, spotting, cervical
+            mucus, ovulation, pregnancy and progesterone test results, sexual
+            activity, contraception, basal body temperature, and the cycle
+            symptoms Apple Health records (abdominal cramps, acne, appetite
+            changes, bloating, breast pain, fatigue, headache, lower back pain,
+            mood changes, nausea and sleep changes).
+          </li>
+          <li>
+            Nutrition and macronutrients, when the nutrients module is on:
+            dietary energy, protein, carbohydrates, fat, saturated fat, sugar,
+            fiber, cholesterol, sodium, potassium, water, caffeine and 24
+            vitamins and minerals.
+          </li>
+          <li>
+            Medications, on iOS 26 and later: the medications in the Apple
+            Health medications list and the doses logged for them. Apple lets
+            the user pick which medications to share.
+          </li>
+        </ul>
         <p>
           The iOS application also reads lab results from Apple Health Records,
           the clinical records a provider makes available in the Health app, but
@@ -455,11 +524,28 @@ export default function PrivacyPage() {
           other lab result. The other clinical record types are not read.
         </p>
         <p>
-          Write access is requested for a subset (body mass, blood-pressure
-          systolic / diastolic, blood glucose) so manual entries made inside the
-          iOS app can flow back into HealthKit. The user controls both
-          directions in the iOS Health app&apos;s permission surface and may
-          revoke at any time.
+          The app writes to Apple Health only the types the user has allowed it
+          to write in the same permission screens. It writes back what the user
+          records in HealthLog: measurements entered by hand or taken with a
+          paired Bluetooth device (weight, body mass index, body fat
+          percentage, blood pressure, blood glucose, heart rate, resting heart
+          rate, heart rate variability, VO₂ max, body temperature and blood
+          oxygen), mood check-ins as State of Mind entries and, with cycle
+          tracking on, the cycle entries the user logs. In HealthLog&apos;s
+          Apple Health settings the user can switch writing off for each type;
+          heart rate is not written by default. Values that came from Apple
+          Health or from another connected service are not written back. The
+          app never writes workouts, routes, ECG recordings, nutrition,
+          medications or lab results. The user can change or revoke every
+          permission at any time in the Health app or in the iOS Settings app.
+        </p>
+        <p>
+          Since version 1.7.1 the iOS application has a demo mode. &quot;Try
+          without a server&quot; on the server address screen during setup
+          opens the app with
+          invented sample data. That data stays on the device, the app sends no
+          requests while the demo runs, and ending the demo erases the sample
+          data.
         </p>
 
         <SubHeading>4.4 Connected devices and services (optional)</SubHeading>
@@ -657,11 +743,17 @@ export default function PrivacyPage() {
             No third-party advertising identifiers, fingerprints, or cross-app
             tracking.
           </li>
-          <li>No payment information (the application has no paid tier).</li>
           <li>
-            No precise background location (workouts only carry GPS when the
-            user attaches a route, and the environmental module stores only a
-            coarse home location).
+            No payment information. The iOS application is a one-time purchase
+            in the App Store, with no subscription and no in-app purchase. Apple
+            handles the payment, and neither the developer nor a HealthLog
+            instance receives payment details.
+          </li>
+          <li>
+            No precise background location (workouts carry GPS only when the
+            user attaches a route or switches on sending routes from Apple
+            Health, and the environmental module stores only a coarse home
+            location).
           </li>
           <li>No social-network identifiers or contact-list scrapes.</li>
           <li>
@@ -1276,9 +1368,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <span className="text-foreground font-medium">Location</span>: not
-            collected, except for an optional GPS route the user attaches
-            manually to a workout and the coarse home location of the optional
-            environmental module.
+            collected, except for an optional workout GPS route the user
+            attaches or sends from Apple Health, and the coarse home location of
+            the optional environmental module.
           </li>
           <li>
             <span className="text-foreground font-medium">
