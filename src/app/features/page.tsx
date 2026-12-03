@@ -12,7 +12,7 @@ import { JsonLd, SkipLink } from "@/components/PageMeta";
  * Marketing features page.
  *
  * A deep, indexable expansion of what the homepage only summarises. Self-
- * contained: its own dark Dracula chrome (defined in `globals.css`), a minimal
+ * contained: its own chrome (defined in `globals.css`), a minimal
  * top bar linking home, and a footer that links back. Server component.
  */
 
@@ -48,7 +48,6 @@ type Item = [title: string, line: string];
 type Group = {
   id: string;
   title: string;
-  color: string;
   items: Item[];
   shot?: { name: AppScreenName; alt: string; caption: string };
 };
@@ -57,7 +56,6 @@ const groups: Group[] = [
   {
     id: "every-day",
     title: "Every day",
-    color: "#8be9fd",
     items: [
       ["Today", "A health score, the day's lead read and what needs a look, prepared overnight."],
       ["Vitals and trends", "Weight, blood pressure, heart rate, glucose, SpO₂, sleep, steps and more, each against your own target range."],
@@ -82,7 +80,6 @@ const groups: Group[] = [
   {
     id: "medications",
     title: "Medications",
-    color: "#50fa7b",
     items: [
       ["Any schedule", "Fixed times, calendar rules, rolling intervals, cyclic courses, as needed or a single dose."],
       ["Doses that log themselves", "For a supplement you never miss. Anything you log or skip by hand wins."],
@@ -101,7 +98,6 @@ const groups: Group[] = [
   {
     id: "record",
     title: "Your record",
-    color: "#ffb86c",
     items: [
       ["Lab results", "Each value on its reference range, the range printed on the report first, converted into one unit with the printed value kept, and grouped by panel if you like. Results from Apple Health's Health Records come in with the Apple Health export."],
       ["Longevity panel", "ApoB, Lp(a), hs-CRP, HbA1c, insulin, eGFR, the omega-3 index and more."],
@@ -123,7 +119,6 @@ const groups: Group[] = [
   {
     id: "understand",
     title: "Find and understand",
-    color: "#ff79c6",
     items: [
       ["Day view", "Any date opens its day beside the page you are on, or as a sheet on a phone."],
       ["Timeline", "Conditions, medications, vaccinations, visits, labs and life events on one axis, from years down to weeks. Your values, lab markers and your own symptoms run underneath, each lab reading as measured against its reference range. On a wide screen the page uses the width."],
@@ -142,7 +137,6 @@ const groups: Group[] = [
   {
     id: "share",
     title: "Share and export",
-    color: "#bd93f9",
     items: [
       ["Doctor report", "A localised PDF, rendered on your server, for the stretch you choose, or filed into your documents on its own every month, quarter or year."],
       ["FHIR R4", "An export bundle and a read-only API a clinician's system can take in."],
@@ -156,7 +150,6 @@ const groups: Group[] = [
   {
     id: "connect",
     title: "Connect",
-    color: "#8be9fd",
     items: [
       ["Withings, WHOOP, Oura, Polar, Strava", "OAuth sync, Withings with webhooks. WHOOP brings its own sleep debt, the strain of each workout and naps."],
       ["Garmin", "Directly through Garmin's Personal API, with a key you create in Garmin Connect, including the heart-rate curve of each activity. Or through Apple Health or Health Connect."],
@@ -180,7 +173,6 @@ const groups: Group[] = [
   {
     id: "run",
     title: "Run it",
-    color: "#50fa7b",
     items: [
       ["One docker compose up", "App and PostgreSQL. All state lives in one database volume."],
       ["Backups", "Encrypted nightly backups to any S3-compatible bucket, if you want them."],
@@ -197,7 +189,7 @@ const groups: Group[] = [
 
 export default function FeaturesPage() {
   return (
-    <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
+    <div className="bg-background text-foreground relative min-h-dvh overflow-x-clip">
       <JsonLd
         data={pageJsonLd({
           path: "/features",
@@ -207,30 +199,29 @@ export default function FeaturesPage() {
         })}
       />
       <SkipLink />
-      <div className="noise-overlay" />
 
       {/* Top bar */}
       <header
-        className="bg-void/80 sticky top-0 z-10 border-b border-[rgba(98,114,164,0.08)] backdrop-blur"
+        className="bg-background/80 sticky top-0 z-10 border-b border-border backdrop-blur"
         role="banner"
       >
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-6">
           <Link
             href="/"
-            className="text-text-primary hover:text-purple font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
+            className="text-foreground font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
           >
             HealthLog
           </Link>
           <nav aria-label="Primary" className="flex items-center gap-4 md:gap-5">
             <Link
               href="/#demo"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Demo
             </Link>
             <Link
               href="/security"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Security
             </Link>
@@ -238,7 +229,7 @@ export default function FeaturesPage() {
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Docs
             </a>
@@ -246,7 +237,7 @@ export default function FeaturesPage() {
               href="https://github.com/MBombeck/HealthLog"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-tertiary hover:text-text-primary hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
+              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
             >
               GitHub
             </a>
@@ -259,16 +250,16 @@ export default function FeaturesPage() {
         className="relative z-10 mx-auto max-w-5xl space-y-20 px-4 py-12 md:px-6 md:py-20"
       >
         <div className="max-w-3xl space-y-4">
-          <p className="text-text-tertiary font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
             Features
           </p>
-          <h1 className="font-display text-text-primary text-4xl font-extrabold tracking-[-0.03em] md:text-5xl">
+          <h1 className="font-display text-foreground text-4xl font-extrabold tracking-[-0.03em] md:text-5xl">
             Everything HealthLog does
           </h1>
-          <p className="text-text-secondary text-base leading-relaxed md:text-lg">
+          <p className="text-muted-foreground text-base leading-relaxed md:text-lg">
             One line each. The{" "}
             <a
-              className="text-purple underline underline-offset-2"
+              className="text-foreground underline underline-offset-2"
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
@@ -276,7 +267,7 @@ export default function FeaturesPage() {
               docs
             </a>{" "}
             have the detail, the{" "}
-            <Link className="text-purple underline underline-offset-2" href="/security">
+            <Link className="text-foreground underline underline-offset-2" href="/security">
               security page
             </Link>{" "}
             the threat model.
@@ -286,7 +277,7 @@ export default function FeaturesPage() {
               <a
                 key={g.id}
                 href={`#${g.id}`}
-                className="text-text-secondary hover:text-text-primary rounded-full border border-[rgba(98,114,164,0.18)] px-3 py-1.5 text-xs transition-colors"
+                className="text-muted-foreground hover:text-foreground rounded-full border border-border px-3 py-1.5 text-xs transition-colors"
               >
                 {g.title}
               </a>
@@ -303,11 +294,10 @@ export default function FeaturesPage() {
           >
             <h2
               id={`${g.id}-heading`}
-              className="font-display text-text-primary mb-6 flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] md:text-3xl"
+              className="font-display text-foreground mb-6 flex items-center gap-3 text-2xl font-bold tracking-[-0.02em] md:text-3xl"
             >
               <span
-                className="h-6 w-1 rounded-full"
-                style={{ backgroundColor: g.color }}
+                className="bg-primary h-6 w-1 rounded-full"
                 aria-hidden="true"
               />
               {g.title}
@@ -315,10 +305,10 @@ export default function FeaturesPage() {
             <dl className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map(([title, line]) => (
                 <div key={title}>
-                  <dt className="font-display text-text-primary text-sm font-semibold">
+                  <dt className="font-display text-foreground text-sm font-semibold">
                     {title}
                   </dt>
-                  <dd className="text-text-secondary mt-1 text-sm leading-relaxed">
+                  <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
                     {line}
                   </dd>
                 </div>
@@ -334,7 +324,7 @@ export default function FeaturesPage() {
                     className="block h-auto w-full"
                   />
                 </BrowserFrame>
-                <figcaption className="text-text-tertiary mt-3 text-center text-xs">
+                <figcaption className="text-muted-foreground mt-3 text-center text-xs">
                   {g.shot.caption}
                 </figcaption>
               </figure>
@@ -343,8 +333,8 @@ export default function FeaturesPage() {
         ))}
 
         {/* CTAs */}
-        <section className="border-t border-[rgba(98,114,164,0.08)] pt-12">
-          <h2 className="font-display text-text-primary mb-6 text-2xl font-bold tracking-[-0.02em] md:text-3xl">
+        <section className="border-t border-border pt-12">
+          <h2 className="font-display text-foreground mb-6 text-2xl font-bold tracking-[-0.02em] md:text-3xl">
             See it for yourself
           </h2>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -370,18 +360,18 @@ export default function FeaturesPage() {
           </div>
         </section>
 
-        <footer className="text-text-tertiary mt-4 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
+        <footer className="text-muted-foreground mt-4 border-t border-border pt-6 text-xs">
           <p>
             <Link
               href="/"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               Back to home
             </Link>{" "}
             ·{" "}
             <Link
               href="/security"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               Security &amp; privacy
             </Link>{" "}
@@ -390,14 +380,14 @@ export default function FeaturesPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="hover:text-foreground underline-offset-2 hover:underline"
             >
               PolyForm Noncommercial 1.0.0
             </a>
             .
           </p>
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-text-primary cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="hover:text-foreground cursor-pointer underline-offset-2 hover:underline" />
           </p>
         </footer>
       </main>

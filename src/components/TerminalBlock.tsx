@@ -5,7 +5,7 @@ import { useCopy } from "@/components/useCopy";
 function CopyCheckIcon() {
   return (
     <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true">
-      <path d="M3 8.5L6.5 12L13 4" stroke="#50fa7b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -30,13 +30,13 @@ export function TerminalBlock({ commands }: { commands: string }) {
 
   return (
     <div
-      className="group glass-card terminal-window terminal-copyable p-5 sm:p-6 text-left mb-12 max-w-lg mx-auto relative"
+      className="group surface-card terminal-window terminal-copyable p-5 sm:p-6 text-left mb-12 max-w-lg mx-auto relative"
       onClick={() => copy(commands, "terminal")}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-green" />
-          <span className="text-[11px] font-mono text-text-tertiary tracking-wide">terminal</span>
+          <div className="w-2 h-2 rounded-full bg-success" />
+          <span className="text-[11px] font-mono text-muted-foreground tracking-wide">terminal</span>
         </div>
         <button
           type="button"
@@ -47,10 +47,10 @@ export function TerminalBlock({ commands }: { commands: string }) {
           aria-label="Copy installation commands"
           className={`flex min-h-6 min-w-6 items-center gap-1.5 text-[10px] font-mono transition-opacity ${
             state === "idle"
-              ? "text-text-tertiary [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+              ? "text-muted-foreground [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
               : state === "copied"
-                ? "text-green"
-                : "text-pink"
+                ? "text-success"
+                : "text-destructive"
           }`}
         >
           {state === "copied" ? (
@@ -65,7 +65,7 @@ export function TerminalBlock({ commands }: { commands: string }) {
       <p role="status" className="sr-only">
         {message}
       </p>
-      <pre className="text-xs sm:text-sm font-mono text-purple leading-[1.8] overflow-x-auto">
+      <pre className="text-xs sm:text-sm font-mono text-foreground leading-[1.8] overflow-x-auto">
         <code>{commands}</code>
       </pre>
     </div>

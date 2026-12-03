@@ -10,7 +10,6 @@ type RelatedCard = {
   href: string;
   title: string;
   categoryLabel: string;
-  color: string;
 };
 
 /**
@@ -35,12 +34,12 @@ export function LearnRelatedCarousel({
   }
 
   const btn =
-    "text-text-tertiary hover:text-text-primary hover:border-[rgba(189,147,249,0.4)] inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(98,114,164,0.18)] transition-colors";
+    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border transition-colors";
 
   return (
     <section className="mt-14" aria-label={heading}>
       <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 className="section-label text-text-tertiary inline-flex w-fit">
+        <h2 className="section-label text-muted-foreground inline-flex w-fit">
           {heading}
         </h2>
         <div className="flex items-center gap-2">
@@ -64,7 +63,7 @@ export function LearnRelatedCarousel({
           <Link
             key={card.slug}
             href={card.href}
-            className="glass-card group flex w-[calc(100%-0.5rem)] flex-none snap-start flex-col gap-3 p-4 transition-colors hover:border-[rgba(189,147,249,0.25)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
+            className="surface-card group flex w-[calc(100%-0.5rem)] flex-none snap-start flex-col gap-3 p-4 transition-colors hover:border-border-strong sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
           >
             <LearnImage
               base={`/learn-img/${card.slug}`}
@@ -72,13 +71,10 @@ export function LearnRelatedCarousel({
               thumb
               className="learn-card-thumb"
             />
-            <span
-              className="font-mono text-[0.7rem] font-medium tracking-[0.16em] uppercase"
-              style={{ color: card.color }}
-            >
+            <span className="text-muted-foreground font-mono text-[0.7rem] font-medium tracking-[0.16em] uppercase">
               {card.categoryLabel}
             </span>
-            <h3 className="font-display text-text-primary group-hover:text-purple text-base font-bold tracking-tight transition-colors">
+            <h3 className="font-display text-foreground group-hover:underline text-base font-bold tracking-tight transition-colors">
               {card.title}
             </h3>
           </Link>

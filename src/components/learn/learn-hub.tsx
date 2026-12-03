@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import {
-  CATEGORY_COLOR,
   CATEGORY_ORDER,
   LEARN_ARTICLES,
   type CategoryKey,
@@ -50,13 +49,13 @@ export function LearnHub({ locale }: { locale: Locale }) {
       />
 
       <div className="space-y-3">
-        <p className="text-text-tertiary font-mono text-xs tracking-[0.2em] uppercase">
+        <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
           {meta.ui.hubKicker}
         </p>
-        <h1 className="learn-gradient-text font-display text-3xl font-extrabold tracking-[-0.02em] md:text-5xl">
+        <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-5xl">
           {meta.ui.hubTitle}
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed">
+        <p className="text-muted-foreground text-lg leading-relaxed">
           {meta.ui.hubIntro}
         </p>
       </div>
@@ -75,12 +74,7 @@ export function LearnHub({ locale }: { locale: Locale }) {
               <h2>
                 <Link
                   href={`${learnHubPath(locale)}/topic/${category}`}
-                  className="section-label inline-flex w-fit transition-opacity hover:opacity-80"
-                  style={{
-                    color: CATEGORY_COLOR[category],
-                    borderColor: `${CATEGORY_COLOR[category]}33`,
-                    backgroundColor: `${CATEGORY_COLOR[category]}0d`,
-                  }}
+                  className="section-label hover:border-border-strong inline-flex w-fit transition-colors"
                 >
                   {meta.categories[category]}
                 </Link>
@@ -93,7 +87,7 @@ export function LearnHub({ locale }: { locale: Locale }) {
                       key={a.slug}
                       href={learnArticlePath(locale, a.slug)}
                       data-search={`${am?.title ?? ""} ${am?.dek ?? ""} ${meta.categories[a.category]} ${a.tags.join(" ")}`.toLowerCase()}
-                      className="glass-card group flex flex-col gap-3 p-4 transition-colors hover:border-[rgba(189,147,249,0.25)]"
+                      className="surface-card group flex flex-col gap-3 p-4 transition-colors hover:border-border-strong"
                     >
                       <LearnImage
                         base={`/learn-img/${a.slug}`}
@@ -101,22 +95,22 @@ export function LearnHub({ locale }: { locale: Locale }) {
                         thumb
                         className="learn-card-thumb"
                       />
-                      <h3 className="font-display text-text-primary group-hover:text-purple mt-1 text-lg font-bold tracking-tight transition-colors">
+                      <h3 className="font-display text-foreground group-hover:underline mt-1 text-lg font-bold tracking-tight transition-colors">
                         {am?.title ?? a.slug}
                       </h3>
-                      <p className="text-text-secondary text-sm leading-relaxed">
+                      <p className="text-muted-foreground text-sm leading-relaxed">
                         {am?.dek}
                       </p>
                       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2">
                         {a.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="text-text-tertiary rounded-full border border-[rgba(98,114,164,0.14)] px-2 py-0.5 font-mono text-[0.65rem] tracking-wide"
+                            className="text-muted-foreground rounded-full border border-border px-2 py-0.5 font-mono text-[0.65rem] tracking-wide"
                           >
                             {tag}
                           </span>
                         ))}
-                        <span className="text-text-tertiary ml-auto font-mono text-xs">
+                        <span className="text-muted-foreground ml-auto font-mono text-xs">
                           {meta.ui.minRead(a.readingTimeMin)}
                         </span>
                       </div>

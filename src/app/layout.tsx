@@ -56,8 +56,11 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   manifest: "/site.webmanifest",
   icons: {
-    icon: "/favicon.svg",
-    apple: [{ rel: "apple-touch-icon", url: "/apple-touch-icon.png" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/heart.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ rel: "apple-touch-icon", url: "/heart-touch.png" }],
   },
   alternates: {
     canonical: SITE_ORIGIN,
@@ -107,8 +110,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0b10",
-  colorScheme: "dark",
+  // The page colour of each scheme, so the browser chrome matches it.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f0eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#101113" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -126,7 +133,7 @@ export default function RootLayout({
         url: "https://healthlog.dev",
         logo: {
           "@type": "ImageObject",
-          url: "https://healthlog.dev/icon-512.png",
+          url: "https://healthlog.dev/heart-512.png",
           width: 512,
           height: 512,
         },

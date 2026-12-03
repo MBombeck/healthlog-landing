@@ -121,7 +121,7 @@ export function DemoLink({
         >
           <div
             ref={dialogRef}
-            className="glass-card relative w-full max-w-sm p-6"
+            className="surface-card relative w-full max-w-sm p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -129,14 +129,14 @@ export function DemoLink({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="text-text-tertiary hover:text-text-primary absolute top-3 right-3 h-8 w-8"
+              className="text-muted-foreground hover:text-foreground absolute top-3 right-3 h-8 w-8"
             >
               ✕
             </button>
-            <p className="text-text-tertiary font-mono text-xs tracking-[0.16em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.16em] uppercase">
               {TITLE[locale]}
             </p>
-            <p className="text-text-secondary mt-3 text-sm leading-relaxed">
+            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               {NOTE[locale]}
             </p>
             <div className="mt-4 space-y-2">
@@ -148,12 +148,12 @@ export function DemoLink({
                   key={c.field}
                   type="button"
                   onClick={() => copy(c.value, c.field)}
-                  className="flex w-full items-center justify-between rounded-lg border border-[rgba(98,114,164,0.18)] bg-[rgba(15,16,24,0.8)] px-3 py-2.5 text-left transition-colors hover:border-[rgba(189,147,249,0.35)]"
+                  className="flex w-full items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-border-strong"
                 >
-                  <span className="text-text-tertiary font-mono text-xs uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     {c.label}
                   </span>
-                  <span className="text-purple font-mono text-sm font-semibold">
+                  <span className="text-foreground font-mono text-sm font-semibold">
                     {copied === c.field ? "✓" : c.value}
                   </span>
                 </button>

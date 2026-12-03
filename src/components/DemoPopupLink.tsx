@@ -71,25 +71,25 @@ export function DemoPopupLink({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="demo-dialog glass-card w-full max-w-sm p-6"
+        className="demo-dialog surface-card w-full max-w-sm p-6"
         {...({ closedby: "any" } as Record<string, string>)}
       >
         <form method="dialog">
           <button
             type="submit"
             aria-label="Close"
-            className="text-text-tertiary hover:text-text-primary absolute top-3 right-3 h-8 w-8"
+            className="text-muted-foreground hover:text-foreground absolute top-3 right-3 h-8 w-8"
           >
             ✕
           </button>
         </form>
         <p
           id={titleId}
-          className="text-text-tertiary font-mono text-xs tracking-[0.16em] uppercase"
+          className="text-muted-foreground font-mono text-xs tracking-[0.16em] uppercase"
         >
           {TITLE}
         </p>
-        <p className="text-text-secondary mt-3 text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
           {NOTE}
         </p>
         <div className="mt-4 space-y-2">
@@ -102,12 +102,12 @@ export function DemoPopupLink({
               type="button"
               onClick={() => copy(c.value, c.field)}
               aria-label={`Copy ${c.label.toLowerCase()}: ${c.value}`}
-              className="flex w-full items-center justify-between rounded-lg border border-[rgba(98,114,164,0.18)] bg-[rgba(15,16,24,0.8)] px-3 py-2.5 text-left transition-colors hover:border-[rgba(189,147,249,0.35)]"
+              className="flex w-full items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-border-strong"
             >
-              <span className="text-text-tertiary font-mono text-xs uppercase">
+              <span className="text-muted-foreground font-mono text-xs uppercase">
                 {c.label}
               </span>
-              <span className="text-purple font-mono text-sm font-semibold">
+              <span className="text-foreground font-mono text-sm font-semibold">
                 {copied === c.field ? "✓" : failed === c.field ? "Copy failed" : c.value}
               </span>
             </button>

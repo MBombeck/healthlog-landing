@@ -10,32 +10,21 @@ export const metadata: Metadata = {
 };
 
 /**
- * Branded 404 for the marketing site. Self-contained server component that
- * reuses the dark Dracula chrome (noise overlay + aurora) defined in
- * globals.css, so a missing URL never drops the visitor onto an unstyled page.
+ * The 404 for the marketing site, drawn with the same tokens as every other
+ * page, so a missing URL never drops the visitor onto an unstyled one.
  */
 export default function NotFound() {
   return (
-    <main className="bg-void text-text-primary relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-20 text-center">
-      <div className="noise-overlay" />
-      <div className="aurora" aria-hidden="true" />
-      <div className="aurora-pink" aria-hidden="true" />
+    <main className="bg-background text-foreground relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-20 text-center">
 
       <div className="relative z-10 mx-auto max-w-lg">
-        <p
-          className="font-display font-extrabold text-7xl sm:text-8xl tracking-[-0.04em] bg-clip-text text-transparent"
-          style={{
-            backgroundImage:
-              "linear-gradient(135deg, #bd93f9 0%, #8be9fd 50%, #ff79c6 100%)",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
+        <p className="font-display text-muted-foreground text-7xl font-extrabold tracking-[-0.04em] sm:text-8xl">
           404
         </p>
-        <h1 className="font-display text-text-primary mt-6 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+        <h1 className="font-display text-foreground mt-6 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
           Page not found
         </h1>
-        <p className="text-text-secondary mx-auto mt-4 max-w-md text-base leading-relaxed">
+        <p className="text-muted-foreground mx-auto mt-4 max-w-md text-base leading-relaxed">
           This page has moved or never existed.
         </p>
 

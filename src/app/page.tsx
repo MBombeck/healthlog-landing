@@ -16,38 +16,27 @@ import {
 
 /* ── SVG Icons ──────────────────────────────────── */
 
+/* The brand mark, the same geometry as the app's: a heart with a pulse line
+   through it, outline and pulse one stroked path, drawn in the ink. */
+const HEART =
+  "M12 22L3.95 13.95A5.5 6.5 0 1 1 12 5.263A5.5 6.5 0 1 1 20.05 13.95z";
+const PULSE = "M3.165 13H8l1-3 1.5 7 2-9 1.5 5h6.835";
+
 function LogoIcon({ className = "" }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
-      className={className}
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`text-primary ${className}`}
       aria-hidden="true"
     >
-      <defs>
-        <clipPath id="heart-clip">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-        </clipPath>
-      </defs>
-      <path
-        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-        fill="#bd93f9"
-        fillOpacity="0.2"
-        stroke="#bd93f9"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <polyline
-        points="3,12.5 8,12.5 9.5,9 11,16 12.5,7 14,12.5 15.5,12.5 21,12.5"
-        fill="none"
-        stroke="#bd93f9"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        clipPath="url(#heart-clip)"
-      />
+      <path d={HEART} fill="currentColor" fillOpacity="0.15" stroke="none" />
+      <path d={`${HEART} ${PULSE}`} />
     </svg>
   );
 }
@@ -212,7 +201,7 @@ function CheckIcon() {
     >
       <path
         d="M3 8.5L6.5 12L13 4"
-        stroke="#50fa7b"
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -449,7 +438,6 @@ function MiniIcon({ name, className = "h-4 w-4" }: { name: string; className?: s
 const pillars = [
   {
     icon: "box",
-    color: "#8be9fd",
     title: "Your server",
     items: [
       "One docker compose up",
@@ -460,7 +448,6 @@ const pillars = [
   },
   {
     icon: "lock",
-    color: "#50fa7b",
     title: "Secure by default",
     items: [
       "AES-256-GCM for notes, documents and keys",
@@ -471,7 +458,6 @@ const pillars = [
   },
   {
     icon: "code",
-    color: "#bd93f9",
     title: "Open at every edge",
     items: [
       "Source available, PolyForm Noncommercial",
@@ -653,17 +639,15 @@ export default function Home() {
         Skip to content
       </a>
 
-      <div className="noise-overlay" />
-
       {/* ─── STICKY HEADER NAV ────────────────────── */}
       <nav
-        className="bg-void/80 sticky top-0 z-50 border-b border-[rgba(98,114,164,0.08)] backdrop-blur"
+        className="bg-background/80 sticky top-0 z-50 border-b border-border backdrop-blur"
         aria-label="Primary"
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <a
             href="#main-content"
-            className="text-text-primary hover:text-purple font-display inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-tight transition-colors"
+            className="text-foreground font-display inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-tight transition-colors"
           >
             <LogoIcon className="h-6 w-6" />
             HealthLog
@@ -671,25 +655,25 @@ export default function Home() {
           <div className="flex items-center gap-4 md:gap-5">
             <Link
               href="/features"
-              className="text-text-tertiary hover:text-text-primary hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
+              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
             >
               Features
             </Link>
             <a
               href="#self-hosted"
-              className="text-text-tertiary hover:text-text-primary hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
+              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
             >
               Self-hosting
             </a>
             <a
               href="#faq"
-              className="text-text-tertiary hover:text-text-primary hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
+              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
             >
               FAQ
             </a>
             <a
               href="#demo"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Demo
             </a>
@@ -697,7 +681,7 @@ export default function Home() {
               href="/learn"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Learn
             </Link>
@@ -705,7 +689,7 @@ export default function Home() {
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               Docs
             </a>
@@ -719,27 +703,15 @@ export default function Home() {
         aria-labelledby="hero-heading"
         className="relative flex flex-col items-center overflow-hidden px-4 pt-16 pb-20 sm:px-6 sm:pt-24 md:pt-28 md:pb-24"
       >
-        <div className="aurora" />
-        <div className="aurora-pink" />
-        <div className="grid-pattern" />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 id="hero-heading" className="font-display mb-6 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-6xl md:text-[5rem]">
-            <span className="text-text-primary">Your Health.</span>
+            <span className="text-foreground">Your Health.</span>
             <br />
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, #bd93f9 0%, #8be9fd 50%, #ff79c6 100%)",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Your Server.
-            </span>
+            <span className="text-muted-foreground">Your Server.</span>
           </h1>
 
-          <p className="text-text-secondary mx-auto mb-10 max-w-2xl text-lg leading-[1.6] font-light tracking-[-0.01em] sm:text-xl md:text-[1.3rem]">
+          <p className="text-muted-foreground mx-auto mb-10 max-w-2xl text-lg leading-[1.6] font-light tracking-[-0.01em] sm:text-xl md:text-[1.3rem]">
             A self-hosted health record: what your devices, your doctors and
             you write down, on one timeline on your own server.
           </p>
@@ -774,12 +746,12 @@ export default function Home() {
           </nav>
         </div>
 
-        <div className="hero-shot relative z-10 mx-auto mt-14 w-full max-w-6xl sm:mt-20">
+        <div className="relative z-10 mx-auto mt-14 w-full max-w-6xl sm:mt-20">
           <figure>
             <BrowserFrame>
               <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a check-up due and a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
             </BrowserFrame>
-            <figcaption className="text-text-secondary mt-4 text-center text-sm">
+            <figcaption className="text-muted-foreground mt-4 text-center text-sm">
               Dark or light, or follow your system.
             </figcaption>
           </figure>
@@ -789,13 +761,13 @@ export default function Home() {
         {/* ─── SELF-HOSTED ──────────────────────────── */}
         <section
           id="self-hosted"
-          className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
           aria-labelledby="self-hosted-heading"
         >
           <div className="mx-auto max-w-6xl">
             <h2
               id="self-hosted-heading"
-              className="reveal font-display text-text-primary mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
+              className="reveal font-display text-foreground mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
             >
               Built to run on your own server
             </h2>
@@ -803,16 +775,13 @@ export default function Home() {
               {pillars.map((p, i) => (
                 <div
                   key={p.title}
-                  className={`reveal reveal-delay-${i + 1} glass-card p-6`}
+                  className={`reveal reveal-delay-${i + 1} surface-card p-6`}
                 >
                   <div className="mb-4 flex items-center gap-3">
-                    <span
-                      className="feature-icon flex-shrink-0"
-                      style={{ color: p.color, backgroundColor: `${p.color}14` }}
-                    >
+                    <span className="feature-icon flex-shrink-0">
                       <MiniIcon name={p.icon} className="h-5 w-5" />
                     </span>
-                    <h3 className="font-display text-text-primary text-lg font-bold tracking-[-0.01em]">
+                    <h3 className="font-display text-foreground text-lg font-bold tracking-[-0.01em]">
                       {p.title}
                     </h3>
                   </div>
@@ -820,9 +789,9 @@ export default function Home() {
                     {p.items.map((item) => (
                       <li
                         key={item}
-                        className="text-text-secondary flex items-start gap-2.5 text-sm leading-snug"
+                        className="text-muted-foreground flex items-start gap-2.5 text-sm leading-snug"
                       >
-                        <span className="mt-0.5" style={{ color: p.color }}>
+                        <span className="text-foreground mt-0.5">
                           <CheckIcon />
                         </span>
                         {item}
@@ -840,21 +809,21 @@ export default function Home() {
           <section
             key={st.id}
             id={st.id}
-            className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+            className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
             aria-labelledby={`${st.id}-heading`}
           >
             <div className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:gap-14 ${i % 2 === 1 ? "lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"}`}>
               <div className={`reveal ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                <span className="section-label text-purple border-purple/15 bg-purple/[0.03] mb-5 inline-block">
+                <span className="section-label mb-5 inline-block">
                   {st.kicker}
                 </span>
                 <h2
                   id={`${st.id}-heading`}
-                  className="font-display text-text-primary mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
+                  className="font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
                 >
                   {st.title}
                 </h2>
-                <p className="text-text-secondary text-base leading-relaxed md:text-lg">
+                <p className="text-muted-foreground text-base leading-relaxed md:text-lg">
                   {st.body}
                 </p>
               </div>
@@ -875,21 +844,21 @@ export default function Home() {
         {/* ─── ON THE PHONE ─────────────────────────── */}
         <section
           id="mobile"
-          className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
           aria-labelledby="mobile-heading"
         >
           <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14">
             <div className="reveal">
-              <span className="section-label text-pink border-pink/15 bg-pink/[0.03] mb-5 inline-block">
+              <span className="section-label mb-5 inline-block">
                 Mobile
               </span>
               <h2
                 id="mobile-heading"
-                className="font-display text-text-primary mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
+                className="font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
               >
                 In your pocket
               </h2>
-              <p className="text-text-secondary mb-8 text-base leading-relaxed md:text-lg">
+              <p className="text-muted-foreground mb-8 text-base leading-relaxed md:text-lg">
                 The native iPhone app keeps Apple Health in two-way sync with
                 your server. On Android, or anywhere else, install the web app
                 from the browser. A sync app for Android phones is in early
@@ -950,20 +919,20 @@ export default function Home() {
         {/* ─── EVERYTHING ELSE ──────────────────────── */}
         <section
           id="more"
-          className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
           aria-labelledby="more-heading"
         >
           <div className="mx-auto max-w-6xl">
             <div className="mb-12 text-center">
               <h2
                 id="more-heading"
-                className="reveal font-display text-text-primary mb-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
+                className="reveal font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
               >
                 And everything else
               </h2>
               <Link
                 href="/features"
-                className="reveal text-purple inline-flex items-center gap-1.5 text-sm hover:underline"
+                className="reveal text-foreground inline-flex items-center gap-1.5 text-sm underline underline-offset-2"
               >
                 The full feature list
                 <ArrowIcon />
@@ -972,16 +941,16 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {everythingElse.map((g) => (
                 <div key={g.group} className="reveal">
-                  <h3 className="text-text-tertiary mb-4 font-mono text-xs tracking-[0.18em] uppercase">
+                  <h3 className="text-muted-foreground mb-4 font-mono text-xs tracking-[0.18em] uppercase">
                     {g.group}
                   </h3>
                   <ul className="space-y-3">
                     {g.items.map(([icon, label]) => (
                       <li
                         key={label}
-                        className="text-text-secondary flex items-center gap-3 text-sm"
+                        className="text-muted-foreground flex items-center gap-3 text-sm"
                       >
-                        <span className="text-purple flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-[rgba(189,147,249,0.12)] bg-[rgba(189,147,249,0.05)]">
+                        <span className="text-foreground flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-border bg-muted">
                           <MiniIcon name={icon} />
                         </span>
                         {label}
@@ -997,32 +966,32 @@ export default function Home() {
         {/* ─── DEMO + QUICK START ───────────────────── */}
         <section
           id="demo"
-          className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
           aria-labelledby="demo-heading"
         >
           <div className="mx-auto max-w-5xl">
             <h2
               id="demo-heading"
-              className="reveal font-display text-text-primary mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
+              className="reveal font-display text-foreground mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
             >
               Try it, then run it
             </h2>
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
               <div className="text-center">
-                <h3 className="font-display text-text-primary mb-2 text-lg font-bold">
+                <h3 className="font-display text-foreground mb-2 text-lg font-bold">
                   Live demo
                 </h3>
-                <p className="text-text-secondary mb-6 text-sm">
+                <p className="text-muted-foreground mb-6 text-sm">
                   Years of made-up data, read-only. Works in the iPhone app
                   too.
                 </p>
                 <DemoCredentials />
               </div>
               <div className="text-center">
-                <h3 className="font-display text-text-primary mb-2 text-lg font-bold">
+                <h3 className="font-display text-foreground mb-2 text-lg font-bold">
                   Your own server
                 </h3>
-                <p className="text-text-secondary mb-6 text-sm">
+                <p className="text-muted-foreground mb-6 text-sm">
                   Free for noncommercial use. Behind HTTPS, drop the last echo.
                 </p>
                 <TerminalBlock commands={terminalCommands} />
@@ -1043,13 +1012,13 @@ export default function Home() {
         {/* ─── FAQ ──────────────────────────────────── */}
         <section
           id="faq"
-          className="section-glow relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
           aria-labelledby="faq-heading"
         >
           <div className="mx-auto max-w-3xl">
             <h2
               id="faq-heading"
-              className="reveal font-display text-text-primary mb-10 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
+              className="reveal font-display text-foreground mb-10 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
             >
               Questions
             </h2>
@@ -1067,7 +1036,7 @@ export default function Home() {
 
       {/* ─── FOOTER ───────────────────────────────── */}
       <footer
-        className="relative py-14 px-4 sm:px-6 border-t border-[rgba(98,114,164,0.06)]"
+        className="relative py-14 px-4 sm:px-6 border-t border-border"
         role="contentinfo"
       >
         <div className="max-w-5xl mx-auto flex justify-center">
@@ -1076,12 +1045,12 @@ export default function Home() {
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <BookIcon className="w-4 h-4" />
               Docs
             </a>
-            <DemoPopupLink className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm">
+            <DemoPopupLink className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm">
               <PlayIcon className="w-4 h-4" />
               Demo
             </DemoPopupLink>
@@ -1089,7 +1058,7 @@ export default function Home() {
               href="https://github.com/MBombeck/HealthLog"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <GitHubIcon className="w-4 h-4" />
               GitHub
@@ -1098,7 +1067,7 @@ export default function Home() {
               href="https://github.com/MBombeck/HealthLog/releases"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <TagIcon className="w-4 h-4" />
               Releases
@@ -1107,64 +1076,64 @@ export default function Home() {
               href="https://github.com/sponsors/MBombeck"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <HeartIcon className="w-4 h-4" />
               Sponsor
             </a>
             <Link
               href="/learn"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <BookIcon className="w-4 h-4" />
               Learn
             </Link>
             <a
               href="/learn/feed.xml"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <RssIcon className="w-4 h-4" />
               RSS
             </a>
             <Link
               href="/security"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <LockFooterIcon className="w-4 h-4" />
               Security
             </Link>
             <Link
               href="/privacy"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <ShieldFooterIcon className="w-4 h-4" />
               Privacy
             </Link>
             <Link
               href="/imprint"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <FileIcon className="w-4 h-4" />
               Imprint
             </Link>
             <Link
               href="/support"
-              className="flex items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm"
+              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
             >
               <LifeBuoyIcon className="w-4 h-4" />
               Support
             </Link>
-            <AnalyticsSettingsButton className="flex cursor-pointer items-center gap-1.5 py-1.5 text-text-tertiary hover:text-text-primary transition-colors duration-300 text-sm">
+            <AnalyticsSettingsButton className="flex cursor-pointer items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm">
               <SlidersIcon className="w-4 h-4" />
               Analytics settings
             </AnalyticsSettingsButton>
           </div>
         </div>
-        <p className="max-w-5xl mx-auto mt-6 text-center text-text-tertiary text-xs font-mono">
+        <p className="max-w-5xl mx-auto mt-6 text-center text-muted-foreground text-xs font-mono">
           © 2026 HealthLog by{" "}
           <a
             href="https://bombeck.io/en/"
-            className="hover:text-text-secondary transition-colors"
+            className="hover:text-muted-foreground transition-colors"
           >
             Marc-André Bombeck
           </a>{" "}
@@ -1173,7 +1142,7 @@ export default function Home() {
             href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-secondary transition-colors"
+            className="hover:text-muted-foreground transition-colors"
           >
             PolyForm Noncommercial 1.0.0
           </a>

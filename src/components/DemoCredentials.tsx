@@ -52,7 +52,7 @@ function useScrambleDecode() {
 function CopyCheckIcon() {
   return (
     <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true">
-      <path d="M3 8.5L6.5 12L13 4" stroke="#50fa7b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -118,13 +118,13 @@ export function DemoCredentials() {
   }, [scrambleDecode, credentialsRevealed]);
 
   return (
-    <div className="reveal demo-card glass-card max-w-md mx-auto p-8 mb-10">
+    <div className="reveal demo-card surface-card max-w-md mx-auto p-8 mb-10">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-pink/10 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
           <KeyIcon />
         </div>
         <div className="text-left">
-          <p className="text-xs text-text-tertiary font-mono tracking-wider uppercase">Demo credentials</p>
+          <p className="text-xs text-muted-foreground font-mono tracking-wider uppercase">Demo credentials</p>
         </div>
       </div>
 
@@ -144,19 +144,19 @@ export function DemoCredentials() {
           <div className="space-y-3 credential-enter">
             <button
               type="button"
-              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-[rgba(15,16,24,0.8)] border border-[rgba(98,114,164,0.08)]"
+              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-card border border-border"
               onClick={() => copyToClipboard("demo", "user")}
               aria-label="Copy username: demo"
             >
-              <span className="text-xs text-text-tertiary font-mono tracking-wider uppercase">User</span>
+              <span className="text-xs text-muted-foreground font-mono tracking-wider uppercase">User</span>
               {failedField === "user" ? (
-                <span className="text-sm font-mono text-pink font-semibold">Copy failed</span>
+                <span className="text-sm font-mono text-destructive font-semibold">Copy failed</span>
               ) : copiedField === "user" ? (
-                <span className="text-sm font-mono text-green font-semibold flex items-center gap-1.5">
+                <span className="text-sm font-mono text-success font-semibold flex items-center gap-1.5">
                   <CopyCheckIcon /> Copied
                 </span>
               ) : (
-                <span className="text-sm font-mono text-purple font-semibold tracking-wide tabular-nums flex items-center gap-2">
+                <span className="text-sm font-mono text-foreground font-semibold tracking-wide tabular-nums flex items-center gap-2">
                   {displayUser}
                   <ClipboardIcon />
                 </span>
@@ -164,19 +164,19 @@ export function DemoCredentials() {
             </button>
             <button
               type="button"
-              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-[rgba(15,16,24,0.8)] border border-[rgba(98,114,164,0.08)]"
+              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-card border border-border"
               onClick={() => copyToClipboard("demo123demo123", "password")}
               aria-label="Copy password"
             >
-              <span className="text-xs text-text-tertiary font-mono tracking-wider uppercase">Password</span>
+              <span className="text-xs text-muted-foreground font-mono tracking-wider uppercase">Password</span>
               {failedField === "password" ? (
-                <span className="text-sm font-mono text-pink font-semibold">Copy failed</span>
+                <span className="text-sm font-mono text-destructive font-semibold">Copy failed</span>
               ) : copiedField === "password" ? (
-                <span className="text-sm font-mono text-green font-semibold flex items-center gap-1.5">
+                <span className="text-sm font-mono text-success font-semibold flex items-center gap-1.5">
                   <CopyCheckIcon /> Copied
                 </span>
               ) : (
-                <span className="text-sm font-mono text-purple font-semibold tracking-wide tabular-nums flex items-center gap-2">
+                <span className="text-sm font-mono text-foreground font-semibold tracking-wide tabular-nums flex items-center gap-2">
                   {displayPassword}
                   <ClipboardIcon />
                 </span>

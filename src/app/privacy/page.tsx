@@ -125,7 +125,7 @@ export default function PrivacyPage() {
             href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-primary underline-offset-2 hover:underline"
+            className="hover:text-foreground underline-offset-2 hover:underline"
           >
             PolyForm Noncommercial 1.0.0
           </a>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
           which the maintainer runs and is responsible for. Sections 2 and 4 to
           11 describe what the software does with personal data, in the web
           application version {POLICY_VERSION} and the companion iOS application{" "}
-          <em className="text-text-primary not-italic">HealthLog for iOS</em>{" "}
+          <em className="text-foreground not-italic">HealthLog for iOS</em>{" "}
           (bundle identifier <Code>dev.healthlog.app</Code>) version 0.3 and
           later, so that a user can see what an instance does and an operator
           has a basis for their own privacy policy. Questions about data held in
@@ -241,7 +241,7 @@ export default function PrivacyPage() {
           are on the{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-foreground underline underline-offset-2"
           >
             imprint
           </Link>
@@ -324,7 +324,7 @@ export default function PrivacyPage() {
           how the website is used, so it can be improved. Nothing is stored on
           your device for this, so no consent under TDDDG § 25 (1) is asked for.
           You can object at any time (GDPR Art. 21): open{" "}
-          <AnalyticsSettingsButton className="text-purple hover:text-cyan cursor-pointer underline underline-offset-2">
+          <AnalyticsSettingsButton className="text-foreground cursor-pointer underline underline-offset-2">
             Analytics settings
           </AnalyticsSettingsButton>{" "}
           (also at the bottom of every page) and choose not to be counted. That
@@ -515,7 +515,7 @@ export default function PrivacyPage() {
           three paths.
         </p>
         <p>
-          <span className="text-text-primary font-medium">
+          <span className="text-foreground font-medium">
             Through the HealthLog server.
           </span>
           The user picks a provider set up on the instance: Anthropic, OpenAI
@@ -526,7 +526,7 @@ export default function PrivacyPage() {
           provider.
         </p>
         <p>
-          <span className="text-text-primary font-medium">
+          <span className="text-foreground font-medium">
             Directly from the iOS app with the user&apos;s own key.
           </span>
           In the iOS app the user can instead enter their own API key for
@@ -538,7 +538,7 @@ export default function PrivacyPage() {
           server. Only https:// addresses are accepted.
         </p>
         <p>
-          <span className="text-text-primary font-medium">On the device.</span>
+          <span className="text-foreground font-medium">On the device.</span>
           On an iPhone with Apple Intelligence, the daily briefing and short
           Coach replies can run on Apple&apos;s on-device Foundation Models. In
           that mode the health context and the reply stay on the phone.
@@ -683,20 +683,20 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Authentication data
             </span>
             : identifying the user and securing the session. Legal basis: GDPR
             Art. 6 (1) (b) performance of contract.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Health data</span>:
+            <span className="text-foreground font-medium">Health data</span>:
             displaying trends, computing target adherence, generating the Coach
             context bundle when the user invokes it. Legal basis: GDPR Art. 9
             (2) (a) explicit consent for special-category data.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Coach context bundles and stored conversations
             </span>
             : generating personalised written feedback and continuing a thread
@@ -705,17 +705,17 @@ export default function PrivacyPage() {
             the instance, encrypted.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Device data</span>:
+            <span className="text-foreground font-medium">Device data</span>:
             push notifications, abuse prevention, and multi-device session
             hygiene.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Audit logs</span>:
+            <span className="text-foreground font-medium">Audit logs</span>:
             security-event tracing and rate-limiting. Legal basis: GDPR Art. 6
             (1) (f) legitimate interest in operating the service securely.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Password-breach check and sign-in geolocation
             </span>
             : protecting accounts against credential stuffing and letting a user
@@ -725,14 +725,14 @@ export default function PrivacyPage() {
             the operator.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Weather context
             </span>
             : relating self-tracked values to the conditions of the day, for the
             users who enable the environmental module.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Product analytics
             </span>
             : none collected by a third party.
@@ -1054,7 +1054,7 @@ export default function PrivacyPage() {
           the device. Questions about the relay go to{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-foreground underline underline-offset-2"
           >
             privacy@healthlog.dev
           </a>
@@ -1065,7 +1065,7 @@ export default function PrivacyPage() {
       <Section id="storage" title="7. Storage, encryption, retention">
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               No iCloud, no CloudKit.
             </span>{" "}
             HealthLog stores none of its own data in iCloud or CloudKit. The
@@ -1132,7 +1132,7 @@ export default function PrivacyPage() {
       <Section id="rights" title="8. Your rights (GDPR Art. 15-22)">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right of access (Art. 15)
             </span>
             : every value the application has stored is reachable through the
@@ -1140,13 +1140,13 @@ export default function PrivacyPage() {
             <em className="not-italic">Settings → Data &amp; export</em>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to rectification (Art. 16)
             </span>
             : every record carries an in-app edit and delete action.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to erasure (Art. 17)
             </span>
             :{" "}
@@ -1155,14 +1155,14 @@ export default function PrivacyPage() {
             section 7 for how backups are handled.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to restriction of processing (Art. 18)
             </span>
             : request an administrative suspension at the contact address in
             section 13.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to withdraw consent (Art. 7 (3))
             </span>
             : the AI features run on explicit consent, and that consent is
@@ -1174,7 +1174,7 @@ export default function PrivacyPage() {
             path above.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to data portability (Art. 20)
             </span>
             : the JSON export under{" "}
@@ -1182,7 +1182,7 @@ export default function PrivacyPage() {
             the full record set in a structured, machine-readable format.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to object to automated decision-making (Art. 22)
             </span>
             : the AI Coach does not make automated decisions in the Art. 22
@@ -1191,7 +1191,7 @@ export default function PrivacyPage() {
             confirmation.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Right to lodge a complaint
             </span>
             : with the data-protection authority of the user&apos;s habitual
@@ -1209,7 +1209,7 @@ export default function PrivacyPage() {
       >
         <p>
           HealthLog is{" "}
-          <strong className="text-text-primary">not a medical device</strong>{" "}
+          <strong className="text-foreground">not a medical device</strong>{" "}
           within the meaning of EU Regulation 2017/745 (MDR). The application
           records and displays observations the user has entered; it does not
           diagnose, treat, prescribe, or monitor a specific medical condition.
@@ -1239,61 +1239,61 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Health &amp; Fitness
             </span>
             : linked to the user; used for app functionality.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Sensitive Info
             </span>{" "}
             (blood pressure, glucose, medications): linked to the user; used for
             app functionality.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Contact Info</span>{" "}
+            <span className="text-foreground font-medium">Contact Info</span>{" "}
             (email address): linked to the user; used for app functionality and
             account management.
           </li>
           <li>
-            <span className="text-text-primary font-medium">User Content</span>{" "}
+            <span className="text-foreground font-medium">User Content</span>{" "}
             (notes attached to measurements, mood notes, Coach conversations,
             bug-report text): linked to the user; used for app functionality.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Identifiers</span>{" "}
+            <span className="text-foreground font-medium">Identifiers</span>{" "}
             (device identifier, user identifier): linked to the user; used for
             app functionality.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Diagnostics</span>:
+            <span className="text-foreground font-medium">Diagnostics</span>:
             not collected.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Usage Data</span>:
+            <span className="text-foreground font-medium">Usage Data</span>:
             not collected.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Location</span>: not
+            <span className="text-foreground font-medium">Location</span>: not
             collected, except for an optional GPS route the user attaches
             manually to a workout and the coarse home location of the optional
             environmental module.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Browsing History
             </span>
             : not collected.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Search History
             </span>
             : not collected.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Other Data</span>:
+            <span className="text-foreground font-medium">Other Data</span>:
             not collected.
           </li>
         </ul>
@@ -1331,7 +1331,7 @@ export default function PrivacyPage() {
           application, write to{" "}
           <a
             href="mailto:support@healthlog.dev?subject=GDPR%20request"
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-foreground underline underline-offset-2"
           >
             support@healthlog.dev
           </a>
@@ -1354,14 +1354,14 @@ export default function PrivacyPage() {
           General support questions belong on the{" "}
           <Link
             href="/support"
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-foreground underline underline-offset-2"
           >
             support page
           </Link>
           . The postal address of the operator is on the{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-foreground underline underline-offset-2"
           >
             imprint
           </Link>
