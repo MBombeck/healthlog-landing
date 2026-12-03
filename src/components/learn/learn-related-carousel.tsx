@@ -34,12 +34,12 @@ export function LearnRelatedCarousel({
   }
 
   const btn =
-    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border transition-colors";
+    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-9 w-9 items-center justify-center rounded-md border border-border transition-colors";
 
   return (
-    <section className="mt-14" aria-label={heading}>
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 className="section-label text-muted-foreground inline-flex w-fit">
+    <section className="mt-10" aria-label={heading}>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="font-display text-foreground text-2xl font-bold tracking-tight">
           {heading}
         </h2>
         <div className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export function LearnRelatedCarousel({
         ref={trackRef}
         role="region"
         aria-label={heading}
-        className="snap-x scroll-smooth -mx-1 flex gap-5 overflow-x-auto px-1 pb-1"
+        className="snap-x scroll-smooth -mx-1 flex gap-4 overflow-x-auto px-1 pb-1"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" } as React.CSSProperties}
       >
         {cards.map((card) => (
@@ -71,10 +71,10 @@ export function LearnRelatedCarousel({
               thumb
               className="learn-card-thumb"
             />
-            <span className="text-muted-foreground font-mono text-[0.7rem] font-medium tracking-[0.16em] uppercase">
+            <span className="section-label">
               {card.categoryLabel}
             </span>
-            <h3 className="font-display text-foreground group-hover:underline text-base font-bold tracking-tight transition-colors">
+            <h3 className="font-display text-foreground text-base font-semibold group-hover:underline">
               {card.title}
             </h3>
           </Link>

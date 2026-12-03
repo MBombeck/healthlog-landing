@@ -44,11 +44,11 @@ export function LearnShare({
   }
 
   const cls =
-    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border transition-colors";
+    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-10 w-10 items-center justify-center rounded-md border border-border transition-colors";
 
   return (
     <div className="mt-10 flex flex-wrap items-center gap-2">
-      <span className="text-muted-foreground mr-1 font-mono text-xs tracking-[0.14em] uppercase">
+      <span className="section-label mr-1">
         {shareLabel}
       </span>
 

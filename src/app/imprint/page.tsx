@@ -49,7 +49,7 @@ interface SectionProps {
 function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="scroll-mt-24 space-y-3 sm:scroll-mt-28">
-      <h2 className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl">
+      <h2 className="font-display text-foreground text-lg font-bold tracking-tight md:text-2xl">
         {title}
       </h2>
       <div className="text-muted-foreground space-y-3 text-sm leading-relaxed md:text-base">
@@ -97,10 +97,10 @@ export default function ImprintPage() {
         className="relative z-10 mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6 md:py-16"
       >
         <div className="space-y-3">
-          <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="section-label">
             Impressum / Legal notice
           </p>
-          <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">
+          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl">
             Imprint
           </h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
@@ -124,7 +124,7 @@ export default function ImprintPage() {
             Email:{" "}
             <a
               href="mailto:support@healthlog.dev"
-              className="text-foreground underline underline-offset-2"
+              className="text-link"
             >
               support@healthlog.dev
             </a>
@@ -163,7 +163,7 @@ export default function ImprintPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground underline underline-offset-2"
+              className="text-link"
             >
               PolyForm Noncommercial License 1.0.0
             </a>
@@ -181,21 +181,21 @@ export default function ImprintPage() {
               href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground underline-offset-2 hover:underline"
+              className="text-link"
             >
               PolyForm Noncommercial 1.0.0
             </a>
             . See also the{" "}
             <Link
               href="/privacy"
-              className="hover:text-foreground underline-offset-2 hover:underline"
+              className="text-link"
             >
               privacy policy
             </Link>
             .
           </p>
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-foreground cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="text-link cursor-pointer" />
           </p>
         </footer>
       </main>

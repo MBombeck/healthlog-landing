@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
-import { AnalyticsSettingsButton } from "@/components/analytics";
+import { SubFooter } from "@/components/SubFooter";
 import { OG_IMAGE, pageJsonLd } from "@/content/site";
 import { JsonLd, SkipLink } from "@/components/PageMeta";
 
@@ -13,20 +13,13 @@ import { JsonLd, SkipLink } from "@/components/PageMeta";
  * iOS submission. `https://healthlog.dev/support` is the stable URL
  * registered with ASC.
  *
- * The page is intentionally short and action-oriented:
- *
- *   - Where to install      → docs.healthlog.dev
- *   - Where to report bugs  → GitHub Issues
- *   - Where to ask for help → GitHub Discussions, then Issues as fallback
- *   - Email contact         → support@healthlog.dev (project support mailbox,
- *                             also referenced from the /privacy and /imprint
- *                             surfaces)
- *
- * Visual language matches the privacy page: self-contained, the shared
- * tokens, no app shell.
+ * Short and action-oriented: the docs for installing, GitHub Issues for
+ * bugs, GitHub Discussions for questions, and the project mailbox
+ * (support@healthlog.dev, also named on /privacy and /imprint) for what
+ * cannot be public.
  */
 
-const LAST_UPDATED = "2026-05-16";
+const LAST_UPDATED = "2026-12-03";
 const SUPPORT_EMAIL = "support@healthlog.dev";
 
 const TITLE = "Support: install, configure and get help";
@@ -56,44 +49,35 @@ export const metadata: Metadata = {
 };
 
 interface ResourceCardProps {
-  label: string;
   title: string;
   body: string;
   href: string;
   cta: string;
 }
 
-function ResourceCard({
-  label,
-  title,
-  body,
-  href,
-  cta,
-}: ResourceCardProps) {
-  const isExternal = href.startsWith("http") || href.startsWith("mailto:");
+/** A card is a title, one sentence and one link that says where it leads. */
+function ResourceCard({ title, body, href, cta }: ResourceCardProps) {
   return (
-    <article className="surface-card flex flex-col gap-3 p-6">
-      <span
-        className="section-label inline-flex w-fit"
-      >
-        {label}
-      </span>
-      <h3 className="font-display text-foreground text-lg font-bold tracking-tight">
+    <article className="surface-card flex flex-col p-4 md:p-6">
+      <h3 className="font-display text-foreground flex min-h-10 items-center text-lg font-semibold">
         {title}
       </h3>
-      <p className="text-muted-foreground text-sm leading-relaxed">{body}</p>
-      <a
-        href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noopener noreferrer" : undefined}
-        className="text-foreground mt-2 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-2"
-      >
-        {cta}
-        <span aria-hidden="true">→</span>
-      </a>
+      <p className="text-foreground mt-2 mb-4 text-sm leading-relaxed">{body}</p>
+      <p className="mt-auto">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link text-sm font-medium"
+        >
+          {cta}
+        </a>
+      </p>
     </article>
   );
 }
+
+const H2 = "font-display text-foreground mb-4 text-2xl font-bold tracking-tight";
 
 export default function SupportPage() {
   return (
@@ -112,7 +96,7 @@ export default function SupportPage() {
         className="bg-background/80 sticky top-0 z-10 border-b border-border backdrop-blur"
         role="banner"
       >
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3 md:px-6">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2 md:px-6">
           <Link
             href="/"
             className="text-foreground font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
@@ -130,169 +114,98 @@ export default function SupportPage() {
 
       <main
         id="main-content"
-        className="relative z-10 mx-auto max-w-3xl space-y-12 px-4 py-10 md:px-6 md:py-16"
+        className="relative z-10 mx-auto max-w-3xl space-y-10 px-4 py-16 md:px-6 md:py-24"
       >
-        <div className="space-y-3">
-          <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
-            Support
-          </p>
-          <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">
+        <div>
+          <p className="section-label mb-3">Support</p>
+          <h1 className="font-display text-foreground text-4xl font-bold tracking-tight md:text-5xl">
             Get help with HealthLog
           </h1>
-          <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
-            HealthLog is a source-available, self-hosted application maintained
-            on a best-effort schedule. The channels below are the supported
-            paths for installation help, bug reports, and feature
-            discussions.
+          <p className="text-foreground mt-6 text-lg leading-relaxed">
+            HealthLog is a source-available side project without a paid support
+            plan. Replies usually take a few days, and security reports come
+            first.
           </p>
         </div>
 
-        <section
-          aria-labelledby="resources-heading"
-          className="space-y-6"
-        >
-          <h2
-            id="resources-heading"
-            className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl"
-          >
+        <section aria-labelledby="resources-heading">
+          <h2 id="resources-heading" className={H2}>
             Where to go
           </h2>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <ResourceCard
-              label="Install"
               title="How do I install HealthLog?"
-              body="The documentation walks through Docker Compose setup, environment configuration, encryption-key generation, and Withings / OAuth integration steps."
-              href="https://docs.healthlog.dev"
-              cta="Open the documentation"
+              body="Docker Compose, the environment file and the encryption keys, step by step."
+              href="https://docs.healthlog.dev/getting-started/self-host-in-10-minutes/"
+              cta="Self-host in 10 minutes"
             />
             <ResourceCard
-              label="Bugs"
               title="Where do I report a bug?"
-              body="Open a public issue on GitHub. Include the version reported on the in-app About page, the steps to reproduce, and any browser-console or server-log output relevant to the failure."
+              body="Include the version from the in-app About page, the steps to reproduce, and any browser-console or server-log output."
               href="https://github.com/MBombeck/HealthLog/issues"
-              cta="Open a GitHub issue"
+              cta="GitHub Issues"
             />
             <ResourceCard
-              label="Self-hosting"
               title="How do I get help with self-hosting?"
-              body="Self-hosting questions, integration tips, and longer-form discussions belong in GitHub Discussions. The Issue tracker is fine as a fallback if a thread does not already exist."
+              body="Self-hosting questions, integration tips and longer discussions have their own place."
               href="https://github.com/MBombeck/HealthLog/discussions"
-              cta="Open GitHub Discussions"
+              cta="GitHub Discussions"
             />
             <ResourceCard
-              label="Source"
               title="Want to read the code first?"
-              body="HealthLog is source available under the PolyForm Noncommercial License 1.0.0. Every line that touches user data is auditable on GitHub."
+              body="HealthLog is source available under the PolyForm Noncommercial License 1.0.0."
               href="https://github.com/MBombeck/HealthLog"
-              cta="View the repository"
+              cta="Repository on GitHub"
             />
           </div>
         </section>
 
-        <section
-          aria-labelledby="contact-heading"
-          className="space-y-4"
-        >
-          <h2
-            id="contact-heading"
-            className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl"
-          >
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className={H2}>
             Direct contact
           </h2>
-          <div className="surface-card space-y-4 p-6">
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              For matters that cannot be discussed in public (security
-              disclosures, GDPR data-subject requests, or App Store review
-              correspondence), email the maintainer directly:
-            </p>
-            <p className="text-foreground font-mono text-base">
-              <a
-                href={`mailto:${SUPPORT_EMAIL}?subject=HealthLog%20support`}
-                className="text-foreground underline underline-offset-2"
-              >
-                {SUPPORT_EMAIL}
-              </a>
-            </p>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              Public bug reports and feature requests should go through
-              GitHub so other users can find the answers. Email is reserved
-              for the categories above.
-            </p>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="response-heading"
-          className="space-y-4"
-        >
-          <h2
-            id="response-heading"
-            className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl"
-          >
-            Response expectations
-          </h2>
-          <div className="surface-card space-y-3 p-6 text-sm leading-relaxed">
-            <p className="text-muted-foreground">
-              HealthLog is a source-available side project, not a commercial
-              product with a paid support plan. Responses are best-effort and
-              typically arrive within a few days. Security-related reports
-              are prioritised.
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="status-heading" className="space-y-4">
-          <h2
-            id="status-heading"
-            className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl"
-          >
-            App and release status
-          </h2>
-          <div className="surface-card space-y-3 p-6 text-sm leading-relaxed">
-            <p className="text-muted-foreground">
-              Release history, in-flight features, and known issues are
-              tracked in the public GitHub repository. The in-app{" "}
-              <em className="not-italic">About</em> page always carries the
-              currently deployed version of the user&apos;s own instance.
-            </p>
-            <p className="text-muted-foreground">
-              Releases follow a calendar: a feature release on the first
-              Saturday of each month, and a patch release with fixes on the
-              other Saturdays when there is something to fix. A fix for a
-              security problem, lost data or an install that does not start
-              ships as soon as it is ready, and its notes say why.
-            </p>
-            <p className="text-muted-foreground">
-              Privacy and data-handling details are covered separately on the{" "}
-              <Link
-                href="/privacy"
-                className="text-foreground underline underline-offset-2"
-              >
-                privacy policy
-              </Link>
-              .
-            </p>
-          </div>
-        </section>
-
-        <footer className="text-muted-foreground mt-12 border-t border-border pt-6 text-xs">
-          <p>
-            HealthLog, source available under{" "}
+          <p className="text-foreground text-base leading-relaxed">
+            For what cannot be discussed in public (security disclosures, GDPR
+            data-subject requests or App Store review correspondence), write to{" "}
             <a
-              href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground underline-offset-2 hover:underline"
+              href={`mailto:${SUPPORT_EMAIL}?subject=HealthLog%20support`}
+              className="text-link"
             >
-              PolyForm Noncommercial 1.0.0
+              {SUPPORT_EMAIL}
             </a>
-            . Last updated {LAST_UPDATED}.
+            . Bug reports and feature requests go through GitHub, so others
+            find the answers.
           </p>
-          <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-foreground cursor-pointer underline-offset-2 hover:underline" />
+        </section>
+
+        <section aria-labelledby="status-heading">
+          <h2 id="status-heading" className={H2}>
+            Releases
+          </h2>
+          <p className="text-foreground mb-4 text-base leading-relaxed">
+            A feature release ships on the first Saturday of each month, fixes
+            on the other Saturdays when there is something to fix. A fix for a
+            security problem, lost data or an install that does not start ships
+            as soon as it is ready. The in-app About page shows the version
+            your own instance runs.
           </p>
-        </footer>
+          <a
+            href="https://github.com/MBombeck/HealthLog/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link text-sm font-medium"
+          >
+            Releases on GitHub
+          </a>
+        </section>
+
+        <SubFooter
+          links={[
+            { href: "/", label: "Home" },
+            { href: "/privacy", label: "Privacy policy" },
+          ]}
+          note={`Last updated ${LAST_UPDATED}.`}
+        />
       </main>
     </div>
   );

@@ -89,6 +89,12 @@
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
+  /* The app's radius steps: a control is rounded-md (8 px), a card rounded-xl
+     (14 px). The larger steps are not used on the site. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* ── Skip Navigation ─────────────────────────────── */
@@ -102,9 +108,9 @@
   background: var(--primary);
   color: var(--primary-foreground);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.875rem;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   text-decoration: none;
   outline: none;
 }
@@ -156,6 +162,11 @@ p, li, summary {
   text-wrap: pretty;
 }
 
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
 ::selection {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -165,7 +176,7 @@ p, li, summary {
 .surface-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   transition: border-color 0.2s ease;
 }
 
@@ -202,50 +213,46 @@ a.surface-card:hover {
   }
 }
 
-/* ── Primary action: filled ink, the label in the card colour ───── */
-.cta-button {
+/* ── Actions ─────────────────────────────────────
+   One height everywhere a visitor taps: 44 px, the app's height under a
+   finger. The label is the app's button label, 14 px medium. */
+.cta-button,
+.cta-secondary {
   display: inline-flex;
   white-space: nowrap;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.875rem 1.75rem;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Primary: filled ink, the label in the card colour. */
+.cta-button {
   background: var(--primary);
   color: var(--primary-foreground);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  border-radius: var(--radius);
   border: 1px solid var(--primary);
-  cursor: pointer;
   transition: opacity 0.2s ease;
-  text-decoration: none;
 }
 
 .cta-button:hover {
   opacity: 0.88;
 }
 
-/* ── Secondary action: outline ─────────────────── */
+/* Secondary: outline. */
 .cta-secondary {
-  display: inline-flex;
-  white-space: nowrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 1.5rem;
   background: transparent;
   color: var(--foreground);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  border-radius: var(--radius);
   border: 1px solid var(--border);
-  cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
-  text-decoration: none;
 }
 
 .cta-secondary:hover {
@@ -253,11 +260,29 @@ a.surface-card:hover {
   border-color: var(--border-strong);
 }
 
+/* ── Link in running text ─────────────────────────
+   The text's own ink, told apart by the underline. One rule for a link in a
+   paragraph, at the foot of a card and in the article body. */
+.text-link,
+.prose-learn a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.text-link:hover,
+.prose-learn a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* ── Feature Icon Container ─────────────────────── */
 .feature-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -266,41 +291,39 @@ a.surface-card:hover {
   color: var(--foreground);
 }
 
-/* ── Section Label ─────────────────────────────── */
+/* ── Section label ───────────────────────────────
+   The app's group heading: 12 px medium, upper case, the meta ink. */
 .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 1rem;
-  border-radius: 100px;
-  font-size: 0.7rem;
-  font-family: var(--font-mono);
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--muted-foreground);
-  border: 1px solid var(--border);
 }
 
-/* ── Generate Button ──────────────────────────── */
-.generate-button {
+/* A topic in a row of topics. */
+.chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1.75rem;
-  background: var(--muted);
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--foreground);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-  width: 100%;
-  justify-content: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-foreground);
 }
 
-.generate-button:hover {
+a.chip {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+a.chip:hover {
+  color: var(--foreground);
   border-color: var(--border-strong);
 }
 
@@ -331,22 +354,7 @@ a.surface-card:hover {
 /* ── Credential Fields ────────────────────────── */
 .credential-field {
   cursor: pointer;
-  transition: border-color 0.2s ease;
   user-select: none;
-}
-
-.credential-field:hover {
-  border-color: var(--border-strong);
-}
-
-/* ── Credential Reveal Animation ──────────────── */
-.credential-enter {
-  animation: credential-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes credential-slide-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Terminal Copyable ────────────────────────── */
@@ -354,14 +362,10 @@ a.surface-card:hover {
   cursor: pointer;
 }
 
-.terminal-copyable:hover {
-  border-color: var(--border-strong);
-}
-
 /* ── App Showcase ───────────────────────────────── */
 .showcase-frame {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 1px;
   background: var(--border);
   box-shadow: var(--frame-shadow);
@@ -369,7 +373,7 @@ a.surface-card:hover {
 
 .showcase-frame-inner {
   background: var(--card);
-  border-radius: 15px;
+  border-radius: calc(var(--radius-xl) - 1px);
   overflow: hidden;
 }
 
@@ -417,9 +421,8 @@ a.surface-card:hover {
 }
 .phone-time {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 .phone-island {
   position: absolute;
@@ -465,52 +468,34 @@ a.surface-card:hover {
     scroll-behavior: auto !important;
   }
 }
-/* ── Responsive ─────────────────────────────────── */
-@media (max-width: 768px) {
-  .showcase-frame {
-    border-radius: 14px;
-  }
-  .showcase-frame-inner {
-    border-radius: 13px;
-  }
-  .cta-button {
-    padding: 0.8125rem 1.5rem;
-    font-size: 0.875rem;
-  }
-  .cta-secondary {
-    padding: 0.8125rem 1.5rem;
-    font-size: 0.875rem;
-  }
-}
-
 /* ── /learn — magazine prose ────────────────────── */
 .prose-learn {
   color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 1.09rem;
-  line-height: 1.78;
+  font-size: 1.125rem;
+  line-height: 1.75;
   max-width: 100%;
 }
 .prose-learn > * + * {
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
 }
 .prose-learn h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   line-height: 1.25;
   color: var(--foreground);
-  margin-top: 3rem;
-  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 .prose-learn h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   color: var(--foreground);
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
@@ -523,19 +508,6 @@ a.surface-card:hover {
   color: var(--foreground);
   font-weight: 600;
 }
-/* Body links: the text's own ink, told apart by the underline. */
-.prose-learn a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  border-bottom: none;
-  transition: text-decoration-color 0.15s ease;
-}
-.prose-learn a:hover {
-  text-decoration-color: currentColor;
-}
 /* Footnote reference markers in the text: the raised number is the cue. */
 .prose-learn sup a {
   text-decoration: none;
@@ -544,7 +516,7 @@ a.surface-card:hover {
 }
 .prose-learn ul,
 .prose-learn ol {
-  padding-left: 1.4rem;
+  padding-left: 1.5rem;
 }
 .prose-learn ul {
   list-style: disc;
@@ -560,61 +532,62 @@ a.surface-card:hover {
 }
 .prose-learn blockquote {
   border-left: 2px solid var(--border-strong);
-  padding-left: 1.25rem;
+  padding-left: 1rem;
   color: var(--foreground);
   font-style: italic;
 }
 .prose-learn hr {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 3rem 0;
+  margin: 2.5rem 0;
 }
 .prose-learn table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 .prose-learn th,
 .prose-learn td {
   text-align: left;
-  padding: 0.6rem 0.85rem;
+  padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--border);
 }
 .prose-learn th {
   color: var(--foreground);
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8rem;
+  font-weight: 500;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.025em;
 }
 .prose-learn code {
   font-family: var(--font-mono);
   font-size: 0.875em;
   background: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 0.12em 0.4em;
+  border-radius: var(--radius-sm);
+  padding: 0.125em 0.375em;
   color: var(--foreground);
 }
 
 /* Footnotes (remark-gfm renders <section data-footnotes>) */
 .prose-learn .footnotes {
-  margin-top: 3.5rem;
-  padding-top: 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 .prose-learn .footnotes h2 {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.025em;
   color: var(--muted-foreground);
   margin-top: 0;
 }
 .prose-learn .footnotes li {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
 }
 .prose-learn sup a {
   border-bottom: none;
@@ -623,14 +596,14 @@ a.surface-card:hover {
 
 /* Callout box */
 .learn-aside {
-  border-radius: 14px;
-  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius-xl);
+  padding: 1rem 1.5rem;
   border: 1px solid var(--border);
   background: var(--card);
-  font-size: 0.97rem;
+  font-size: 1rem;
 }
 .learn-aside > * + * {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 .learn-aside--caution {
   border-color: color-mix(in srgb, var(--warning) 35%, transparent);
@@ -650,11 +623,11 @@ a.surface-card:hover {
 .lang-switcher__menu {
   position: absolute;
   right: 0;
-  top: calc(100% + 0.4rem);
+  top: calc(100% + 0.5rem);
   z-index: 30;
-  min-width: 9.5rem;
-  padding: 0.35rem;
-  border-radius: 12px;
+  min-width: 10rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--popover);
   box-shadow: var(--frame-shadow);
@@ -666,8 +639,8 @@ a.surface-card:hover {
 }
 .lang-switcher__menu a {
   display: block;
-  padding: 0.5rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
   text-decoration: none;
   transition: background-color 0.12s ease, color 0.12s ease;
@@ -679,18 +652,18 @@ a.surface-card:hover {
 .learn-aside__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--foreground);
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.5rem;
 }
 
 /* In-body article illustration (markdown image inside the prose). */
 .prose-learn img {
   width: 100%;
   height: auto;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   border: 1px solid var(--border);
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
   margin-bottom: 0.5rem;
 }
 
@@ -708,7 +681,7 @@ a.surface-card:hover {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: #000;
 }
@@ -719,7 +692,7 @@ a.surface-card:hover {
 @media (prefers-color-scheme: light) {
   .learn-head {
     background: var(--background);
-    border-radius: 20px;
+    border-radius: var(--radius-xl);
     padding: 1.5rem;
   }
   /* Away from that header an illustration would be a black box on a warm
@@ -731,16 +704,15 @@ a.surface-card:hover {
 }
 @media (prefers-color-scheme: light) and (max-width: 640px) {
   .learn-head {
-    padding: 1.125rem;
-    border-radius: 16px;
+    padding: 1rem;
   }
 }
 
 /* Collapsible footnotes (progressively enhanced into <details>). */
 .learn-footnotes {
-  margin-top: 3.25rem;
+  margin-top: 2.5rem;
   border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
+  padding-top: 1rem;
 }
 .learn-footnotes > summary {
   list-style: none;
@@ -748,10 +720,9 @@ a.surface-card:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -804,17 +775,17 @@ a.surface-card:hover {
 
 /* ── /learn — table of contents ──────────────────── */
 .learn-toc {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   border-left: 2px solid var(--border);
-  padding: 0.25rem 0 0.25rem 1.1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
 }
 .learn-toc__title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--muted-foreground);
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.5rem;
 }
 .learn-toc ol {
   list-style: none;
@@ -822,24 +793,29 @@ a.surface-card:hover {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.25rem;
 }
 .learn-toc a {
   color: var(--muted-foreground);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   transition: color 0.12s ease;
 }
 .learn-toc a:hover {
   color: var(--foreground);
 }
 
-/* ── /learn — FAQ accordion ──────────────────────── */
-.learn-faq {
+/* ── FAQ ─────────────────────────────────────────
+   One card, one row per question, a hairline between rows from edge to edge.
+   A row is the app's row: 56 px, the question in the label weight. */
+.faq-list {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   background: var(--card);
-  padding: 0 1.1rem;
+  overflow: hidden;
+}
+.learn-faq + .learn-faq {
+  border-top: 1px solid var(--border);
 }
 .learn-faq > summary {
   list-style: none;
@@ -848,26 +824,35 @@ a.surface-card:hover {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
   color: var(--foreground);
 }
 .learn-faq > summary::-webkit-details-marker { display: none; }
 .learn-faq > summary::after {
   content: "+";
   color: var(--muted-foreground);
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   line-height: 1;
 }
 .learn-faq[open] > summary::after { content: "\2212"; }
 .learn-faq > p {
   margin: 0;
-  padding: 0 0 1rem;
+  padding: 0 1rem 1rem;
+  max-width: 44rem;
   color: var(--foreground);
-  font-size: 0.97rem;
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+@media (min-width: 768px) {
+  .learn-faq > summary {
+    padding: 0.5rem 1.5rem;
+  }
+  .learn-faq > p {
+    padding: 0 1.5rem 1rem;
+  }
 }
 
 /* ── /learn ToC — sticky rail (desktop) + inline (mobile) ────────── */
@@ -877,35 +862,35 @@ a.surface-card:hover {
 }
 .learn-toc a {
   display: block;
-  padding: 0.12rem 0;
+  padding: 0.125rem 0;
   border-left: 2px solid transparent;
-  margin-left: -1.1rem;
-  padding-left: 1.1rem;
+  margin-left: -1rem;
+  padding-left: 1rem;
 }
 .learn-toc a.is-active {
   border-left-color: currentColor;
 }
 /* Inline (mobile) collapsible variant; hidden on desktop where the rail shows. */
 .learn-toc--inline {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   border: 1px solid var(--border);
   border-left: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   padding: 0 1rem;
   background: var(--card);
 }
 .learn-toc--inline > summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.85rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  padding: 1rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
 .learn-toc--inline > summary::-webkit-details-marker { display: none; }
-.learn-toc--inline ol { padding-bottom: 0.85rem; }
+.learn-toc--inline ol { padding-bottom: 1rem; }
 @media (min-width: 1024px) {
   .learn-toc--inline { display: none; }
 }

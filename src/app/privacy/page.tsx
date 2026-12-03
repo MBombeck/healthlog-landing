@@ -125,7 +125,7 @@ export default function PrivacyPage() {
             href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground underline-offset-2 hover:underline"
+            className="text-link"
           >
             PolyForm Noncommercial 1.0.0
           </a>
@@ -241,7 +241,7 @@ export default function PrivacyPage() {
           are on the{" "}
           <Link
             href="/imprint"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             imprint
           </Link>
@@ -291,7 +291,7 @@ export default function PrivacyPage() {
           Cloudflare like any other request. No analytics provider receives the
           data. The events are:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             a page view, including a change of page without a reload, with the
             page address without URL parameters except the campaign tags{" "}
@@ -324,7 +324,7 @@ export default function PrivacyPage() {
           how the website is used, so it can be improved. Nothing is stored on
           your device for this, so no consent under TDDDG § 25 (1) is asked for.
           You can object at any time (GDPR Art. 21): open{" "}
-          <AnalyticsSettingsButton className="text-foreground cursor-pointer underline underline-offset-2">
+          <AnalyticsSettingsButton className="text-link cursor-pointer">
             Analytics settings
           </AnalyticsSettingsButton>{" "}
           (also at the bottom of every page) and choose not to be counted. That
@@ -369,7 +369,7 @@ export default function PrivacyPage() {
         </p>
 
         <SubHeading>4.1 Account and authentication</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>Email address and chosen username.</li>
           <li>
             Password hash (Argon2id; the plain-text password is never stored or
@@ -442,7 +442,7 @@ export default function PrivacyPage() {
           sends a type only once that instance accepts it.
         </p>
         <p>The permission screen shown during setup asks to read these types:</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Heart and vitals: heart rate, resting heart rate, walking heart rate
             average, heart rate recovery after one minute, heart rate
@@ -490,7 +490,7 @@ export default function PrivacyPage() {
           Other types are asked for only after the user switches the matching
           feature on, each in a permission request of its own:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Workout routes: the GPS track of a workout, when the user switches
             on sending routes.
@@ -577,7 +577,7 @@ export default function PrivacyPage() {
         </p>
 
         <SubHeading>4.5 Medications</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Active prescriptions: drug name, strength, route, schedule,
             treatment-class flag.
@@ -688,7 +688,7 @@ export default function PrivacyPage() {
         </p>
 
         <SubHeading>4.8 Device and integration metadata</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             A device identifier (random UUID generated client-side, stored in
             the iOS Keychain) sent as the <Code>X-Device-Id</Code> request
@@ -716,7 +716,7 @@ export default function PrivacyPage() {
         </ul>
 
         <SubHeading>4.9 Security and audit</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Authentication events: login success / failure, passkey
             registration, password change, session revocation. Retained for
@@ -738,7 +738,7 @@ export default function PrivacyPage() {
         </ul>
 
         <SubHeading>4.10 Data not collected</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             No third-party advertising identifiers, fingerprints, or cross-app
             tracking.
@@ -773,7 +773,7 @@ export default function PrivacyPage() {
           given are the ones that match those purposes under the GDPR; the
           operator of an instance is the one who relies on them.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Authentication data
@@ -1146,7 +1146,7 @@ export default function PrivacyPage() {
           the device. Questions about the relay go to{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             privacy@healthlog.dev
           </a>
@@ -1155,7 +1155,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section id="storage" title="7. Storage, encryption, retention">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             <span className="text-foreground font-medium">
               No iCloud, no CloudKit.
@@ -1222,14 +1222,14 @@ export default function PrivacyPage() {
       </Section>
 
       <Section id="rights" title="8. Your rights (GDPR Art. 15-22)">
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Right of access (Art. 15)
             </span>
             : every value the application has stored is reachable through the
             in-app history surfaces. A consolidated JSON export is offered under{" "}
-            <em className="not-italic">Settings → Data &amp; export</em>.
+            <em className="not-italic">Settings &gt; Data &amp; export</em>.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1242,7 +1242,7 @@ export default function PrivacyPage() {
               Right to erasure (Art. 17)
             </span>
             :{" "}
-            <em className="not-italic">Settings → Account → Delete account</em>.
+            <em className="not-italic">Settings &gt; Account &gt; Delete account</em>.
             The action cascades immediately through user-scoped tables; see
             section 7 for how backups are handled.
           </li>
@@ -1259,7 +1259,7 @@ export default function PrivacyPage() {
             </span>
             : the AI features run on explicit consent, and that consent is
             withdrawable on the same surface that grants it, under{" "}
-            <em className="not-italic">Settings → AI</em>. Withdrawal takes
+            <em className="not-italic">Settings &gt; AI</em>. Withdrawal takes
             effect immediately: the consent gate fails closed without an active
             receipt, so every AI surface falls back to its no-consent state.
             Withdrawing deletes nothing already recorded, which is the erasure
@@ -1270,7 +1270,7 @@ export default function PrivacyPage() {
               Right to data portability (Art. 20)
             </span>
             : the JSON export under{" "}
-            <em className="not-italic">Settings → Data &amp; export</em> returns
+            <em className="not-italic">Settings &gt; Data &amp; export</em> returns
             the full record set in a structured, machine-readable format.
           </li>
           <li>
@@ -1329,7 +1329,7 @@ export default function PrivacyPage() {
           The iOS application&apos;s Privacy Nutrition Labels in App Store
           Connect map to the following categories:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Health &amp; Fitness
@@ -1423,7 +1423,7 @@ export default function PrivacyPage() {
           application, write to{" "}
           <a
             href="mailto:support@healthlog.dev?subject=GDPR%20request"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             support@healthlog.dev
           </a>
@@ -1446,14 +1446,14 @@ export default function PrivacyPage() {
           General support questions belong on the{" "}
           <Link
             href="/support"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             support page
           </Link>
           . The postal address of the operator is on the{" "}
           <Link
             href="/imprint"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             imprint
           </Link>

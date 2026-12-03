@@ -182,8 +182,7 @@ const TEXT = {
 } as const;
 
 // Both choices share one style on purpose: neither is visually preferred.
-const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-muted px-5 text-sm font-semibold text-foreground transition-colors hover:border-border-strong sm:min-w-32";
+const BUTTON = "cta-secondary sm:min-w-32";
 
 export function Analytics() {
   const state = useSyncExternalStore(
@@ -289,7 +288,7 @@ export function Analytics() {
         onKeyDown={(e) => {
           if (e.key === "Escape") close();
         }}
-        className="bg-popover/95 pointer-events-auto mx-auto max-w-3xl rounded-2xl border border-border p-4 shadow-(--frame-shadow) backdrop-blur-md focus:outline-none sm:p-5"
+        className="bg-popover/95 pointer-events-auto mx-auto max-w-3xl rounded-xl border border-border p-4 shadow-(--frame-shadow) backdrop-blur-md focus:outline-none sm:p-6"
       >
         <h2
           id={titleId}
@@ -304,7 +303,7 @@ export function Analytics() {
           {t.body}{" "}
           <Link
             href={t.privacyHref}
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             {t.privacy}
           </Link>

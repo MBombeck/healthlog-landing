@@ -46,7 +46,7 @@ export function LearnShell({
           >
             HealthLog <span className="text-muted-foreground font-normal">Learn</span>
           </Link>
-          <nav className="flex items-center gap-4 md:gap-5" aria-label="Learn">
+          <nav className="flex items-center gap-4 md:gap-6" aria-label="Learn">
             <a
               href="https://docs.healthlog.dev"
               target="_blank"
@@ -69,7 +69,7 @@ export function LearnShell({
       <footer className="border-t border-border">
         <div className="text-muted-foreground mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm md:flex-row md:items-center md:justify-between md:px-6">
           <p>{ui.footerDisclaimer}</p>
-          <div className="flex gap-5">
+          <div className="flex gap-4">
             <Link href="/" className="hover:text-foreground transition-colors">
               {ui.home}
             </Link>

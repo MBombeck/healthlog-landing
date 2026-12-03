@@ -15,7 +15,7 @@ export function BrowserFrame({ children }: { children: React.ReactNode }) {
               <svg viewBox="0 0 16 16" fill="none" className="w-3 h-3 text-muted-foreground flex-shrink-0 hidden sm:block" aria-hidden="true">
                 <path d="M8 1a4 4 0 0 0-4 4v3H3a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4z" stroke="currentColor" strokeWidth="1.2" />
               </svg>
-              <span className="text-[10px] font-mono text-muted-foreground tracking-wide truncate">health.example.com</span>
+              <span className="text-xs font-mono text-muted-foreground tracking-wide truncate">health.example.com</span>
             </div>
           </div>
         </div>

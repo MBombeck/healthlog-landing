@@ -15,33 +15,30 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <main className="bg-background text-foreground relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-20 text-center">
-
-      <div className="relative z-10 mx-auto max-w-lg">
-        <p className="font-display text-muted-foreground text-7xl font-extrabold tracking-[-0.04em] sm:text-8xl">
-          404
-        </p>
-        <h1 className="font-display text-foreground mt-6 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+    <main className="bg-background text-foreground flex min-h-dvh flex-col justify-center overflow-x-clip px-4 py-16 md:px-6">
+      <div className="mx-auto w-full max-w-3xl">
+        <p className="section-label mb-3">404</p>
+        <h1 className="font-display text-foreground text-4xl font-bold tracking-tight md:text-5xl">
           Page not found
         </h1>
-        <p className="text-muted-foreground mx-auto mt-4 max-w-md text-base leading-relaxed">
+        <p className="text-foreground mt-6 text-lg leading-relaxed">
           This page has moved or never existed.
         </p>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link href="/" className="cta-button group">
-            <span>Back home</span>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/" className="cta-button">
+            Home
           </Link>
-          <Link href="/learn" className="cta-secondary group">
-            <span>Browse the guides</span>
+          <Link href="/learn" className="cta-secondary">
+            Guides
           </Link>
           <a
             href="https://docs.healthlog.dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-secondary group"
+            className="cta-secondary"
           >
-            <span>Read the docs</span>
+            Docs
           </a>
         </div>
       </div>

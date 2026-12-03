@@ -20,34 +20,26 @@ function ClipboardIcon() {
 }
 
 /**
- * The install commands with a real copy button. A click anywhere on the block
- * still copies for pointer users; keyboard and screen-reader users get the
- * button. On devices without hover the button stays visible.
+ * The install card: the commands with a copy button, and the guide that
+ * explains them. A click on the commands copies too.
  */
 export function TerminalBlock({ commands }: { commands: string }) {
   const { copied, failed, message, copy } = useCopy();
   const state = copied === "terminal" ? "copied" : failed === "terminal" ? "failed" : "idle";
 
   return (
-    <div
-      className="group surface-card terminal-window terminal-copyable p-5 sm:p-6 text-left mb-12 max-w-lg mx-auto relative"
-      onClick={() => copy(commands, "terminal")}
-    >
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-success" />
-          <span className="text-[11px] font-mono text-muted-foreground tracking-wide">terminal</span>
-        </div>
+    <div className="reveal reveal-delay-1 group surface-card flex flex-col p-4 md:p-6">
+      <div className="flex min-h-10 items-center justify-between gap-4">
+        <h3 className="font-display text-foreground text-lg font-semibold">
+          Your own server
+        </h3>
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            copy(commands, "terminal");
-          }}
+          onClick={() => copy(commands, "terminal")}
           aria-label="Copy installation commands"
-          className={`flex min-h-6 min-w-6 items-center gap-1.5 text-[10px] font-mono transition-opacity ${
+          className={`flex min-h-8 items-center gap-2 text-sm transition-opacity ${
             state === "idle"
-              ? "text-muted-foreground [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+              ? "text-muted-foreground hover:text-foreground"
               : state === "copied"
                 ? "text-success"
                 : "text-destructive"
@@ -62,12 +54,26 @@ export function TerminalBlock({ commands }: { commands: string }) {
           )}
         </button>
       </div>
+      <p className="text-muted-foreground mt-2 mb-4 text-sm">
+        Free for noncommercial use.
+      </p>
       <p role="status" className="sr-only">
         {message}
       </p>
-      <pre className="text-xs sm:text-sm font-mono text-foreground leading-[1.8] overflow-x-auto">
+      <pre
+        className="terminal-copyable text-foreground mb-4 overflow-x-auto font-mono text-xs leading-relaxed sm:text-sm"
+        onClick={() => copy(commands, "terminal")}
+      >
         <code>{commands}</code>
       </pre>
+      <a
+        href="https://docs.healthlog.dev/getting-started/self-host-in-10-minutes/"
+        className="cta-secondary mt-auto w-full"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Self-host in 10 minutes
+      </a>
     </div>
   );
 }

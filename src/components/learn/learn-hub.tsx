@@ -24,7 +24,7 @@ export function LearnHub({ locale }: { locale: Locale }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `HealthLog — ${meta.ui.hubTitle}`,
+    name: `HealthLog: ${meta.ui.hubTitle}`,
     description: meta.ui.hubIntro,
     url: `${SITE_ORIGIN}${learnHubPath(locale)}`,
     inLanguage: locale,
@@ -49,13 +49,13 @@ export function LearnHub({ locale }: { locale: Locale }) {
       />
 
       <div className="space-y-3">
-        <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
+        <p className="section-label">
           {meta.ui.hubKicker}
         </p>
-        <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-5xl">
+        <h1 className="font-display text-foreground text-4xl font-bold tracking-tight md:text-5xl">
           {meta.ui.hubTitle}
         </h1>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <p className="text-foreground text-lg leading-relaxed">
           {meta.ui.hubIntro}
         </p>
       </div>
@@ -65,21 +65,21 @@ export function LearnHub({ locale }: { locale: Locale }) {
         noResults={extra.searchNoResults}
       />
 
-      <div id="learn-grid" className="mt-12 space-y-12">
+      <div id="learn-grid" className="mt-10 space-y-10">
         {CATEGORY_ORDER.map((category) => {
           const articles = byCategory(category);
           if (articles.length === 0) return null;
           return (
-            <section key={category} data-learn-section className="space-y-5">
-              <h2>
+            <section key={category} data-learn-section className="space-y-4">
+              <h2 className="font-display text-foreground text-2xl font-bold tracking-tight">
                 <Link
                   href={`${learnHubPath(locale)}/topic/${category}`}
-                  className="section-label hover:border-border-strong inline-flex w-fit transition-colors"
+                  className="hover:underline"
                 >
                   {meta.categories[category]}
                 </Link>
               </h2>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {articles.map((a) => {
                   const am = meta.articles[a.slug];
                   return (
@@ -95,7 +95,7 @@ export function LearnHub({ locale }: { locale: Locale }) {
                         thumb
                         className="learn-card-thumb"
                       />
-                      <h3 className="font-display text-foreground group-hover:underline mt-1 text-lg font-bold tracking-tight transition-colors">
+                      <h3 className="font-display text-foreground mt-1 text-lg font-semibold group-hover:underline">
                         {am?.title ?? a.slug}
                       </h3>
                       <p className="text-muted-foreground text-sm leading-relaxed">
@@ -105,12 +105,12 @@ export function LearnHub({ locale }: { locale: Locale }) {
                         {a.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="text-muted-foreground rounded-full border border-border px-2 py-0.5 font-mono text-[0.65rem] tracking-wide"
+                            className="chip"
                           >
                             {tag}
                           </span>
                         ))}
-                        <span className="text-muted-foreground ml-auto font-mono text-xs">
+                        <span className="text-muted-foreground ml-auto text-xs tabular-nums">
                           {meta.ui.minRead(a.readingTimeMin)}
                         </span>
                       </div>

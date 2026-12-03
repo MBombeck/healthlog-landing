@@ -109,16 +109,20 @@ export async function LearnArticle({
           href={learnHubPath(locale)}
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
         >
-          <span aria-hidden="true">←</span> {meta.ui.allGuides}
+          <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+          {meta.ui.allGuides}
         </Link>
 
         {/* Dark in both schemes: the illustration is drawn on black. */}
         <div className="learn-head on-dark mt-6">
         <header className="space-y-4">
-          <p className="text-muted-foreground font-mono text-xs font-medium tracking-[0.18em] uppercase">
-            {meta.categories[article.category]} · {meta.ui.minRead(article.readingTimeMin)}
+          <p className="section-label flex flex-wrap gap-x-4">
+            <span>{meta.categories[article.category]}</span>
+            <span>{meta.ui.minRead(article.readingTimeMin)}</span>
           </p>
-          <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-[2.5rem] md:leading-[1.1]">
+          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl">
             {am?.title ?? slug}
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed">{am?.dek}</p>
@@ -127,7 +131,7 @@ export async function LearnArticle({
               {article.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="text-muted-foreground rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.7rem] tracking-wide"
+                  className="chip"
                 >
                   {tag}
                 </li>
@@ -142,7 +146,7 @@ export async function LearnArticle({
           base={`/learn-img/${slug}`}
           alt=""
           eager
-          className="mt-8 w-full rounded-2xl border border-border"
+          className="mt-8 w-full rounded-xl border border-border"
         />
         </div>
 
@@ -154,14 +158,14 @@ export async function LearnArticle({
         <FootnotesEnhancer label={extra.footnotes} />
 
         {faq.length > 0 && (
-          <section className="mt-14" aria-labelledby="faq-heading">
+          <section className="mt-10" aria-labelledby="faq-heading">
             <h2
               id="faq-heading"
-              className="font-display text-foreground mb-4 text-xl font-bold tracking-tight"
+              className="font-display text-foreground mb-4 text-2xl font-bold tracking-tight"
             >
               {extra.faqTitle}
             </h2>
-            <div className="flex flex-col gap-2">
+            <div className="faq-list">
               {faq.map((f, i) => (
                 <details key={i} className="learn-faq">
                   <summary>{f.q}</summary>
@@ -180,48 +184,46 @@ export async function LearnArticle({
         />
 
         {/* Quiet product CTA — connects the reader back to HealthLog. */}
-        <aside className="surface-card mt-10 flex flex-col gap-3 p-6">
-          <h2 className="font-display text-foreground text-lg font-bold tracking-tight">
+        <aside className="surface-card mt-10 flex flex-col gap-3 p-4 md:p-6">
+          <h2 className="font-display text-foreground text-lg font-semibold">
             {extra.ctaTitle}
           </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
+          <p className="text-foreground text-sm leading-relaxed">
             {extra.ctaBody}
           </p>
           <div className="mt-1 flex flex-wrap gap-4">
             <DemoLink
               locale={locale}
-              className="text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium underline underline-offset-2"
+              className="text-link cursor-pointer text-sm font-medium"
             >
-              {extra.ctaDemo} <span aria-hidden="true">→</span>
+              {extra.ctaDemo}
             </DemoLink>
             <a
               href="https://github.com/MBombeck/HealthLog"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium underline-offset-2 hover:underline"
+              className="text-link text-sm font-medium"
             >
-              {extra.ctaSelfHost} <span aria-hidden="true">→</span>
+              {extra.ctaSelfHost}
             </a>
           </div>
         </aside>
 
         {article.knowledgeSlug && (
-          <aside className="surface-card mt-14 flex flex-col gap-3 p-6">
-            <span
-              className="section-label inline-flex w-fit"
-            >
+          <aside className="surface-card mt-4 flex flex-col gap-3 p-4 md:p-6">
+            <h2 className="font-display text-foreground text-lg font-semibold">
               {meta.ui.goDeeperLabel}
-            </span>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            </h2>
+            <p className="text-foreground text-sm leading-relaxed">
               {meta.ui.goDeeperBody(am?.title ?? slug)}
             </p>
             <a
               href={`https://docs.healthlog.dev/knowledge/${article.knowledgeSlug}/`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground mt-1 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-2"
+              className="text-link w-fit text-sm font-medium"
             >
-              {meta.ui.goDeeperCta} <span aria-hidden="true">→</span>
+              {meta.ui.goDeeperCta}
             </a>
           </aside>
         )}

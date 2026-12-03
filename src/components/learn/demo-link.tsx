@@ -133,13 +133,13 @@ export function DemoLink({
             >
               ✕
             </button>
-            <p className="text-muted-foreground font-mono text-xs tracking-[0.16em] uppercase">
+            <p className="font-display text-foreground pr-8 text-lg font-semibold">
               {TITLE[locale]}
             </p>
-            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
               {NOTE[locale]}
             </p>
-            <div className="mt-4 space-y-2">
+            <div className="mt-4 divide-y divide-border border-y border-border">
               {[
                 { label: "User", value: USER, field: "u" },
                 { label: "Password", value: PASS, field: "p" },
@@ -148,12 +148,12 @@ export function DemoLink({
                   key={c.field}
                   type="button"
                   onClick={() => copy(c.value, c.field)}
-                  className="flex w-full items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-border-strong"
+                  className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left"
                 >
-                  <span className="text-muted-foreground font-mono text-xs uppercase">
+                  <span className="text-foreground text-sm font-medium">
                     {c.label}
                   </span>
-                  <span className="text-foreground font-mono text-sm font-semibold">
+                  <span className="text-foreground font-mono text-sm tabular-nums">
                     {copied === c.field ? "✓" : c.value}
                   </span>
                 </button>
@@ -163,11 +163,10 @@ export function DemoLink({
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button group mt-5 w-full justify-center"
+              className="cta-button mt-4 w-full"
               onClick={() => setOpen(false)}
             >
               <span>{OPEN[locale]}</span>
-              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

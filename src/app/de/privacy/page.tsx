@@ -119,7 +119,7 @@ export default function DatenschutzSeite() {
             href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground underline-offset-2 hover:underline"
+            className="text-link"
           >
             PolyForm Noncommercial 1.0.0
           </a>
@@ -246,7 +246,7 @@ export default function DatenschutzSeite() {
           im{" "}
           <Link
             href="/imprint"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             Impressum
           </Link>
@@ -299,7 +299,7 @@ export default function DatenschutzSeite() {
           Analyseserver weiter, wie jede andere Anfrage über Cloudflare. Kein
           Analyseanbieter erhält die Daten. Die Ereignisse sind:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             ein Seitenaufruf, auch ein Seitenwechsel ohne Neuladen, mit der
             Seitenadresse ohne URL-Parameter außer den Kampagnenkennungen{" "}
@@ -335,7 +335,7 @@ export default function DatenschutzSeite() {
           Auf Ihrem Gerät wird dafür nichts gespeichert, deshalb wird keine
           Einwilligung nach § 25 Abs. 1 TDDDG abgefragt. Sie können jederzeit
           widersprechen (Art. 21 DSGVO): Öffnen Sie die{" "}
-          <AnalyticsSettingsButton className="text-foreground cursor-pointer underline underline-offset-2">
+          <AnalyticsSettingsButton className="text-link cursor-pointer">
             Analyse-Einstellungen
           </AnalyticsSettingsButton>{" "}
           (auch am Ende jeder Seite) und wählen Sie „Nicht mitzählen“. Dieser
@@ -382,7 +382,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.1 Konto und Anmeldung</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>E-Mail-Adresse und gewählter Benutzername.</li>
           <li>
             Passwort-Hash (Argon2id; das Klartextpasswort wird nie gespeichert
@@ -459,7 +459,7 @@ export default function DatenschutzSeite() {
           Die Berechtigungsansicht bei der Einrichtung fragt Lesezugriff auf
           diese Typen an:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Herz und Vitalwerte: Herzfrequenz, Ruhepuls, durchschnittliche
             Herzfrequenz beim Gehen, Herzfrequenzerholung nach einer Minute,
@@ -510,7 +510,7 @@ export default function DatenschutzSeite() {
           Weitere Typen fragt die App erst an, wenn Sie die zugehörige Funktion
           einschalten, jeweils in einer eigenen Berechtigungsanfrage:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Trainingsrouten: die GPS-Strecke eines Trainings, wenn Sie das
             Senden von Routen einschalten.
@@ -603,7 +603,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.5 Medikamente</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Laufende Verordnungen: Wirkstoff- oder Präparatname, Stärke,
             Darreichungsweg, Einnahmeplan, Kennzeichnung der Behandlungsklasse.
@@ -719,7 +719,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.8 Geräte- und Integrationsdaten</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Eine Gerätekennung (zufällige UUID, auf dem Gerät erzeugt, im
             iOS-Schlüsselbund abgelegt), gesendet als Kopfzeile{" "}
@@ -749,7 +749,7 @@ export default function DatenschutzSeite() {
         </ul>
 
         <SubHeading>4.9 Sicherheit und Protokolle</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Anmeldeereignisse: erfolgreiche und fehlgeschlagene Anmeldung,
             Passkey-Registrierung, Passwortänderung, Sitzungswiderruf.
@@ -772,7 +772,7 @@ export default function DatenschutzSeite() {
         </ul>
 
         <SubHeading>4.10 Nicht erhobene Daten</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Keine Werbekennungen Dritter, keine Fingerabdrücke, keine
             app-übergreifende Verfolgung.
@@ -809,7 +809,7 @@ export default function DatenschutzSeite() {
           Rechtsgrundlagen sind die, die nach der DSGVO zu diesen Zwecken
           passen; auf sie stützt sich der Betreiber der jeweiligen Instanz.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
             <span className="text-foreground font-medium">Anmeldedaten</span>:
             Sie zu identifizieren und die Sitzung abzusichern. Rechtsgrundlage:
@@ -1193,7 +1193,7 @@ export default function DatenschutzSeite() {
           Fragen zum Relay richten Sie an{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             privacy@healthlog.dev
           </a>
@@ -1205,7 +1205,7 @@ export default function DatenschutzSeite() {
         id="storage"
         title="7. Speicherung, Verschlüsselung, Aufbewahrung"
       >
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Kein iCloud, kein CloudKit.
@@ -1279,7 +1279,7 @@ export default function DatenschutzSeite() {
       </Section>
 
       <Section id="rights" title="8. Ihre Rechte (Art. 15 bis 22 DSGVO)">
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Auskunft (Art. 15)
@@ -1287,7 +1287,7 @@ export default function DatenschutzSeite() {
             : Jeder gespeicherte Wert ist über die Verlaufsansichten der
             Anwendung erreichbar. Einen zusammengefassten JSON-Export gibt es
             unter{" "}
-            <em className="not-italic">Einstellungen → Daten &amp; Export</em>.
+            <em className="not-italic">Einstellungen &gt; Daten &amp; Export</em>.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1302,7 +1302,7 @@ export default function DatenschutzSeite() {
             </span>
             :{" "}
             <em className="not-italic">
-              Einstellungen → Konto → Konto löschen
+              Einstellungen &gt; Konto &gt; Konto löschen
             </em>
             . Die Aktion greift sofort durch alle nutzerbezogenen Tabellen; wie
             mit Sicherungen umgegangen wird, steht in Abschnitt 7.
@@ -1320,7 +1320,7 @@ export default function DatenschutzSeite() {
             </span>
             : Die KI-Funktionen laufen auf ausdrückliche Einwilligung, und
             dieser Widerruf ist auf derselben Oberfläche möglich, die sie
-            erteilt, unter <em className="not-italic">Einstellungen → KI</em>.
+            erteilt, unter <em className="not-italic">Einstellungen &gt; KI</em>.
             Der Widerruf wirkt sofort: Die Einwilligungsprüfung fällt ohne
             gültigen Nachweis auf Verweigerung zurück, sodass jede KI-Oberfläche
             in ihren Zustand ohne Einwilligung zurückgeht. Der Widerruf löscht
@@ -1331,7 +1331,7 @@ export default function DatenschutzSeite() {
               Datenübertragbarkeit (Art. 20)
             </span>
             : Der JSON-Export unter{" "}
-            <em className="not-italic">Einstellungen → Daten &amp; Export</em>{" "}
+            <em className="not-italic">Einstellungen &gt; Daten &amp; Export</em>{" "}
             liefert den gesamten Datenbestand in einem strukturierten,
             maschinenlesbaren Format.
           </li>
@@ -1391,7 +1391,7 @@ export default function DatenschutzSeite() {
           Die Privacy Nutrition Labels der iOS-Anwendung in App Store Connect
           entsprechen den folgenden Kategorien:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             <span className="text-foreground font-medium">
               Gesundheit &amp; Fitness
@@ -1488,7 +1488,7 @@ export default function DatenschutzSeite() {
           iOS-Anwendung schreiben Sie an{" "}
           <a
             href="mailto:support@healthlog.dev?subject=DSGVO-Anfrage"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             support@healthlog.dev
           </a>
@@ -1513,14 +1513,14 @@ export default function DatenschutzSeite() {
           Allgemeine Supportfragen gehören auf die{" "}
           <Link
             href="/support"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             Support-Seite
           </Link>
           . Die Postanschrift des Betreibers steht im{" "}
           <Link
             href="/imprint"
-            className="text-foreground underline underline-offset-2"
+            className="text-link"
           >
             Impressum
           </Link>

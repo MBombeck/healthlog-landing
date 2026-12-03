@@ -18,7 +18,7 @@ interface SectionProps {
 export function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="scroll-mt-24 space-y-3 sm:scroll-mt-28">
-      <h2 className="font-display text-foreground text-xl font-bold tracking-tight md:text-2xl">
+      <h2 className="font-display text-foreground text-lg font-bold tracking-tight md:text-2xl">
         {title}
       </h2>
       <div className="text-muted-foreground space-y-3 text-sm leading-relaxed md:text-base">
@@ -48,7 +48,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-foreground underline underline-offset-2"
+      className="text-link"
     >
       {children}
     </a>
@@ -57,7 +57,7 @@ export function ExternalLink({
 
 export function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-xs">
+    <code className="bg-muted text-foreground rounded-md px-1 py-0.5 font-mono text-xs">
       {children}
     </code>
   );
@@ -195,16 +195,16 @@ export function PrivacyShell({
         className="relative z-10 mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6 md:py-16"
       >
         <div className="space-y-3">
-          <p className="text-muted-foreground font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="section-label">
             {versionLine}
           </p>
-          <h1 className="font-display text-foreground text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">
+          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl">
             {heading}
           </h1>
           <p className="text-muted-foreground text-sm">{updatedLine}</p>
         </div>
 
-        <details className="surface-card group rounded-md">
+        <details className="surface-card group">
           <summary className="text-foreground cursor-pointer list-none px-4 py-3 text-sm font-medium transition-colors select-none">
             {tocLabel}
             <span
@@ -222,7 +222,7 @@ export function PrivacyShell({
               {toc.map((entry) => (
                 <li key={entry.href}>
                   <a
-                    className="hover:text-foreground hover:underline"
+                    className="text-link"
                     href={entry.href}
                   >
                     {entry.label}
@@ -238,7 +238,7 @@ export function PrivacyShell({
         <footer className="text-muted-foreground mt-12 border-t border-border pt-6 text-xs">
           {footer}
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-foreground cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="text-link cursor-pointer" />
           </p>
         </footer>
       </main>

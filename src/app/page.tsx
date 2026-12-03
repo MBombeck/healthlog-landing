@@ -191,25 +191,6 @@ function LifeBuoyIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      className="w-4 h-4 flex-shrink-0 mt-0.5"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 8.5L6.5 12L13 4"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function GitHubIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
     <svg
@@ -219,25 +200,6 @@ function GitHubIcon({ className = "w-5 h-5" }: { className?: string }) {
       aria-hidden="true"
     >
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 8h10m0 0L9 4m4 4L9 12"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
@@ -434,46 +396,39 @@ function MiniIcon({ name, className = "h-4 w-4" }: { name: string; className?: s
   );
 }
 
-/* Three things a self-hoster checks first. Each item is a fact, not a pitch. */
+/* Three things a self-hoster checks first: a title, one sentence, one link. */
 const pillars = [
   {
     icon: "box",
     title: "Your server",
-    items: [
-      "One docker compose up",
-      "PostgreSQL in a single volume",
-      "Encrypted backups to any S3 bucket",
-      "No subscription, no vendor cloud",
-    ],
+    body: "One docker compose up starts the app and PostgreSQL in a single volume, with encrypted backups to any S3 bucket.",
+    link: "Self-host in 10 minutes",
+    href: "https://docs.healthlog.dev/getting-started/self-host-in-10-minutes/",
   },
   {
     icon: "lock",
     title: "Secure by default",
-    items: [
-      "AES-256-GCM for notes, documents and keys",
-      "Passkeys, 2FA and OpenID Connect",
-      "Strict CSP, server-side sessions",
-      "No telemetry, no third-party trackers",
-    ],
+    body: "Notes, documents and keys are encrypted with AES-256-GCM, sign-in takes passkeys, 2FA or OpenID Connect, and there is no telemetry.",
+    link: "Security and privacy",
+    href: "/security",
   },
   {
     icon: "code",
     title: "Open at every edge",
-    items: [
-      "Source available, PolyForm Noncommercial",
-      "REST API with an OpenAPI 3.1 contract",
-      "FHIR R4 export and read API",
-      "MCP server for AI assistants",
-    ],
+    body: "Source available, with a REST API under an OpenAPI 3.1 contract, FHIR R4 export and an MCP server for AI assistants.",
+    link: "API overview",
+    href: "https://docs.healthlog.dev/reference/api-overview/",
   },
 ];
 
-/* One message per section, one picture each. */
+/* One message per section, one picture and one link each. */
 const stories: {
   id: string;
   kicker: string;
   title: string;
   body: string;
+  link: string;
+  href: string;
   shot: "timeline" | "day-panel" | "coach";
   alt: string;
 }[] = [
@@ -481,7 +436,9 @@ const stories: {
     id: "timeline",
     kicker: "Timeline",
     title: "Every source on one timeline",
-    body: "Apple Health, Withings, WHOOP, Oura, Polar, Garmin, Google Health, Nightscout and what you type in land on one axis, next to your medications, lab results and visits. When two devices report the same day, you decide which one counts.",
+    body: "Apple Health, Withings, WHOOP, Oura, Polar, Garmin, Google Health, Nightscout and your own entries share one axis with your medications, lab results and visits. When two devices report the same day, you pick the one that counts.",
+    link: "The timeline",
+    href: "https://docs.healthlog.dev/guides/timeline/",
     shot: "timeline",
     alt: "HealthLog timeline over three months with lanes for life events, conditions, medications, vaccinations, labs and cycle above blood pressure, weight and resting heart rate",
   },
@@ -489,7 +446,9 @@ const stories: {
     id: "day",
     kicker: "Any day",
     title: "Open any day in one tap",
-    body: "Tap a date on a chart, in a list or on the calendar strip and the day docks beside the page: what was running, every reading against your usual range, and what happened.",
+    body: "Tap a date on a chart, in a list or on the calendar strip and the day opens beside the page: what you were taking, every reading against your usual range, and what happened.",
+    link: "The day view",
+    href: "https://docs.healthlog.dev/guides/day-view/",
     shot: "day-panel",
     alt: "HealthLog blood-pressure chart with one day marked and that day open in a panel on the right: medications running that day, values against the 30 days before, and scores",
   },
@@ -497,7 +456,9 @@ const stories: {
     id: "ai",
     kicker: "AI, optional",
     title: "Ask your record, or don't",
-    body: "The Coach answers from your own numbers and shows the steps it took. Use your own OpenAI or Anthropic key, a local model on Ollama, LM Studio or vLLM, or leave AI off, and pick per task which one answers, so documents can stay on a local model. Everything else works without it.",
+    body: "The Coach answers from your own numbers and shows the steps it took. Bring an OpenAI or Anthropic key, run a local model on Ollama, LM Studio or vLLM, or leave AI off. Everything else works without it.",
+    link: "AI providers",
+    href: "https://docs.healthlog.dev/guides/ai-providers/",
     shot: "coach",
     alt: "HealthLog Coach answering how the week's recovery went, with its five steps folded above the answer and earlier conversations listed on the right",
   },
@@ -566,52 +527,52 @@ const faqs = [
   {
     question: "Is HealthLog free?",
     answer:
-      "Yes, for noncommercial use. HealthLog is source available under the PolyForm Noncommercial 1.0.0 licence. You run it on your own server with a single docker compose up. There is no subscription and no paid tier. The iPhone app is a small one-time purchase on the App Store; the TestFlight beta and a copy you build yourself are free.",
+      "Yes, for noncommercial use. HealthLog is source available under the PolyForm Noncommercial 1.0.0 licence and runs on your own server, with no subscription and no paid tier. The iPhone app is a small one-time purchase on the App Store; the TestFlight beta and a copy you build yourself are free.",
   },
   {
     question: "Does HealthLog sync with Apple Health?",
     answer:
-      "Yes. The native SwiftUI iOS app (on the App Store, source on GitHub) keeps Apple Health (HealthKit) in two-way sync: steps, weight, blood pressure, blood glucose, sleep, and body composition flow straight to your own server. On any platform you can also drop an Apple Health export.zip on the upload page.",
+      "Yes. The native iPhone app keeps Apple Health (HealthKit) in two-way sync with your own server: steps, weight, blood pressure, blood glucose, sleep and body composition. On any platform you can also upload an Apple Health export.zip.",
   },
   {
     question: "Where is my health data stored?",
     answer:
-      "Entirely on your own infrastructure. HealthLog is self-hosted on PostgreSQL, with notes, documents, questionnaire answers, Coach conversations and tokens encrypted at rest using AES-256-GCM. Measurement values, lab values, medication names and mood scores are stored unencrypted so they can be queried and charted. There is no usage telemetry and no third-party analytics.",
+      "On your own server, in PostgreSQL. Notes, documents, questionnaire answers, Coach conversations and tokens are encrypted at rest with AES-256-GCM. Measurement and lab values, medication names and mood scores stay unencrypted so they can be queried and charted. There is no usage telemetry and no third-party analytics.",
   },
   {
     question: "Which devices and services does HealthLog integrate with?",
     answer:
-      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync over OAuth or your own endpoints, and Apple Health syncs live through the iOS app or via export import, lab results from Health Records included. On Android, the HealthLog Sync app (in early preview) sends Health Connect data as it arrives, or you upload an export. Activity files (FIT) from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token. AI insights run against OpenAI, Anthropic, your ChatGPT subscription, or a local model (Ollama, LM Studio, vLLM).",
+      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync directly. Apple Health syncs through the iPhone app or an export, lab results from Health Records included. On Android, the HealthLog Sync app (in early preview) sends Health Connect data as it arrives, or you upload an export. FIT files from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token.",
   },
   {
     question: "Can I connect HealthLog to an AI assistant?",
     answer:
-      "Yes. HealthLog can expose your own record to MCP-compatible assistants such as Claude or ChatGPT over an OAuth-secured Model Context Protocol server. It is off by default and gated behind a module switch; you mint the connector token yourself, read-only or read-and-write, and any write is previewed, confirmed, append-only and audited.",
+      "Yes. An OAuth-secured Model Context Protocol (MCP) server lets assistants such as Claude or ChatGPT read your record. It is off by default. You mint the token yourself, read-only or read-and-write, and every write is previewed, confirmed and audited.",
   },
   {
     question: "Can HealthLog store and search my medical documents?",
     answer:
-      "Yes. An optional, off-by-default document vault keeps your letters, reports and scans encrypted at rest on your own server. Each upload is read and made searchable automatically, by a local reader that runs on your server or in your own browser, or, with your per-document consent, by your configured AI provider for a richer read of scans. You can search the words inside your documents over an encrypted blind index that stores nothing readable, ask a single document a grounded and cited question, and share one with a clinician through a time-boxed, revocable QR link with photo metadata stripped.",
+      "Yes. An optional document vault keeps letters, reports and scans encrypted on your own server. Each upload is read by a local reader or, with your consent per document, by your AI provider, and you can search the words inside over an encrypted index that stores nothing readable. A single document can go to a clinician through a time-boxed, revocable QR link.",
   },
   {
     question: "Can I let a family member see my health record?",
     answer:
-      "Yes, if they have an account on the same instance. You send an invitation from Settings, and it gives them nothing until they accept it. The invitation names a level (read, read and add, or manage) and the sections of your record it opens, and everything you leave out stays closed. What they add is stored as yours, with their name in the audit trail. They never reach your password, your second factor, your connected services or your exports, and either of you can end the access at any time.",
+      "Yes, if they have an account on the same instance. You send an invitation that names a level (read, read and add, or manage) and the sections of your record it opens. Everything else stays closed. They never reach your password, your second factor or your exports, and either of you can end the access at any time.",
   },
   {
     question: "Can I keep a record for my child, or for somebody I care for?",
     answer:
-      "Yes. A managed profile is a health record for a person who does not sign in: no password and no e-mail address of its own. You create it with a name, a language and a timezone, and you become its first guardian in the same step. Its reminders and alerts go to the guardians, each in their own language. You can invite a second guardian, and when the person is ready, a one-time link turns the profile into their own account with all of its history.",
+      "Yes. A managed profile is a health record for a person who does not sign in, with you as its guardian. Its reminders go to the guardians, you can invite a second one, and a one-time link later turns the profile into the person's own account with all of its history.",
   },
   {
     question: "Is there an Android app?",
     answer:
-      "A sync app is in early preview. HealthLog Sync reads Health Connect on your phone and sends new readings, sleep, workouts, meals, water and periods to your own server, and a server on 1.50 is ready for it. Until the app is out you can upload a Health Connect export on the import page, and apps you already connect to HealthLog directly are left out so nothing counts twice. HealthLog itself is a web app you can install to your home screen from the browser.",
+      "A sync app is in early preview. HealthLog Sync reads Health Connect on your phone and sends readings, sleep, workouts, meals, water and periods to your own server. Until it is out, upload a Health Connect export on the import page. HealthLog itself is a web app you can install to your home screen.",
   },
   {
     question: "Is HealthLog a medical device?",
     answer:
-      "No. HealthLog is a personal health-tracking tool, not a medical device, and it does not diagnose. Screening questionnaires like PHQ-9 and GAD-7 are for self-awareness, not diagnosis, and the AI Coach summarises your own data rather than giving medical advice. Always consult a qualified clinician for medical decisions. Your data stays on your own server.",
+      "No. HealthLog is a personal health-tracking tool, not a medical device, and it does not diagnose. Screening questionnaires like PHQ-9 and GAD-7 are for self-awareness, and the AI Coach summarises your own data rather than giving medical advice. Ask a qualified clinician about medical decisions.",
   },
 ];
 
@@ -624,6 +585,30 @@ echo "API_TOKEN_HMAC_KEY=$(openssl rand -hex 32)"  >> .env
 # Plain HTTP (LAN, NAS, Tailscale) only; omit behind HTTPS:
 echo "SESSION_COOKIE_SECURE=false"                 >> .env
 docker compose up -d`;
+
+/* One left edge for the whole page: the bar, every heading and every card. */
+const CONTAINER = "mx-auto max-w-6xl";
+const SECTION = "scroll-mt-20 px-4 py-16 md:px-6 md:py-24";
+const H2 =
+  "font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl";
+const NAV_LINK =
+  "text-muted-foreground hover:text-foreground min-h-11 items-center text-sm transition-colors";
+const FOOT_LINK =
+  "text-muted-foreground hover:text-foreground flex min-h-11 items-center gap-2 text-sm transition-colors";
+
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      className="text-link text-sm font-medium"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function Home() {
   return (
@@ -641,10 +626,10 @@ export default function Home() {
 
       {/* ─── STICKY HEADER NAV ────────────────────── */}
       <nav
-        className="bg-background/80 sticky top-0 z-50 border-b border-border backdrop-blur"
+        className="bg-background/80 sticky top-0 z-50 border-b border-border px-4 backdrop-blur md:px-6"
         aria-label="Primary"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className={`${CONTAINER} flex items-center justify-between gap-4 py-2`}>
           <a
             href="#main-content"
             className="text-foreground font-display inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-tight transition-colors"
@@ -652,36 +637,24 @@ export default function Home() {
             <LogoIcon className="h-6 w-6" />
             HealthLog
           </a>
-          <div className="flex items-center gap-4 md:gap-5">
-            <Link
-              href="/features"
-              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
-            >
+          <div className="flex items-center gap-4 md:gap-6">
+            <Link href="/features" className={`${NAV_LINK} hidden sm:inline-flex`}>
               Features
             </Link>
-            <a
-              href="#self-hosted"
-              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
-            >
+            <a href="#self-hosted" className={`${NAV_LINK} hidden sm:inline-flex`}>
               Self-hosting
             </a>
-            <a
-              href="#faq"
-              className="text-muted-foreground hover:text-foreground hidden min-h-11 items-center text-sm transition-colors sm:inline-flex"
-            >
+            <a href="#faq" className={`${NAV_LINK} hidden sm:inline-flex`}>
               FAQ
             </a>
-            <a
-              href="#demo"
-              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
-            >
+            <a href="#demo" className={`${NAV_LINK} inline-flex`}>
               Demo
             </a>
             <Link
               href="/learn"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
+              className={`${NAV_LINK} inline-flex`}
             >
               Learn
             </Link>
@@ -689,7 +662,7 @@ export default function Home() {
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
+              className={`${NAV_LINK} inline-flex`}
             >
               Docs
             </a>
@@ -697,107 +670,97 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* ─── HERO ─────────────────────────────────── */}
       <main id="main-content">
-      <section
-        aria-labelledby="hero-heading"
-        className="relative flex flex-col items-center overflow-hidden px-4 pt-16 pb-20 sm:px-6 sm:pt-24 md:pt-28 md:pb-24"
-      >
-
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 id="hero-heading" className="font-display mb-6 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-6xl md:text-[5rem]">
-            <span className="text-foreground">Your Health.</span>
-            <br />
-            <span className="text-muted-foreground">Your Server.</span>
-          </h1>
-
-          <p className="text-muted-foreground mx-auto mb-10 max-w-2xl text-lg leading-[1.6] font-light tracking-[-0.01em] sm:text-xl md:text-[1.3rem]">
-            A self-hosted health record: what your devices, your doctors and
-            you write down, on one timeline on your own server.
-          </p>
-
-          <nav
-            className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
-            aria-label="Primary actions"
-          >
-            <a href="#demo" className="cta-button group">
-              <PlayIcon className="relative z-10 h-5 w-5" />
-              <span>Try the live demo</span>
-              <ArrowIcon />
-            </a>
-            <a
-              href="https://github.com/MBombeck/HealthLog"
-              className="cta-secondary group"
-              target="_blank"
-              rel="noopener noreferrer"
+        {/* ─── HERO ─────────────────────────────────── */}
+        <section
+          aria-labelledby="hero-heading"
+          className="px-4 pt-16 pb-16 md:px-6 md:pt-24 md:pb-24"
+        >
+          <div className={CONTAINER}>
+            <h1
+              id="hero-heading"
+              className="font-display text-4xl font-bold tracking-tight md:text-5xl"
             >
-              <GitHubIcon className="h-5 w-5" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://docs.healthlog.dev"
-              className="cta-secondary group"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BookIcon className="h-5 w-5" />
-              <span>Docs</span>
-            </a>
-          </nav>
-        </div>
+              <span className="text-foreground">Your Health.</span>
+              <br />
+              <span className="text-muted-foreground">Your Server.</span>
+            </h1>
 
-        <div className="relative z-10 mx-auto mt-14 w-full max-w-6xl sm:mt-20">
-          <figure>
-            <BrowserFrame>
-              <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a check-up due and a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
-            </BrowserFrame>
-            <figcaption className="text-muted-foreground mt-4 text-center text-sm">
-              Dark or light, or follow your system.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+            <p className="text-foreground mt-6 max-w-2xl text-lg leading-relaxed">
+              A self-hosted health record: what your devices, your doctors and
+              you write down, on one timeline on your own server.
+            </p>
+
+            <nav
+              className="mt-10 flex flex-wrap items-center gap-3"
+              aria-label="Primary actions"
+            >
+              <a href="#demo" className="cta-button">
+                <PlayIcon className="h-4 w-4" />
+                <span>Try the live demo</span>
+              </a>
+              <a
+                href="https://github.com/MBombeck/HealthLog"
+                className="cta-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://docs.healthlog.dev"
+                className="cta-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <BookIcon className="h-4 w-4" />
+                <span>Docs</span>
+              </a>
+            </nav>
+
+            <figure className="mt-16">
+              <BrowserFrame>
+                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a check-up due and a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
+              </BrowserFrame>
+              <figcaption className="text-muted-foreground mt-3 text-sm">
+                Dark or light, or follow your system.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
         {/* ─── SELF-HOSTED ──────────────────────────── */}
         <section
           id="self-hosted"
-          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+          className={SECTION}
           aria-labelledby="self-hosted-heading"
         >
-          <div className="mx-auto max-w-6xl">
-            <h2
-              id="self-hosted-heading"
-              className="reveal font-display text-foreground mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
-            >
+          <div className={CONTAINER}>
+            <h2 id="self-hosted-heading" className={`reveal ${H2} mb-10`}>
               Built to run on your own server
             </h2>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {pillars.map((p, i) => (
                 <div
                   key={p.title}
-                  className={`reveal reveal-delay-${i + 1} surface-card p-6`}
+                  className={`reveal reveal-delay-${i + 1} surface-card flex flex-col p-4 md:p-6`}
                 >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="feature-icon flex-shrink-0">
-                      <MiniIcon name={p.icon} className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-display text-foreground text-lg font-bold tracking-[-0.01em]">
+                  <div className="flex min-h-10 items-center gap-3">
+                    <MiniIcon
+                      name={p.icon}
+                      className="text-muted-foreground h-5 w-5 flex-shrink-0"
+                    />
+                    <h3 className="font-display text-foreground text-lg font-semibold">
                       {p.title}
                     </h3>
                   </div>
-                  <ul className="space-y-2.5">
-                    {p.items.map((item) => (
-                      <li
-                        key={item}
-                        className="text-muted-foreground flex items-start gap-2.5 text-sm leading-snug"
-                      >
-                        <span className="text-foreground mt-0.5">
-                          <CheckIcon />
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-foreground mt-2 mb-4 text-sm leading-relaxed">
+                    {p.body}
+                  </p>
+                  <p className="mt-auto">
+                    <TextLink href={p.href}>{p.link}</TextLink>
+                  </p>
                 </div>
               ))}
             </div>
@@ -809,25 +772,25 @@ export default function Home() {
           <section
             key={st.id}
             id={st.id}
-            className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
+            className={SECTION}
             aria-labelledby={`${st.id}-heading`}
           >
-            <div className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:gap-14 ${i % 2 === 1 ? "lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"}`}>
+            <div
+              className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:gap-16 ${i % 2 === 1 ? "lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"}`}
+            >
               <div className={`reveal ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                <span className="section-label mb-5 inline-block">
-                  {st.kicker}
-                </span>
-                <h2
-                  id={`${st.id}-heading`}
-                  className="font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
-                >
+                <p className="section-label mb-3">{st.kicker}</p>
+                <h2 id={`${st.id}-heading`} className={`${H2} mb-4`}>
                   {st.title}
                 </h2>
-                <p className="text-muted-foreground text-base leading-relaxed md:text-lg">
+                <p className="text-foreground mb-4 text-base leading-relaxed">
                   {st.body}
                 </p>
+                <TextLink href={st.href}>{st.link}</TextLink>
               </div>
-              <div className={`reveal reveal-delay-1 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+              <div
+                className={`reveal reveal-delay-1 ${i % 2 === 1 ? "lg:order-1" : ""}`}
+              >
                 <BrowserFrame>
                   <AppScreen
                     name={st.shot}
@@ -842,50 +805,42 @@ export default function Home() {
         ))}
 
         {/* ─── ON THE PHONE ─────────────────────────── */}
-        <section
-          id="mobile"
-          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
-          aria-labelledby="mobile-heading"
-        >
-          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14">
-            <div className="reveal">
-              <span className="section-label mb-5 inline-block">
-                Mobile
-              </span>
-              <h2
-                id="mobile-heading"
-                className="font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
-              >
+        <section id="mobile" className={SECTION} aria-labelledby="mobile-heading">
+          <div
+            className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16`}
+          >
+            <div className="reveal lg:order-2">
+              <p className="section-label mb-3">Mobile</p>
+              <h2 id="mobile-heading" className={`${H2} mb-4`}>
                 In your pocket
               </h2>
-              <p className="text-muted-foreground mb-8 text-base leading-relaxed md:text-lg">
-                The native iPhone app keeps Apple Health in two-way sync with
-                your server. On Android, or anywhere else, install the web app
-                from the browser. A sync app for Android phones is in early
-                preview.
+              <p className="text-foreground mb-6 text-base leading-relaxed">
+                The iPhone app keeps Apple Health in two-way sync with your
+                server. Everywhere else, install the web app from the browser.
+                A sync app for Android is in early preview.
               </p>
-              <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="https://apps.apple.com/app/id6769501341"
-                  className="cta-secondary group"
+                  className="cta-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <AppleIcon className="h-5 w-5" />
-                  <span>Get it on the App Store</span>
+                  <AppleIcon className="h-4 w-4" />
+                  <span>App Store</span>
                 </a>
                 <a
                   href="https://testflight.apple.com/join/bucuTBpa"
-                  className="cta-secondary group"
+                  className="cta-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <AppleIcon className="h-5 w-5" />
-                  <span>Join the TestFlight beta</span>
+                  <AppleIcon className="h-4 w-4" />
+                  <span>TestFlight beta</span>
                 </a>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:gap-6">
+            <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 md:gap-6 lg:order-1">
               {(
                 [
                   {
@@ -898,10 +853,7 @@ export default function Home() {
                   },
                 ] as const
               ).map((shot, i) => (
-                <div
-                  key={shot.name}
-                  className={`reveal reveal-delay-${i + 1}`}
-                >
+                <div key={shot.name} className={`reveal reveal-delay-${i + 1}`}>
                   <PhoneFrame>
                     <AppScreen
                       name={shot.name}
@@ -917,42 +869,25 @@ export default function Home() {
         </section>
 
         {/* ─── EVERYTHING ELSE ──────────────────────── */}
-        <section
-          id="more"
-          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
-          aria-labelledby="more-heading"
-        >
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
-              <h2
-                id="more-heading"
-                className="reveal font-display text-foreground mb-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
-              >
-                And everything else
-              </h2>
-              <Link
-                href="/features"
-                className="reveal text-foreground inline-flex items-center gap-1.5 text-sm underline underline-offset-2"
-              >
-                The full feature list
-                <ArrowIcon />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="more" className={SECTION} aria-labelledby="more-heading">
+          <div className={CONTAINER}>
+            <h2 id="more-heading" className={`reveal ${H2} mb-10`}>
+              And everything else
+            </h2>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {everythingElse.map((g) => (
                 <div key={g.group} className="reveal">
-                  <h3 className="text-muted-foreground mb-4 font-mono text-xs tracking-[0.18em] uppercase">
-                    {g.group}
-                  </h3>
+                  <h3 className="section-label mb-3">{g.group}</h3>
                   <ul className="space-y-3">
                     {g.items.map(([icon, label]) => (
                       <li
                         key={label}
-                        className="text-muted-foreground flex items-center gap-3 text-sm"
+                        className="text-foreground flex items-center gap-3 text-sm"
                       >
-                        <span className="text-foreground flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-border bg-muted">
-                          <MiniIcon name={icon} />
-                        </span>
+                        <MiniIcon
+                          name={icon}
+                          className="text-muted-foreground h-4 w-4 flex-shrink-0"
+                        />
                         {label}
                       </li>
                     ))}
@@ -960,71 +895,43 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="reveal mt-10">
+              <Link href="/features" className="text-link text-sm font-medium">
+                All features
+              </Link>
+            </p>
           </div>
         </section>
 
         {/* ─── DEMO + QUICK START ───────────────────── */}
-        <section
-          id="demo"
-          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
-          aria-labelledby="demo-heading"
-        >
-          <div className="mx-auto max-w-5xl">
-            <h2
-              id="demo-heading"
-              className="reveal font-display text-foreground mb-12 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-5xl"
-            >
+        <section id="demo" className={SECTION} aria-labelledby="demo-heading">
+          <div className={CONTAINER}>
+            <h2 id="demo-heading" className={`reveal ${H2} mb-10`}>
               Try it, then run it
             </h2>
-            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
-              <div className="text-center">
-                <h3 className="font-display text-foreground mb-2 text-lg font-bold">
-                  Live demo
-                </h3>
-                <p className="text-muted-foreground mb-6 text-sm">
-                  Years of made-up data, read-only. Works in the iPhone app
-                  too.
-                </p>
-                <DemoCredentials />
-              </div>
-              <div className="text-center">
-                <h3 className="font-display text-foreground mb-2 text-lg font-bold">
-                  Your own server
-                </h3>
-                <p className="text-muted-foreground mb-6 text-sm">
-                  Free for noncommercial use. Behind HTTPS, drop the last echo.
-                </p>
-                <TerminalBlock commands={terminalCommands} />
-                <a
-                  href="https://docs.healthlog.dev"
-                  className="cta-secondary group -mt-4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <BookIcon className="h-5 w-5" />
-                  <span>Installation guide</span>
-                </a>
-              </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <DemoCredentials />
+              <TerminalBlock commands={terminalCommands} />
             </div>
           </div>
         </section>
 
         {/* ─── FAQ ──────────────────────────────────── */}
-        <section
-          id="faq"
-          className=" relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28"
-          aria-labelledby="faq-heading"
-        >
-          <div className="mx-auto max-w-3xl">
-            <h2
-              id="faq-heading"
-              className="reveal font-display text-foreground mb-10 text-center text-3xl font-bold tracking-[-0.02em] sm:text-4xl"
-            >
-              Questions
-            </h2>
-            <div className="reveal space-y-3">
+        <section id="faq" className={SECTION} aria-labelledby="faq-heading">
+          <div
+            className={`${CONTAINER} grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16`}
+          >
+            <div className="reveal">
+              <h2 id="faq-heading" className={`${H2} mb-4`}>
+                Questions
+              </h2>
+              <TextLink href="https://docs.healthlog.dev">
+                Everything else is in the docs
+              </TextLink>
+            </div>
+            <div className="reveal faq-list">
               {faqs.map((faq) => (
-                <details key={faq.question} className="learn-faq group">
+                <details key={faq.question} className="learn-faq">
                   <summary>{faq.question}</summary>
                   <p>{faq.answer}</p>
                 </details>
@@ -1036,117 +943,97 @@ export default function Home() {
 
       {/* ─── FOOTER ───────────────────────────────── */}
       <footer
-        className="relative py-14 px-4 sm:px-6 border-t border-border"
+        className="border-t border-border px-4 py-10 md:px-6"
         role="contentinfo"
       >
-        <div className="max-w-5xl mx-auto flex justify-center">
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <div className={CONTAINER}>
+          <div className="flex flex-wrap items-center gap-x-6">
             <a
               href="https://docs.healthlog.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
+              className={FOOT_LINK}
             >
-              <BookIcon className="w-4 h-4" />
+              <BookIcon className="h-4 w-4" />
               Docs
             </a>
-            <DemoPopupLink className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm">
-              <PlayIcon className="w-4 h-4" />
+            <DemoPopupLink className={FOOT_LINK}>
+              <PlayIcon className="h-4 w-4" />
               Demo
             </DemoPopupLink>
             <a
               href="https://github.com/MBombeck/HealthLog"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
+              className={FOOT_LINK}
             >
-              <GitHubIcon className="w-4 h-4" />
+              <GitHubIcon className="h-4 w-4" />
               GitHub
             </a>
             <a
               href="https://github.com/MBombeck/HealthLog/releases"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
+              className={FOOT_LINK}
             >
-              <TagIcon className="w-4 h-4" />
+              <TagIcon className="h-4 w-4" />
               Releases
             </a>
             <a
               href="https://github.com/sponsors/MBombeck"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
+              className={FOOT_LINK}
             >
-              <HeartIcon className="w-4 h-4" />
+              <HeartIcon className="h-4 w-4" />
               Sponsor
             </a>
-            <Link
-              href="/learn"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <BookIcon className="w-4 h-4" />
+            <Link href="/learn" className={FOOT_LINK}>
+              <BookIcon className="h-4 w-4" />
               Learn
             </Link>
-            <a
-              href="/learn/feed.xml"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <RssIcon className="w-4 h-4" />
+            <a href="/learn/feed.xml" className={FOOT_LINK}>
+              <RssIcon className="h-4 w-4" />
               RSS
             </a>
-            <Link
-              href="/security"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <LockFooterIcon className="w-4 h-4" />
+            <Link href="/security" className={FOOT_LINK}>
+              <LockFooterIcon className="h-4 w-4" />
               Security
             </Link>
-            <Link
-              href="/privacy"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <ShieldFooterIcon className="w-4 h-4" />
+            <Link href="/privacy" className={FOOT_LINK}>
+              <ShieldFooterIcon className="h-4 w-4" />
               Privacy
             </Link>
-            <Link
-              href="/imprint"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <FileIcon className="w-4 h-4" />
+            <Link href="/imprint" className={FOOT_LINK}>
+              <FileIcon className="h-4 w-4" />
               Imprint
             </Link>
-            <Link
-              href="/support"
-              className="flex items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm"
-            >
-              <LifeBuoyIcon className="w-4 h-4" />
+            <Link href="/support" className={FOOT_LINK}>
+              <LifeBuoyIcon className="h-4 w-4" />
               Support
             </Link>
-            <AnalyticsSettingsButton className="flex cursor-pointer items-center gap-1.5 py-1.5 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm">
-              <SlidersIcon className="w-4 h-4" />
+            <AnalyticsSettingsButton className={`${FOOT_LINK} cursor-pointer`}>
+              <SlidersIcon className="h-4 w-4" />
               Analytics settings
             </AnalyticsSettingsButton>
           </div>
+          <p className="text-muted-foreground mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs">
+            <span>
+              © 2026 HealthLog by{" "}
+              <a href="https://bombeck.io/en/" className="text-link">
+                Marc-André Bombeck
+              </a>
+            </span>
+            <a
+              href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              PolyForm Noncommercial 1.0.0
+            </a>
+          </p>
         </div>
-        <p className="max-w-5xl mx-auto mt-6 text-center text-muted-foreground text-xs font-mono">
-          © 2026 HealthLog by{" "}
-          <a
-            href="https://bombeck.io/en/"
-            className="hover:text-muted-foreground transition-colors"
-          >
-            Marc-André Bombeck
-          </a>{" "}
-          ·{" "}
-          <a
-            href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-muted-foreground transition-colors"
-          >
-            PolyForm Noncommercial 1.0.0
-          </a>
-        </p>
       </footer>
     </div>
   );
