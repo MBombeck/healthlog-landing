@@ -6,6 +6,7 @@ import { TerminalBlock } from "@/components/TerminalBlock";
 import { AppScreen } from "@/components/AppScreen";
 import { ThemeSplitShot } from "@/components/ThemeSplitShot";
 import { BrowserFrame } from "@/components/BrowserFrame";
+import { IntroVideo } from "@/components/IntroVideo";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { AnalyticsSettingsButton } from "@/components/analytics";
 import {
@@ -719,12 +720,14 @@ export default function Home() {
               </a>
             </nav>
 
-            <figure className="mt-16">
-              <BrowserFrame>
-                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
-              </BrowserFrame>
+            <figure id="intro" className="mt-16 scroll-mt-24">
+              <div className="showcase-frame">
+                <div className="showcase-frame-inner">
+                  <IntroVideo />
+                </div>
+              </div>
               <figcaption className="text-muted-foreground mt-3 text-sm">
-                Dark or light, or follow your system.
+                One minute, with music. Captions in the player.
               </figcaption>
             </figure>
           </div>
@@ -764,6 +767,14 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <figure className="reveal mt-16">
+              <BrowserFrame>
+                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
+              </BrowserFrame>
+              <figcaption className="text-muted-foreground mt-3 text-sm">
+                Dark or light, or follow your system.
+              </figcaption>
+            </figure>
           </div>
         </section>
 

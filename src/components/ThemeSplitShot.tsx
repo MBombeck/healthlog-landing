@@ -17,8 +17,8 @@ const srcSet = (list: { w: number; src: string }[], type: "avif" | "webp") =>
 /**
  * The dashboard in both themes at once, split on the diagonal: dark in the
  * top-left half, light in the bottom-right. A phone gets the phone capture,
- * everything wider the desktop one. It is the page's largest paint, so AVIF
- * comes first and WebP is the fallback, each file at both names.
+ * everything wider the desktop one. It sits below the hero film, so it
+ * loads lazily; AVIF comes first and WebP is the fallback.
  */
 export function ThemeSplitShot({ alt }: { alt: string }) {
   return (
@@ -49,8 +49,7 @@ export function ThemeSplitShot({ alt }: { alt: string }) {
         alt={alt}
         width={2400}
         height={1500}
-        loading="eager"
-        fetchPriority="high"
+        loading="lazy"
         decoding="async"
         className="block h-auto w-full"
       />

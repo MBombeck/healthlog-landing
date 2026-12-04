@@ -54,6 +54,11 @@ COPY --from=builder /app/csp-hashes.conf /etc/nginx/conf.d/csp-hashes.conf
 # the default `application/octet-stream` and Apple would reject the
 # response. The `default_type` override scopes the content type to that
 # one path; no other request is affected.
+#
+# `/video/` holds the intro film, its poster and captions. Each name carries
+# a content hash, so they cache like the other assets. nginx has no type for
+# vtt, and a caption track served as octet-stream is ignored. The docs site
+# plays the same files cross-origin; a plain <video> needs no CORS for that.
 RUN echo 'map $http_cf_connecting_ip $visitor_ip { \
     "" $remote_addr; \
     default $http_cf_connecting_ip; \
@@ -111,6 +116,13 @@ server { \
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|webp|avif)$ { \
         expires 1y; \
         add_header Cache-Control "public, immutable"; \
+    } \
+    \
+    location ^~ /video/ { \
+        types { video/mp4 mp4; video/webm webm; image/webp webp; text/vtt vtt; } \
+        expires 1y; \
+        add_header Cache-Control "public, immutable"; \
+        add_header X-Content-Type-Options "nosniff"; \
     } \
     \
     gzip on; \

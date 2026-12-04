@@ -194,6 +194,7 @@ export default function ImprintPage() {
             </Link>
             .
           </p>
+          <p className="mt-2">Music in the intro film: Slow Dive (Mixkit).</p>
           <p className="mt-2">
             <AnalyticsSettingsButton className="text-link cursor-pointer" />
           </p>
