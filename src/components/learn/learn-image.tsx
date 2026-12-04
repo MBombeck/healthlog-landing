@@ -31,6 +31,7 @@ export function LearnImage({
         width={width}
         height={height}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         decoding="async"
         className={className}
       />

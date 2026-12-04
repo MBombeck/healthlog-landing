@@ -24,8 +24,9 @@ export function LanguageSwitcher({
   return (
     <details className="lang-switcher">
       <summary
-        className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm transition-colors"
-        aria-label={label}
+        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm transition-colors"
+        // The visible language name stays part of the accessible name.
+        aria-label={`${label}: ${LOCALE_LABELS[current]}`}
       >
         <GlobeIcon />
         {LOCALE_LABELS[current]}
@@ -41,8 +42,8 @@ export function LanguageSwitcher({
               aria-current={locale === current ? "true" : undefined}
               className={
                 locale === current
-                  ? "text-text-primary bg-[rgba(189,147,249,0.10)]"
-                  : "text-text-secondary hover:text-text-primary"
+                  ? "text-foreground bg-muted"
+                  : "text-muted-foreground hover:text-foreground"
               }
             >
               {LOCALE_LABELS[locale]}

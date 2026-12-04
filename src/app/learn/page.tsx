@@ -8,11 +8,12 @@ import {
 } from "@/content/learn/locales";
 import { LearnHub } from "@/components/learn/learn-hub";
 import { LearnShell, hubPaths } from "@/components/learn/learn-shell";
+import { OG_IMAGE_LEARN } from "@/content/site";
 
 export function generateMetadata(): Metadata {
   const meta = getMeta("en");
   return {
-    title: `${meta.ui.hubTitle} — Learn`,
+    title: meta.ui.hubTitle,
     description: meta.ui.hubIntro,
     alternates: {
       canonical: `${SITE_ORIGIN}/learn`,
@@ -27,6 +28,13 @@ export function generateMetadata(): Metadata {
       type: "website",
       siteName: "HealthLog",
       locale: "en_US",
+      images: [OG_IMAGE_LEARN],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${meta.ui.hubTitle} | HealthLog`,
+      description: meta.ui.hubIntro,
+      images: [OG_IMAGE_LEARN.url],
     },
   };
 }

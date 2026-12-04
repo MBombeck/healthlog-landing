@@ -25,7 +25,7 @@ export interface LearnArticle {
   knowledgeSlug: string | null;
   /**
    * English, language-neutral topic tags. Deliberately not localized (like the
-   * source labels) — shown as quiet chips and folded into the hub search index
+   * source labels): shown as quiet chips and folded into the hub search index
    * so a reader can find a guide by topic in any language.
    */
   tags: readonly string[];
@@ -79,7 +79,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   { slug: "caffeine-alcohol-and-your-readings", category: "metabolic", readingTimeMin: 7, knowledgeSlug: null, tags: ["caffeine", "alcohol", "sleep", "lifestyle"] },
   { slug: "hydration-and-your-body", category: "body", readingTimeMin: 7, knowledgeSlug: null, tags: ["hydration", "fluid balance", "weight"] },
   { slug: "stress-and-recovery", category: "mind", readingTimeMin: 8, knowledgeSlug: null, tags: ["stress", "recovery", "HRV", "sleep"] },
-  { slug: "screening-not-diagnosis", category: "mind", readingTimeMin: 8, knowledgeSlug: "mental-health-screening", tags: ["PHQ-9", "GAD-7", "mental health", "screening"] },
+  { slug: "screening-not-diagnosis", category: "mind", readingTimeMin: 8, knowledgeSlug: null, tags: ["PHQ-9", "GAD-7", "mental health", "screening"] },
   { slug: "longevity-labs-explained", category: "metabolic", readingTimeMin: 9, knowledgeSlug: "longevity-labs", tags: ["ApoB", "Lp(a)", "hs-CRP", "lipids", "longevity"] },
   { slug: "waist-and-central-fat", category: "body", readingTimeMin: 7, knowledgeSlug: "waist-circumference", tags: ["waist", "WHtR", "visceral fat", "metabolic health"] },
   { slug: "grip-strength-as-a-vital-sign", category: "fitness", readingTimeMin: 7, knowledgeSlug: "grip-strength", tags: ["grip strength", "strength", "sarcopenia", "longevity"] },
@@ -89,17 +89,6 @@ export const LEARN_ARTICLES: LearnArticle[] = [
 ];
 
 export const LEARN_SLUGS = LEARN_ARTICLES.map((a) => a.slug);
-
-/** Accent colour per category (hub section labels + article kicker). */
-export const CATEGORY_COLOR: Record<CategoryKey, string> = {
-  foundations: "#bd93f9",
-  heart: "#ff7eb6",
-  sleep: "#8be9fd",
-  metabolic: "#ffb86c",
-  fitness: "#5af78e",
-  body: "#7aa2f7",
-  mind: "#f0a8e4",
-};
 
 export function getArticle(slug: string): LearnArticle | undefined {
   return LEARN_ARTICLES.find((a) => a.slug === slug);

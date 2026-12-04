@@ -10,7 +10,6 @@ type RelatedCard = {
   href: string;
   title: string;
   categoryLabel: string;
-  color: string;
 };
 
 /**
@@ -35,12 +34,12 @@ export function LearnRelatedCarousel({
   }
 
   const btn =
-    "text-text-tertiary hover:text-text-primary hover:border-[rgba(189,147,249,0.4)] inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(98,114,164,0.18)] transition-colors";
+    "text-muted-foreground hover:text-foreground hover:border-border-strong inline-flex h-9 w-9 items-center justify-center rounded-md border border-border transition-colors";
 
   return (
-    <section className="mt-14" aria-label={heading}>
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 className="section-label text-text-tertiary inline-flex w-fit">
+    <section className="mt-10" aria-label={heading}>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="font-display text-foreground text-2xl font-bold tracking-tight">
           {heading}
         </h2>
         <div className="flex items-center gap-2">
@@ -57,14 +56,18 @@ export function LearnRelatedCarousel({
         ref={trackRef}
         role="region"
         aria-label={heading}
-        className="snap-x scroll-smooth -mx-1 flex gap-5 overflow-x-auto px-1 pb-1"
+        // scroll-px-1 matches px-1: without it the first card's snap point sits
+        // 4 px into the track, the browser scrolls there while laying out, and
+        // a scroll before the first paint ends Largest Contentful Paint
+        // reporting, so the article had no LCP at all.
+        className="snap-x scroll-smooth -mx-1 flex scroll-px-1 gap-4 overflow-x-auto px-1 pb-1"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" } as React.CSSProperties}
       >
         {cards.map((card) => (
           <Link
             key={card.slug}
             href={card.href}
-            className="glass-card group flex w-[calc(100%-0.5rem)] flex-none snap-start flex-col gap-3 p-4 transition-colors hover:border-[rgba(189,147,249,0.25)] sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
+            className="surface-card group flex w-[calc(100%-0.5rem)] flex-none snap-start flex-col gap-3 p-4 transition-colors hover:border-border-strong sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
           >
             <LearnImage
               base={`/learn-img/${card.slug}`}
@@ -72,13 +75,10 @@ export function LearnRelatedCarousel({
               thumb
               className="learn-card-thumb"
             />
-            <span
-              className="font-mono text-[0.7rem] font-medium tracking-[0.16em] uppercase"
-              style={{ color: card.color }}
-            >
+            <span className="section-label">
               {card.categoryLabel}
             </span>
-            <h3 className="font-display text-text-primary group-hover:text-purple text-base font-bold tracking-tight transition-colors">
+            <h3 className="font-display text-foreground text-base font-semibold group-hover:underline">
               {card.title}
             </h3>
           </Link>

@@ -10,7 +10,7 @@ const meta: LearnMeta = {
     minRead: (n) => `${n} min de lectura`,
     goDeeperLabel: "Profundizar",
     goDeeperBody: (title) =>
-      `Para la referencia completa —rangos de las guías clínicas, detalle de la medición y la lista íntegra de fuentes— lee la página de referencia sobre ${title.toLowerCase()} en la documentación.`,
+      `Para la referencia completa (rangos de las guías clínicas, detalle de la medición y la lista íntegra de fuentes) lee la página de referencia sobre ${title.toLowerCase()} en la documentación.`,
     goDeeperCta: "Abrir la página de referencia",
     footerDisclaimer:
       "Contenido educativo: información general, no consejo médico.",
@@ -32,7 +32,7 @@ const meta: LearnMeta = {
       title: "Tus métricas de salud, conectadas",
       dek: "Por qué un solo número rara vez cuenta toda la historia, y cómo encajan entre sí las señales que produce tu cuerpo.",
       description:
-        "Una guía en lenguaje sencillo sobre las métricas de salud cotidianas que vale la pena seguir —frecuencia cardíaca, sueño, presión arterial, glucosa y más— y cómo se conectan en una sola imagen.",
+        "Una guía en lenguaje sencillo sobre las métricas de salud cotidianas que vale la pena seguir (frecuencia cardíaca, sueño, presión arterial, glucosa y más) y cómo se conectan en una sola imagen.",
     },
     "resting-heart-rate": {
       title: "Qué te dice tu frecuencia cardíaca en reposo",
@@ -153,7 +153,7 @@ const meta: LearnMeta = {
       title: "La cafeína, el alcohol y tus lecturas",
       dek: "Dos hábitos cotidianos dejan huellas claras en tu frecuencia cardíaca, tu sueño y tu recuperación. Esto es lo que hay que buscar.",
       description:
-        "Cómo la cafeína y el alcohol mueven de forma visible las métricas que sigues —frecuencia cardíaca, VFC, sueño y glucosa— y por qué explican tantas mañanas en baja forma.",
+        "Cómo la cafeína y el alcohol mueven de forma visible las métricas que sigues (frecuencia cardíaca, VFC, sueño y glucosa) y por qué explican tantas mañanas en baja forma.",
     },
     "hydration-and-your-body": {
       title: "La hidratación y tu cuerpo",

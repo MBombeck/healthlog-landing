@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Layout pieces shared by the English (/privacy) and German (/de/privacy)
@@ -17,10 +18,10 @@ interface SectionProps {
 export function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="scroll-mt-24 space-y-3 sm:scroll-mt-28">
-      <h2 className="font-display text-text-primary text-xl font-bold tracking-tight md:text-2xl">
+      <h2 className="font-display text-foreground text-lg font-bold tracking-tight md:text-2xl">
         {title}
       </h2>
-      <div className="text-text-secondary space-y-3 text-sm leading-relaxed md:text-base">
+      <div className="text-muted-foreground space-y-3 text-sm leading-relaxed md:text-base">
         {children}
       </div>
     </section>
@@ -29,7 +30,7 @@ export function Section({ id, title, children }: SectionProps) {
 
 export function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-text-primary font-display pt-2 text-base font-semibold">
+    <h3 className="text-foreground font-display pt-2 text-base font-semibold">
       {children}
     </h3>
   );
@@ -47,7 +48,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+      className="text-link"
     >
       {children}
     </a>
@@ -56,7 +57,7 @@ export function ExternalLink({
 
 export function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="bg-surface-raised text-cyan rounded px-1 py-0.5 font-mono text-xs">
+    <code className="bg-muted text-foreground rounded-md px-1 py-0.5 font-mono text-xs">
       {children}
     </code>
   );
@@ -87,18 +88,18 @@ export function SubProcessor({
   labels,
 }: SubProcessorProps) {
   return (
-    <li className="glass-card space-y-1.5 p-4">
-      <p className="text-text-primary font-semibold">{name}</p>
-      <p className="text-text-secondary text-sm">
-        <span className="text-text-primary font-medium">{labels.role}</span>{" "}
+    <li className="surface-card space-y-1.5 p-4">
+      <p className="text-foreground font-semibold">{name}</p>
+      <p className="text-muted-foreground text-sm">
+        <span className="text-foreground font-medium">{labels.role}</span>{" "}
         {role}
       </p>
-      <p className="text-text-secondary text-sm">
-        <span className="text-text-primary font-medium">{labels.data}</span>{" "}
+      <p className="text-muted-foreground text-sm">
+        <span className="text-foreground font-medium">{labels.data}</span>{" "}
         {data}
       </p>
-      <p className="text-text-secondary text-sm">
-        <span className="text-text-primary font-medium">{labels.location}</span>{" "}
+      <p className="text-muted-foreground text-sm">
+        <span className="text-foreground font-medium">{labels.location}</span>{" "}
         {location}
       </p>
       <p className="text-sm">
@@ -114,6 +115,10 @@ interface TocEntry {
 }
 
 interface PrivacyShellProps {
+  /** Label of the jump link past the top bar, in the page's language. */
+  skipLabel: string;
+  /** WebPage and BreadcrumbList for this rendering. */
+  jsonLd: object;
   /** Header link to the support page. */
   supportLabel: string;
   /** Language switch: where the other rendering lives and what to call it. */
@@ -132,6 +137,8 @@ interface PrivacyShellProps {
 }
 
 export function PrivacyShell({
+  skipLabel,
+  jsonLd,
   supportLabel,
   switchHref,
   switchLabel,
@@ -146,20 +153,21 @@ export function PrivacyShell({
   footer,
 }: PrivacyShellProps) {
   return (
-    <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
-      <div className="noise-overlay" />
+    <div className="bg-background text-foreground relative min-h-dvh overflow-x-clip">
+      <JsonLd data={jsonLd} />
+      <SkipLink label={skipLabel} />
 
       {/* Top bar: a visible home link so an App Store reviewer can confirm
           the policy belongs to the same brand as the iOS app, plus the
           language switch. */}
       <header
-        className="bg-void/80 sticky top-0 z-10 border-b border-[rgba(98,114,164,0.08)] backdrop-blur"
+        className="bg-background/80 sticky top-0 z-10 border-b border-border backdrop-blur"
         role="banner"
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3 md:px-6">
           <Link
             href="/"
-            className="text-text-primary hover:text-purple font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
+            className="text-foreground font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
           >
             HealthLog
           </Link>
@@ -168,13 +176,13 @@ export function PrivacyShell({
               href={switchHref}
               hrefLang={switchHrefLang}
               lang={switchHrefLang}
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               {switchLabel}
             </Link>
             <Link
               href="/support"
-              className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
             >
               {supportLabel}
             </Link>
@@ -187,34 +195,34 @@ export function PrivacyShell({
         className="relative z-10 mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6 md:py-16"
       >
         <div className="space-y-3">
-          <p className="text-text-tertiary font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="section-label">
             {versionLine}
           </p>
-          <h1 className="font-display text-text-primary text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">
+          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl">
             {heading}
           </h1>
-          <p className="text-text-tertiary text-sm">{updatedLine}</p>
+          <p className="text-muted-foreground text-sm">{updatedLine}</p>
         </div>
 
-        <details className="glass-card group rounded-md">
-          <summary className="text-text-primary hover:text-purple cursor-pointer list-none px-4 py-3 text-sm font-medium transition-colors select-none">
+        <details className="surface-card group">
+          <summary className="text-foreground cursor-pointer list-none px-4 py-3 text-sm font-medium transition-colors select-none">
             {tocLabel}
             <span
               aria-hidden="true"
-              className="text-text-tertiary ml-2 inline-block transition-transform group-open:rotate-90"
+              className="text-muted-foreground ml-2 inline-block transition-transform group-open:rotate-90"
             >
               {">"}
             </span>
           </summary>
           <nav
             aria-label={tocAriaLabel}
-            className="border-t border-[rgba(98,114,164,0.08)] px-4 py-3"
+            className="border-t border-border px-4 py-3"
           >
-            <ol className="text-text-secondary space-y-1.5 text-sm leading-relaxed">
+            <ol className="text-muted-foreground space-y-1.5 text-sm leading-relaxed">
               {toc.map((entry) => (
                 <li key={entry.href}>
                   <a
-                    className="hover:text-purple hover:underline"
+                    className="text-link"
                     href={entry.href}
                   >
                     {entry.label}
@@ -227,10 +235,10 @@ export function PrivacyShell({
 
         {children}
 
-        <footer className="text-text-tertiary mt-12 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
+        <footer className="text-muted-foreground mt-12 border-t border-border pt-6 text-xs">
           {footer}
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-text-primary cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="text-link cursor-pointer" />
           </p>
         </footer>
       </main>

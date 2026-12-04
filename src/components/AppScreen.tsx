@@ -28,11 +28,14 @@ export function AppScreen({
   className?: string;
 }) {
   const s = screens[name];
-  const fallback = s.dark.webp[Math.min(1, s.dark.webp.length - 1)];
+  const fallback = s.light.webp[Math.min(1, s.light.webp.length - 1)];
+  const dark = "(prefers-color-scheme: dark)";
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet(s.dark.avif)} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(s.dark.webp)} sizes={sizes} />
+      <source media={dark} type="image/avif" srcSet={srcSet(s.dark.avif)} sizes={sizes} />
+      <source media={dark} type="image/webp" srcSet={srcSet(s.dark.webp)} sizes={sizes} />
+      <source type="image/avif" srcSet={srcSet(s.light.avif)} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(s.light.webp)} sizes={sizes} />
       <img
         src={fallback.src}
         alt={alt}

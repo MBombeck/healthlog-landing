@@ -13,6 +13,7 @@ import {
 } from "@/content/learn/locales";
 import { LearnCategory } from "@/components/learn/learn-category";
 import { LearnShell, hubPaths } from "@/components/learn/learn-shell";
+import { OG_IMAGE_LEARN } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -35,7 +36,7 @@ export async function generateMetadata({
   if (!isLocale(lang) || !isCategory(category)) return {};
   const meta = getMeta(lang);
   const label = meta.categories[category];
-  const title = `${label} — ${meta.ui.hubKicker}`;
+  const title = `${label}: ${meta.ui.hubKicker}`;
   const description = `${label}: ${meta.ui.hubIntro}`;
   const url = `${SITE_ORIGIN}/${lang}/learn/topic/${category}`;
   return {
@@ -55,13 +56,13 @@ export async function generateMetadata({
       type: "website",
       siteName: "HealthLog",
       locale: OG_LOCALE[lang],
-      images: ["/og-image-source-available.png"],
+      images: [OG_IMAGE_LEARN],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image-source-available.png"],
+      images: [OG_IMAGE_LEARN.url],
     },
   };
 }

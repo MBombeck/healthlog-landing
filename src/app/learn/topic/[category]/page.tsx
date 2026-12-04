@@ -6,6 +6,7 @@ import { getMeta } from "@/content/learn/meta";
 import { SITE_ORIGIN, hreflangMap } from "@/content/learn/locales";
 import { LearnCategory } from "@/components/learn/learn-category";
 import { LearnShell, hubPaths } from "@/components/learn/learn-shell";
+import { OG_IMAGE_LEARN } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
   if (!isCategory(category)) return {};
   const meta = getMeta("en");
   const label = meta.categories[category];
-  const title = `${label} — Learn`;
+  const title = `${label}: guides`;
   const description = `${label} guides from HealthLog: ${meta.ui.hubIntro}`;
   const url = `${SITE_ORIGIN}/learn/topic/${category}`;
   return {
@@ -46,13 +47,13 @@ export async function generateMetadata({
       type: "website",
       siteName: "HealthLog",
       locale: "en_US",
-      images: ["/og-image-source-available.png"],
+      images: [OG_IMAGE_LEARN],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image-source-available.png"],
+      images: [OG_IMAGE_LEARN.url],
     },
   };
 }

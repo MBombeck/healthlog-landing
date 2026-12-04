@@ -48,11 +48,11 @@ export function LearnSearch({
         onChange={(e) => apply(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="text-text-primary placeholder:text-text-tertiary w-full rounded-xl border border-[rgba(98,114,164,0.18)] bg-[rgba(15,16,24,0.6)] py-2.5 pr-4 pl-10 text-sm outline-none transition-colors focus:border-[rgba(189,147,249,0.45)]"
+        className="text-foreground placeholder:text-muted-foreground w-full rounded-xl border border-border bg-card py-2.5 pr-4 pl-10 text-sm outline-none transition-colors focus:border-border-strong"
       />
       <p
         id="learn-no-results"
-        className="text-text-tertiary mt-6 text-sm"
+        className="text-muted-foreground mt-6 text-sm"
         style={{ display: "none" }}
       >
         {noResults}
@@ -67,7 +67,7 @@ function SearchIcon() {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className="text-text-tertiary pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+      className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
     >
       <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.6" />
       <path d="M21 21l-4.3-4.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

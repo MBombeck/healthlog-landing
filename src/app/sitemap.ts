@@ -2,9 +2,11 @@ import type { MetadataRoute } from "next";
 
 import { CATEGORY_ORDER, LEARN_ARTICLES } from "@/content/learn";
 import { LEARN_UPDATED } from "@/content/learn";
+import lastmod from "@/content/lastmod.json";
 import {
   LOCALES,
   SITE_ORIGIN,
+  type Locale,
   hreflangMap,
   learnArticlePath,
   learnHubPath,
@@ -20,30 +22,46 @@ import {
 // article manifest × locales, so new guides and languages appear automatically.
 export const dynamic = "force-static";
 
-const LAST_MODIFIED = "2026-11-21";
+// The day each page's source last changed, written from git by
+// scripts/gen-lastmod.mjs. A guide added since the last run falls back to the
+// date in the manifest.
+const pageDate = (path: keyof typeof lastmod.pages) => lastmod.pages[path];
+
+function guideDate(locale: Locale, slug: string, fallback: string): string {
+  const dates: Record<string, string> = lastmod.learn[locale];
+  return dates[slug] ?? fallback;
+}
+
+const newest = (dates: string[]) =>
+  dates.reduce((a, b) => (a > b ? a : b), LEARN_UPDATED);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${SITE_ORIGIN}/`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${SITE_ORIGIN}/features`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_ORIGIN}/security`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_ORIGIN}/`, lastModified: pageDate("/"), changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_ORIGIN}/features`, lastModified: pageDate("/features"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_ORIGIN}/security`, lastModified: pageDate("/security"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_ORIGIN}${PRIVACY_PATH_EN}`, lastModified: PRIVACY_UPDATED, changeFrequency: "monthly", priority: 0.5, alternates: { languages: privacyHreflang() } },
     { url: `${SITE_ORIGIN}${PRIVACY_PATH_DE}`, lastModified: PRIVACY_UPDATED, changeFrequency: "monthly", priority: 0.4, alternates: { languages: privacyHreflang() } },
-    { url: `${SITE_ORIGIN}/support`, lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_ORIGIN}/imprint`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_ORIGIN}/support`, lastModified: pageDate("/support"), changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_ORIGIN}/imprint`, lastModified: pageDate("/imprint"), changeFrequency: "yearly", priority: 0.3 },
   ];
+
+  const guideDates = (locale: Locale, category?: string) =>
+    LEARN_ARTICLES.filter((a) => !category || a.category === category).map((a) =>
+      guideDate(locale, a.slug, a.updatedAt ?? LEARN_UPDATED),
+    );
 
   const learnPages: MetadataRoute.Sitemap = LOCALES.flatMap((locale) => [
     {
       url: `${SITE_ORIGIN}${learnHubPath(locale)}`,
-      lastModified: LEARN_UPDATED,
+      lastModified: newest(guideDates(locale)),
       changeFrequency: "weekly" as const,
       priority: locale === "en" ? 0.8 : 0.7,
       alternates: { languages: hreflangMap((l) => learnHubPath(l)) },
     },
     ...LEARN_ARTICLES.map((a) => ({
       url: `${SITE_ORIGIN}${learnArticlePath(locale, a.slug)}`,
-      lastModified: a.updatedAt ?? LEARN_UPDATED,
+      lastModified: guideDate(locale, a.slug, a.updatedAt ?? LEARN_UPDATED),
       changeFrequency: "monthly" as const,
       priority: locale === "en" ? 0.7 : 0.6,
       alternates: { languages: hreflangMap((l) => learnArticlePath(l, a.slug)) },
@@ -53,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const topicPages: MetadataRoute.Sitemap = LOCALES.flatMap((locale) =>
     CATEGORY_ORDER.map((category) => ({
       url: `${SITE_ORIGIN}${learnHubPath(locale)}/topic/${category}`,
-      lastModified: LEARN_UPDATED,
+      lastModified: newest(guideDates(locale, category)),
       changeFrequency: "monthly" as const,
       priority: locale === "en" ? 0.6 : 0.5,
       alternates: {

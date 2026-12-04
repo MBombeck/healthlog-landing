@@ -74,7 +74,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "your-ecg-recordings": [
     {
       q: "Cosa misura davvero un ECG a una derivazione?",
-      a: "Registra un canale dell'attività elettrica del cuore — la piccola differenza di tensione tra due punti del corpo — e lo disegna come una striscia di ritmo. Un ECG clinico usa dodici di questi canali per vedere il cuore da dodici angolazioni; un indossabile ne usa uno, sufficiente a mostrare il ritmo e la frequenza, ma è una sola veduta invece del quadro completo.",
+      a: "Registra un canale dell'attività elettrica del cuore (la piccola differenza di tensione tra due punti del corpo) e lo disegna come una striscia di ritmo. Un ECG clinico usa dodici di questi canali per vedere il cuore da dodici angolazioni; un indossabile ne usa uno, sufficiente a mostrare il ritmo e la frequenza, ma è una sola veduta invece del quadro completo.",
     },
     {
       q: "Un ECG da orologio può diagnosticare una fibrillazione atriale o un infarto?",
@@ -374,7 +374,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Qual è l'item del PHQ-9 sul farsi del male, e cosa dovrei fare?",
-      a: "La nona domanda del PHQ-9 chiede direttamente dei pensieri di morte o di farti del male, e si legge da sé, immediatamente, a prescindere dal punteggio totale — un punteggio complessivo basso non lo annulla mai. Qualunque pensiero del genere, anche occasionale, è di per sé un motivo per chiedere aiuto subito: contatta immediatamente il numero di emergenza della tua zona o un servizio di crisi. Sono stati d'animo che si curano e l'aiuto c'è.",
+      a: "La nona domanda del PHQ-9 chiede direttamente dei pensieri di morte o di farti del male, e si legge da sé, immediatamente, a prescindere dal punteggio totale, un punteggio complessivo basso non lo annulla mai. Qualunque pensiero del genere, anche occasionale, è di per sé un motivo per chiedere aiuto subito: contatta immediatamente il numero di emergenza della tua zona o un servizio di crisi. Sono stati d'animo che si curano e l'aiuto c'è.",
     },
   ],
   "longevity-labs-explained": [
@@ -384,7 +384,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Cos'è l'Lp(a) e perché si misura una sola volta?",
-      a: "La lipoproteina(a) è una particella simile all'LDL il cui livello è determinato per circa l'80–90% dalla genetica e si muove a malapena con dieta, attività fisica o statine standard. Proprio perché è così stabile, l'indicazione è di misurarla una volta nella vita per individuare la minoranza che porta un rischio cardiovascolare ereditario elevato. Un livello alto non significa che qualcosa sia acutamente sbagliato; sposta il tuo rischio di base e fa salire la priorità di ogni leva su cui puoi agire.",
+      a: "La lipoproteina(a) è una particella simile all'LDL il cui livello è determinato per circa l'80-90% dalla genetica e si muove a malapena con dieta, attività fisica o statine standard. Proprio perché è così stabile, l'indicazione è di misurarla una volta nella vita per individuare la minoranza che porta un rischio cardiovascolare ereditario elevato. Un livello alto non significa che qualcosa sia acutamente sbagliato; sposta il tuo rischio di base e fa salire la priorità di ogni leva su cui puoi agire.",
     },
     {
       q: "Cosa mi dice l'hs-CRP, e perché ripeterlo?",
@@ -420,7 +420,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Qual è una buona forza di presa per la mia età?",
-      a: "La presa si legge rispetto alla tua età e al tuo sesso, mai rispetto a un obiettivo fisso. Raggiunge il picco nella prima età adulta (all'incirca 46–51 kg per gli uomini e 28–31 kg per le donne), arriva a un plateau intorno ai trent'anni e declina dalla mezza età, così un valore insignificante a 30 anni può essere eccellente a 70. I gruppi di lavoro europei segnalano una probabile sarcopenia sotto i ~27 kg per gli uomini e i 16 kg per le donne, che è uno stimolo a una valutazione, non un punteggio di forma fisica.",
+      a: "La presa si legge rispetto alla tua età e al tuo sesso, mai rispetto a un obiettivo fisso. Raggiunge il picco nella prima età adulta (all'incirca 46-51 kg per gli uomini e 28-31 kg per le donne), arriva a un plateau intorno ai trent'anni e declina dalla mezza età, così un valore insignificante a 30 anni può essere eccellente a 70. I gruppi di lavoro europei segnalano una probabile sarcopenia sotto i ~27 kg per gli uomini e i 16 kg per le donne, che è uno stimolo a una valutazione, non un punteggio di forma fisica.",
     },
     {
       q: "Come misuro la forza di presa con coerenza?",
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Una lettura più bassa dell'ossigeno nel sangue è normale in quota?",
-      a: "Sì. Più in alto, l'aria contiene la stessa frazione di ossigeno a pressione più bassa, così ogni respiro ne porta di meno e l'ossigeno nel sangue cala — intorno al 90% può essere del tutto normale a circa 2.500 m — mentre frequenza respiratoria e cardiaca salgono per compensare. Nel giro di qualche giorno l'acclimatazione assesta in parte i numeri. Un mal di testa che peggiora con nausea, affanno a riposo o confusione è un'altra cosa: questi sono segnali d'allarme di una patologia da altitudine e un motivo per scendere.",
+      a: "Sì. Più in alto, l'aria contiene la stessa frazione di ossigeno a pressione più bassa, così ogni respiro ne porta di meno e l'ossigeno nel sangue cala (intorno al 90% può essere del tutto normale a circa 2.500 m) mentre frequenza respiratoria e cardiaca salgono per compensare. Nel giro di qualche giorno l'acclimatazione assesta in parte i numeri. Un mal di testa che peggiora con nausea, affanno a riposo o confusione è un'altra cosa: questi sono segnali d'allarme di una patologia da altitudine e un motivo per scendere.",
     },
     {
       q: "La qualità dell'aria può influire sulle mie letture di salute?",
@@ -446,17 +446,17 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Come dovrei leggere i miei dati quando cambia l'ambiente?",
-      a: "Annota il contesto — un'ondata di calore, un viaggio in quota, una giornata fumosa o smoggosa — allo stesso modo in cui annoteresti una cena tardiva o un allenamento intenso, così che una singola lettura guidata dall'ambiente non venga scambiata per un problema in via di sviluppo. Il segnale a cui prestare attenzione è una deriva sostenuta che persiste una volta che le condizioni tornano alla normalità. La patologia da calore e quella da altitudine, però, sono emergenze su cui agire in base a come ti senti, non in base a un dispositivo indossabile.",
+      a: "Annota il contesto (un'ondata di calore, un viaggio in quota, una giornata fumosa o smoggosa) allo stesso modo in cui annoteresti una cena tardiva o un allenamento intenso, così che una singola lettura guidata dall'ambiente non venga scambiata per un problema in via di sviluppo. Il segnale a cui prestare attenzione è una deriva sostenuta che persiste una volta che le condizioni tornano alla normalità. La patologia da calore e quella da altitudine, però, sono emergenze su cui agire in base a come ti senti, non in base a un dispositivo indossabile.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "Cosa mostra una curva della frequenza cardiaca infragiornaliera che un singolo numero a riposo non mostra?",
-      a: "Mostra come si comporta il tuo cuore, non solo quanto in basso può girare al minimo. La frequenza cardiaca segue un ritmo quotidiano — più bassa nel sonno profondo, in salita prima che tu ti svegli, più alta e più variabile durante la giornata attiva — con movimento, pasti, caffeina e stress sovrapposti. Vedere l'intera curva è ciò che ti permette di distinguere una frequenza alta perché hai salito le scale da una frequenza alta mentre stai seduto immobile.",
+      a: "Mostra come si comporta il tuo cuore, non solo quanto in basso può girare al minimo. La frequenza cardiaca segue un ritmo quotidiano, più bassa nel sonno profondo, in salita prima che tu ti svegli, più alta e più variabile durante la giornata attiva, con movimento, pasti, caffeina e stress sovrapposti. Vedere l'intera curva è ciò che ti permette di distinguere una frequenza alta perché hai salito le scale da una frequenza alta mentre stai seduto immobile.",
     },
     {
       q: 'Cosa significa davvero "elevata a riposo"?',
-      a: "Significa che la tua frequenza cardiaca si colloca sopra il tuo consueto pavimento a riposo mentre sei immobile e non ti stai sforzando. Un breve rialzo dopo attività, caffeina o stress è normale. Ciò che porta informazione è un pavimento a riposo che resta diversi battiti sopra la tua linea di base di due-quattro settimane per un giorno o più — cosa che può segnalare malattia, sovraccarico o sonno scadente, e si legge più chiaramente quando la variabilità della frequenza cardiaca cala e il sonno ne risente nello stesso momento.",
+      a: "Significa che la tua frequenza cardiaca si colloca sopra il tuo consueto pavimento a riposo mentre sei immobile e non ti stai sforzando. Un breve rialzo dopo attività, caffeina o stress è normale. Ciò che porta informazione è un pavimento a riposo che resta diversi battiti sopra la tua linea di base di due-quattro settimane per un giorno o più: cosa che può segnalare malattia, sovraccarico o sonno scadente, e si legge più chiaramente quando la variabilità della frequenza cardiaca cala e il sonno ne risente nello stesso momento.",
     },
     {
       q: "Una singola fase alta sulla curva è motivo di preoccupazione?",
@@ -464,13 +464,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "La curva infragiornaliera può diagnosticare un problema cardiaco?",
-      a: "No. È una vista di benessere. Può mostrare che il tuo cuore batte veloce o in modo insolito, ma non perché. Un polso irregolare, o una frequenza a riposo che resta alta con affanno, fastidio al petto, capogiri o svenimenti, è un motivo per rivolgersi a un clinico — e solo un ECG può confermare un problema di ritmo.",
+      a: "No. È una vista di benessere. Può mostrare che il tuo cuore batte veloce o in modo insolito, ma non perché. Un polso irregolare, o una frequenza a riposo che resta alta con affanno, fastidio al petto, capogiri o svenimenti, è un motivo per rivolgersi a un clinico, e solo un ECG può confermare un problema di ritmo.",
     },
   ],
   "heart-rate-recovery": [
     {
       q: "Cos'è il recupero della frequenza cardiaca?",
-      a: 'È quanto in fretta la tua frequenza cardiaca cala dopo che smetti di allenarti, di solito riportato come il numero di battiti di cui scende nel primo minuto. Quel calo del primo minuto è guidato soprattutto dal tuo sistema nervoso parasimpatico — il "freno" vagale — che si riaccende. Un calo più rapido tende ad accompagnarsi a una migliore forma cardiovascolare; uno lento significa che il corpo resta su di giri dopo che il lavoro è finito.',
+      a: 'È quanto in fretta la tua frequenza cardiaca cala dopo che smetti di allenarti, di solito riportato come il numero di battiti di cui scende nel primo minuto. Quel calo del primo minuto è guidato soprattutto dal tuo sistema nervoso parasimpatico (il "freno" vagale) che si riaccende. Un calo più rapido tende ad accompagnarsi a una migliore forma cardiovascolare; uno lento significa che il corpo resta su di giri dopo che il lavoro è finito.',
     },
     {
       q: "Qual è un buon numero di recupero della frequenza cardiaca?",
@@ -482,13 +482,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Il recupero della frequenza cardiaca non è la stessa cosa della riserva di frequenza cardiaca?",
-      a: "No — hanno solo un nome simile. Il recupero della frequenza cardiaca è il calo dopo lo sforzo descritto qui. La riserva di frequenza cardiaca è il divario tra la tua frequenza a riposo e quella massima, usato per impostare le zone di allenamento. Misurano cose diverse.",
+      a: "No, hanno solo un nome simile. Il recupero della frequenza cardiaca è il calo dopo lo sforzo descritto qui. La riserva di frequenza cardiaca è il divario tra la tua frequenza a riposo e quella massima, usato per impostare le zone di allenamento. Misurano cose diverse.",
     },
   ],
   "wrist-temperature-at-night": [
     {
       q: "La lettura di temperatura del mio indossabile è la mia effettiva temperatura corporea?",
-      a: 'No. È una misura cutanea al polso, riportata come scostamento dalla tua stessa linea di base costruita su più notti, non come un grado assoluto. La temperatura cutanea periferica corre più fredda e oscilla di più rispetto alla temperatura interna, plasmata dal flusso sanguigno, dalla stanza e dalle tue coperte. Non esiste un intervallo di riferimento clinico autorevole per uno scostamento al polso — la fascia "normale" che un dispositivo traccia è definita dal produttore ed è soltanto un indizio relativo.',
+      a: 'No. È una misura cutanea al polso, riportata come scostamento dalla tua stessa linea di base costruita su più notti, non come un grado assoluto. La temperatura cutanea periferica corre più fredda e oscilla di più rispetto alla temperatura interna, plasmata dal flusso sanguigno, dalla stanza e dalle tue coperte. Non esiste un intervallo di riferimento clinico autorevole per uno scostamento al polso: la fascia "normale" che un dispositivo traccia è definita dal produttore ed è soltanto un indizio relativo.',
     },
     {
       q: "Perché i dispositivi misurano la temperatura durante la notte?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Un andamento della temperatura al polso può dirmi che ho la febbre?",
-      a: "No. Non può confermare la febbre, che è definita rispetto a una temperatura misurata — orale 38,0 °C (100,4 °F) o superiore — e richiede un termometro. Uno scostamento del dispositivo che sembra alto è un motivo per prendere una lettura reale, non un suo sostituto. Non può nemmeno dirti perché una notte è stata calda: malattia, una stanza soffocante, l'alcol e un allenamento tardivo si leggono quasi allo stesso modo al polso.",
+      a: "No. Non può confermare la febbre, che è definita rispetto a una temperatura misurata: orale 38,0 °C (100,4 °F) o superiore, e richiede un termometro. Uno scostamento del dispositivo che sembra alto è un motivo per prendere una lettura reale, non un suo sostituto. Non può nemmeno dirti perché una notte è stata calda: malattia, una stanza soffocante, l'alcol e un allenamento tardivo si leggono quasi allo stesso modo al polso.",
     },
     {
       q: "Cosa può mostrare utilmente l'andamento?",

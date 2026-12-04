@@ -3,17 +3,17 @@ import type { LearnMeta } from "@/content/learn";
 const meta: LearnMeta = {
   ui: {
     hubKicker: "Wiedza",
-    hubTitle: "Wskaźniki zdrowia — wyjaśnione",
+    hubTitle: "Wskaźniki zdrowia, wyjaśnione",
     hubIntro:
-      "Jasne, napisane przystępnym językiem przewodniki po liczbach, które wytwarza Twoje ciało — co oznaczają, co je zmienia i kiedy zmiana zasługuje na uwagę. Każde twierdzenie ma źródło; każdy przewodnik prowadzi do głębszej strony referencyjnej w dokumentacji.",
+      "Jasne, napisane przystępnym językiem przewodniki po liczbach, które wytwarza Twoje ciało, co oznaczają, co je zmienia i kiedy zmiana zasługuje na uwagę. Każde twierdzenie ma źródło; każdy przewodnik prowadzi do głębszej strony referencyjnej w dokumentacji.",
     allGuides: "Wszystkie przewodniki",
     minRead: (n) => `${n} min czytania`,
     goDeeperLabel: "Zgłęb temat",
     goDeeperBody: (title) =>
-      `Po pełną wiedzę — zakresy z wytycznych, szczegóły pomiaru i kompletną listę źródeł — przeczytaj stronę referencyjną „${title.toLowerCase()}” w dokumentacji.`,
+      `Po pełną wiedzę (zakresy z wytycznych, szczegóły pomiaru i kompletną listę źródeł) przeczytaj stronę referencyjną „${title.toLowerCase()}” w dokumentacji.`,
     goDeeperCta: "Otwórz stronę referencyjną",
     footerDisclaimer:
-      "Treść edukacyjna — ogólne informacje, a nie porada medyczna.",
+      "Treść edukacyjna: ogólne informacje, a nie porada medyczna.",
     languageLabel: "Język",
     docs: "Dokumentacja",
     home: "Strona główna",
@@ -30,9 +30,9 @@ const meta: LearnMeta = {
   articles: {
     "understanding-your-health-metrics": {
       title: "Twoje wskaźniki zdrowia, powiązane",
-      dek: "Dlaczego pojedyncza liczba rzadko opowiada całą historię — i jak sygnały wytwarzane przez Twoje ciało łączą się w jedną całość.",
+      dek: "Dlaczego pojedyncza liczba rzadko opowiada całą historię, i jak sygnały wytwarzane przez Twoje ciało łączą się w jedną całość.",
       description:
-        "Napisany przystępnym językiem przewodnik po codziennych wskaźnikach zdrowia, które warto śledzić — tętno, sen, ciśnienie krwi, glukoza i więcej — oraz po tym, jak łączą się w jeden obraz.",
+        "Napisany przystępnym językiem przewodnik po codziennych wskaźnikach zdrowia, które warto śledzić (tętno, sen, ciśnienie krwi, glukoza i więcej) oraz po tym, jak łączą się w jeden obraz.",
     },
     "resting-heart-rate": {
       title: "Co mówi Ci tętno spoczynkowe",
@@ -72,7 +72,7 @@ const meta: LearnMeta = {
     },
     "wrist-temperature-at-night": {
       title: "Temperatura nadgarstka jako nocny sygnał",
-      dek: "Nocna temperatura z urządzenia noszonego to nie odczyt termometru. To odchylenie od twojej własnej linii bazowej — i to jest ta użyteczna część.",
+      dek: "Nocna temperatura z urządzenia noszonego to nie odczyt termometru. To odchylenie od twojej własnej linii bazowej, i to jest ta użyteczna część.",
       description:
         "Co nocny trend temperatury skóry nadgarstka może, a czego nie może ci powiedzieć: względne odchylenia od twojej linii bazowej, sygnały fazy cyklu i wczesnej choroby oraz dlaczego nigdy nie potwierdzi gorączki.",
     },
@@ -84,7 +84,7 @@ const meta: LearnMeta = {
     },
     "respiratory-rate": {
       title: "Częstość oddechu: najcichszy z parametrów życiowych",
-      dek: "Rzadko myślisz o tempie swojego oddechu — i właśnie dlatego jego zmiana mówi tak wiele.",
+      dek: "Rzadko myślisz o tempie swojego oddechu, i właśnie dlatego jego zmiana mówi tak wiele.",
       description:
         "Czym jest częstość oddechu, jaki jest jej zakres normy w spoczynku, dlaczego nocna linia bazowa jest tak stabilna i dlaczego utrzymujący się wzrost może być wczesnym sygnałem wartym uwagi.",
     },
@@ -96,13 +96,13 @@ const meta: LearnMeta = {
     },
     "body-temperature-baseline": {
       title: "Twoja bazowa temperatura jako sygnał",
-      dek: "Nie ma jednej „prawidłowej” temperatury — jest Twoja. To odchylenie od niej naprawdę coś mówi.",
+      dek: "Nie ma jednej „prawidłowej” temperatury, jest Twoja. To odchylenie od niej naprawdę coś mówi.",
       description:
         "Dlaczego temperatura ciała zmienia się w ciągu dnia i u różnych osób, dlaczego osobista linia bazowa mówi więcej niż podręcznikowe 37 °C i co może oznaczać utrzymujące się odchylenie.",
     },
     "blood-sugar-beyond-diabetes": {
       title: "Cukier we krwi, nie tylko przy cukrzycy",
-      dek: "Glukoza to nie tylko liczba związana z cukrzycą. Oto co odzwierciedla dla każdego — i jak wpisuje się w to HbA1c.",
+      dek: "Glukoza to nie tylko liczba związana z cukrzycą. Oto co odzwierciedla dla każdego, i jak wpisuje się w to HbA1c.",
       description:
         "Glukoza we krwi i HbA1c wyjaśnione dla szerokiego odbiorcy: co oznaczają liczby, jakie są zakresy z wytycznych i jaka jest różnica między pojedynczym pomiarem a długofalową średnią.",
     },
@@ -120,7 +120,7 @@ const meta: LearnMeta = {
     },
     "tracking-mood": {
       title: "Śledzenie nastroju jako sygnał zdrowia",
-      dek: "Nastrój wydaje się zbyt subiektywny, by go mierzyć — ale stały zapis zamienia go w jeden z Twoich najbardziej użytecznych trendów.",
+      dek: "Nastrój wydaje się zbyt subiektywny, by go mierzyć, ale stały zapis zamienia go w jeden z Twoich najbardziej użytecznych trendów.",
       description:
         "Dlaczego prosty, konsekwentny zapis nastroju jest pełnoprawnym wskaźnikiem zdrowia, jak współgra ze snem i aktywnością i kiedy utrzymujący się obniżony nastrój wymaga wsparcia.",
     },
@@ -132,19 +132,19 @@ const meta: LearnMeta = {
     },
     "how-wearables-measure-you": {
       title: "Jak urządzenia ubieralne naprawdę Cię mierzą",
-      dek: "Czujniki optyczne, akcelerometry, sprytne szacunki — co sprzęt na Twoim nadgarstku naprawdę widzi, a czego nie.",
+      dek: "Czujniki optyczne, akcelerometry, sprytne szacunki, co sprzęt na Twoim nadgarstku naprawdę widzi, a czego nie.",
       description:
-        "Jak urządzenia ubieralne mierzą tętno, kroki, sen, saturację krwi i temperaturę — czujniki stojące za liczbami, szacunki pochodne i znane granice dokładności.",
+        "Jak urządzenia ubieralne mierzą tętno, kroki, sen, saturację krwi i temperaturę: czujniki stojące za liczbami, szacunki pochodne i znane granice dokładności.",
     },
     "reading-your-trends": {
       title: "Czytaj trendy, nie liczby",
-      dek: "Najcenniejsza umiejętność w śledzeniu zdrowia to nie odczytanie liczby — to czytanie własnej linii w czasie.",
+      dek: "Najcenniejsza umiejętność w śledzeniu zdrowia to nie odczytanie liczby, to czytanie własnej linii w czasie.",
       description:
         "Dlaczego Twoja osobista linia bazowa mówi więcej niż jakikolwiek zakres populacyjny, jak odróżnić znaczący trend od dziennego szumu i dlaczego spójne warunki pomiaru liczą się bardziej niż precyzja.",
     },
     "steps-and-movement": {
       title: "Kroki i codzienny ruch",
-      dek: "Co naprawdę mówi Ci dzienna liczba kroków — i dlaczego 10 000 było liczbą marketingową, a nie celem zdrowotnym.",
+      dek: "Co naprawdę mówi Ci dzienna liczba kroków, i dlaczego 10 000 było liczbą marketingową, a nie celem zdrowotnym.",
       description:
         "Co dzienne kroki ujawniają o zdrowiu, dowody na to, że korzyści zaczynają się znacznie poniżej 10 000, dlaczego ruch przez cały dzień ma znaczenie i jak szacowana jest liczba kroków.",
     },
@@ -152,23 +152,23 @@ const meta: LearnMeta = {
       title: "Kofeina, alkohol i Twoje odczyty",
       dek: "Dwa codzienne nawyki zostawiają wyraźny ślad na Twoim tętnie, śnie i regeneracji. Oto czego szukać.",
       description:
-        "Jak kofeina i alkohol widocznie poruszają wskaźniki, które śledzisz — tętno, HRV, sen i glukozę — i dlaczego wyjaśniają tak wiele kiepskich poranków.",
+        "Jak kofeina i alkohol widocznie poruszają wskaźniki, które śledzisz (tętno, HRV, sen i glukozę) i dlaczego wyjaśniają tak wiele kiepskich poranków.",
     },
     "hydration-and-your-body": {
       title: "Nawodnienie a Twoje ciało",
-      dek: "Większość dziennych wahań masy ciała to woda. Spokojne spojrzenie na bilans płynów — i prawda o „ośmiu szklankach dziennie”.",
+      dek: "Większość dziennych wahań masy ciała to woda. Spokojne spojrzenie na bilans płynów, i prawda o „ośmiu szklankach dziennie”.",
       description:
         "Co nawodnienie robi dla tętna, masy ciała i samopoczucia, uczciwe dowody na dzienne potrzeby płynów oraz kiedy bilans płynów naprawdę się liczy.",
     },
     "stress-and-recovery": {
       title: "Stres i regeneracja",
-      dek: "Twoje ciało prowadzi rachunek — w tętnie, HRV i śnie. Jak odczytywać oznaki napięcia i odpoczynku.",
+      dek: "Twoje ciało prowadzi rachunek, w tętnie, HRV i śnie. Jak odczytywać oznaki napięcia i odpoczynku.",
       description:
         "Jak stres i regeneracja ujawniają się w tętnie spoczynkowym, HRV i śnie, jaki bilans autonomiczny za nimi stoi i dlaczego regeneracja jest aktywnym sygnałem, który można budować.",
     },
     "screening-not-diagnosis": {
       title: "Wynik przesiewowy to nie diagnoza",
-      dek: "PHQ-9 i GAD-7 wyglądają jak wyniki laboratoryjne, ale przesiewają — nie diagnozują. Dlaczego to rozróżnienie jest w tym wszystkim sednem.",
+      dek: "PHQ-9 i GAD-7 wyglądają jak wyniki laboratoryjne, ale przesiewają, nie diagnozują. Dlaczego to rozróżnienie jest w tym wszystkim sednem.",
       description:
         "Co tak naprawdę mierzą kwestionariusze zdrowia psychicznego PHQ-9, GAD-7, WHO-5 i PSS-10, jak odczytywać ich przedziały nasilenia, dlaczego powtarzanie bije jednorazowe podejście i dlaczego dodatni przesiew to zachęta do rozmowy ze specjalistą, a nie samodzielna diagnoza.",
     },
@@ -176,7 +176,7 @@ const meta: LearnMeta = {
       title: "Badania długowieczności: krew poza cholesterolem",
       dek: "Standardowy lipidogram zaniża twoje ryzyko. ApoB, Lp(a) i hs-CRP opowiadają pełniejszą historię.",
       description:
-        "Dlaczego podstawowy lipidogram pomija ryzyko i co dodają ApoB, nie-HDL, Lp(a), hs-CRP, HbA1c oraz insulina na czczo — z zakresami orientacyjnymi, ujęciem „trend i powtórka” oraz wyjaśnieniem, dlaczego badania krwi czyta się z lekarzem.",
+        "Dlaczego podstawowy lipidogram pomija ryzyko i co dodają ApoB, nie-HDL, Lp(a), hs-CRP, HbA1c oraz insulina na czczo, z zakresami orientacyjnymi, ujęciem „trend i powtórka” oraz wyjaśnieniem, dlaczego badania krwi czyta się z lekarzem.",
     },
     "waist-and-central-fat": {
       title: "Talia i tłuszcz centralny: dlaczego centymetr bije wagę",
@@ -192,7 +192,7 @@ const meta: LearnMeta = {
     },
     "weather-altitude-and-your-body": {
       title: "Pogoda, wysokość a Twoje ciało",
-      dek: "Upał, wysokość i jakość powietrza poruszają Twoje tętno, sen i oddech, zanim to zauważysz — kontekst dla odczytów „nie tak”.",
+      dek: "Upał, wysokość i jakość powietrza poruszają Twoje tętno, sen i oddech, zanim to zauważysz, kontekst dla odczytów „nie tak”.",
       description:
         "Jak upał, wysokość i zanieczyszczenie powietrza zmieniają Twoje tętno spoczynkowe, sen, oddech i natlenienie krwi, dlaczego te przesunięcia są informacją, a nie usterką, i jak czytać dane względem otoczenia, a nie w próżni.",
     },

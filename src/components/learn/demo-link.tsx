@@ -121,7 +121,7 @@ export function DemoLink({
         >
           <div
             ref={dialogRef}
-            className="glass-card relative w-full max-w-sm p-6"
+            className="surface-card relative w-full max-w-sm p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -129,17 +129,17 @@ export function DemoLink({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="text-text-tertiary hover:text-text-primary absolute top-3 right-3 h-8 w-8"
+              className="text-muted-foreground hover:text-foreground absolute top-3 right-3 h-8 w-8"
             >
               ✕
             </button>
-            <p className="text-text-tertiary font-mono text-xs tracking-[0.16em] uppercase">
+            <p className="font-display text-foreground pr-8 text-lg font-semibold">
               {TITLE[locale]}
             </p>
-            <p className="text-text-secondary mt-3 text-sm leading-relaxed">
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
               {NOTE[locale]}
             </p>
-            <div className="mt-4 space-y-2">
+            <div className="mt-4 divide-y divide-border border-y border-border">
               {[
                 { label: "User", value: USER, field: "u" },
                 { label: "Password", value: PASS, field: "p" },
@@ -148,12 +148,12 @@ export function DemoLink({
                   key={c.field}
                   type="button"
                   onClick={() => copy(c.value, c.field)}
-                  className="flex w-full items-center justify-between rounded-lg border border-[rgba(98,114,164,0.18)] bg-[rgba(15,16,24,0.8)] px-3 py-2.5 text-left transition-colors hover:border-[rgba(189,147,249,0.35)]"
+                  className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left"
                 >
-                  <span className="text-text-tertiary font-mono text-xs uppercase">
+                  <span className="text-foreground text-sm font-medium">
                     {c.label}
                   </span>
-                  <span className="text-purple font-mono text-sm font-semibold">
+                  <span className="text-foreground font-mono text-sm tabular-nums">
                     {copied === c.field ? "✓" : c.value}
                   </span>
                 </button>
@@ -163,11 +163,10 @@ export function DemoLink({
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button group mt-5 w-full justify-center"
+              className="cta-button mt-4 w-full"
               onClick={() => setOpen(false)}
             >
               <span>{OPEN[locale]}</span>
-              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

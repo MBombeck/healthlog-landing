@@ -11,18 +11,16 @@ import { useEffect, useState } from "react";
  * after hydration (rehype-slug gives them IDs).
  *
  *  - variant "rail": sticky sidebar (desktop). An IntersectionObserver tracks
- *    the section currently in view and colours its entry with the category accent.
+ *    the section currently in view and sets its entry in the content ink.
  *  - variant "inline": a collapsed <details> jumplist for mobile.
  *
  * Renders nothing if there are fewer than two sections.
  */
 export function LearnToc({
   label,
-  accent,
   variant = "rail",
 }: {
   label: string;
-  accent?: string;
   variant?: "rail" | "inline";
 }) {
   const [items, setItems] = useState<{ id: string; text: string }[]>([]);
@@ -64,7 +62,6 @@ export function LearnToc({
               href={`#${it.id}`}
               aria-current={on ? "true" : undefined}
               className={on ? "is-active" : undefined}
-              style={on && accent ? { color: accent } : undefined}
             >
               {it.text}
             </a>

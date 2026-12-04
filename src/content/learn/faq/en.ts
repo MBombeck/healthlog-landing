@@ -74,19 +74,19 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "your-ecg-recordings": [
     {
       q: "What does a single-lead ECG actually measure?",
-      a: "It records one channel of your heart's electrical activity — the small voltage difference between two points on your body — and draws it as a rhythm strip. A clinical ECG uses twelve such channels to see the heart from twelve angles; a wearable uses one, which is enough to show the rhythm and the rate but is a single view rather than the full picture.",
+      a: "It records one channel of your heart's electrical activity (the small voltage difference between two points on your body) and draws it as a rhythm strip. A clinical ECG uses twelve such channels to see the heart from twelve angles; a wearable uses one, which is enough to show the rhythm and the rate but is a single view rather than the full picture.",
     },
     {
       q: "Can a watch ECG diagnose atrial fibrillation or a heart attack?",
-      a: "No. An atrial-fibrillation result is a screening flag, not a confirmed diagnosis — guidelines treat a 30-second single-lead tracing as a reason to seek a formal ECG, not a replacement for one. And a single lead cannot detect a heart attack at all, because the changes that signal one appear on leads a wrist recording never captures. Chest pain or pressure is an emergency regardless of what the device shows.",
+      a: "No. An atrial-fibrillation result is a screening flag, not a confirmed diagnosis: guidelines treat a 30-second single-lead tracing as a reason to seek a formal ECG, not a replacement for one. And a single lead cannot detect a heart attack at all, because the changes that signal one appear on leads a wrist recording never captures. Chest pain or pressure is an emergency regardless of what the device shows.",
     },
     {
       q: "Does HealthLog interpret my ECG?",
-      a: "No. HealthLog shows your imported recording on a familiar ECG grid and displays the result the recording device itself produced, carried across unchanged. It does not read the trace, score it, or offer a diagnosis of its own — the interpretation that matters is a clinician's.",
+      a: "No. HealthLog shows your imported recording on a familiar ECG grid and displays the result the recording device itself produced, carried across unchanged. It does not read the trace, score it, or offer a diagnosis of its own: the interpretation that matters is a clinician's.",
     },
     {
       q: "Why does my ECG say 'inconclusive'?",
-      a: "An inconclusive result usually means the signal wasn't clean enough to classify — a loose contact, a cold hand, movement during the recording, or a heart rate outside the band the algorithm will label. It is common and rarely a sign that something is wrong; retake it warm, still and with good skin contact. Persistent inconclusive readings alongside symptoms are worth mentioning to a clinician.",
+      a: "An inconclusive result usually means the signal wasn't clean enough to classify, a loose contact, a cold hand, movement during the recording, or a heart rate outside the band the algorithm will label. It is common and rarely a sign that something is wrong; retake it warm, still and with good skin contact. Persistent inconclusive readings alongside symptoms are worth mentioning to a clinician.",
     },
   ],
   "sleep-consistency": [
@@ -374,7 +374,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "What is the PHQ-9 item about self-harm, and what should I do?",
-      a: "The ninth PHQ-9 question asks directly about thoughts of being better off dead or of harming yourself, and it is read on its own, immediately, regardless of the total score — a low overall score never cancels it out. Any such thought, even occasional, is on its own a reason to reach out right now: contact your local emergency number or a crisis service immediately. These feelings are treatable and help is available.",
+      a: "The ninth PHQ-9 question asks directly about thoughts of being better off dead or of harming yourself, and it is read on its own, immediately, regardless of the total score, a low overall score never cancels it out. Any such thought, even occasional, is on its own a reason to reach out right now: contact your local emergency number or a crisis service immediately. These feelings are treatable and help is available.",
     },
   ],
   "longevity-labs-explained": [
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Is a lower blood oxygen reading normal at altitude?",
-      a: "Yes. Higher up, the air holds the same fraction of oxygen at lower pressure, so each breath delivers less and blood oxygen falls — around 90 percent can be entirely normal at about 2,500 m — while breathing rate and heart rate rise to compensate. Over a few days, acclimatisation partly settles the numbers. A worsening headache with nausea, breathlessness at rest or confusion is different: those are warning signs of altitude illness and a reason to descend.",
+      a: "Yes. Higher up, the air holds the same fraction of oxygen at lower pressure, so each breath delivers less and blood oxygen falls (around 90 percent can be entirely normal at about 2,500 m) while breathing rate and heart rate rise to compensate. Over a few days, acclimatisation partly settles the numbers. A worsening headache with nausea, breathlessness at rest or confusion is different: those are warning signs of altitude illness and a reason to descend.",
     },
     {
       q: "Can air quality affect my health readings?",
@@ -446,17 +446,17 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "How should I read my data when the environment changes?",
-      a: "Log the context — a heatwave, a trip to altitude, a smoky or smoggy day — the same way you would log a late dinner or a hard workout, so a single environment-driven reading isn't mistaken for a developing problem. The signal worth attending to is a sustained drift that holds once conditions return to normal. Heat illness and altitude illness, though, are emergencies to act on by how you feel, not by a wearable.",
+      a: "Log the context (a heatwave, a trip to altitude, a smoky or smoggy day) the same way you would log a late dinner or a hard workout, so a single environment-driven reading isn't mistaken for a developing problem. The signal worth attending to is a sustained drift that holds once conditions return to normal. Heat illness and altitude illness, though, are emergencies to act on by how you feel, not by a wearable.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "What does an intraday heart-rate curve show that a single resting number doesn't?",
-      a: "It shows how your heart behaves, not just how low it can idle. Heart rate follows a daily rhythm — lowest in deep sleep, rising before you wake, higher and more variable through the active day — with movement, meals, caffeine and stress laid on top. Seeing the whole curve is what lets you tell a rate that is up because you climbed the stairs from a rate that is up while you are sitting still.",
+      a: "It shows how your heart behaves, not just how low it can idle. Heart rate follows a daily rhythm (lowest in deep sleep, rising before you wake, higher and more variable through the active day) with movement, meals, caffeine and stress laid on top. Seeing the whole curve is what lets you tell a rate that is up because you climbed the stairs from a rate that is up while you are sitting still.",
     },
     {
       q: "What does 'elevated at rest' actually mean?",
-      a: "It means your heart rate is sitting above your usual resting floor while you are still and not exerting yourself. A brief rise after activity, caffeine or stress is normal. What carries information is a resting floor that stays several beats above your own two-to-four-week baseline for a day or more — which can flag illness, strain or poor sleep, and reads most clearly when heart rate variability drops and sleep suffers at the same time.",
+      a: "It means your heart rate is sitting above your usual resting floor while you are still and not exerting yourself. A brief rise after activity, caffeine or stress is normal. What carries information is a resting floor that stays several beats above your own two-to-four-week baseline for a day or more, which can flag illness, strain or poor sleep, and reads most clearly when heart rate variability drops and sleep suffers at the same time.",
     },
     {
       q: "Is a single high patch on the curve something to worry about?",
@@ -464,13 +464,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Can the intraday curve diagnose a heart problem?",
-      a: "No. It is a wellness view. It can show that your heart is beating fast or unusually, but not why. An irregular pulse, or a resting rate that stays high with breathlessness, chest discomfort, light-headedness or fainting, is a prompt to see a clinician — and only an ECG can confirm a rhythm problem.",
+      a: "No. It is a wellness view. It can show that your heart is beating fast or unusually, but not why. An irregular pulse, or a resting rate that stays high with breathlessness, chest discomfort, light-headedness or fainting, is a prompt to see a clinician, and only an ECG can confirm a rhythm problem.",
     },
   ],
   "heart-rate-recovery": [
     {
       q: "What is heart-rate recovery?",
-      a: "It is how quickly your heart rate falls after you stop exercising, usually reported as the number of beats it drops in the first minute. That first-minute fall is driven mainly by your parasympathetic nervous system — the vagal 'brake' — switching back on. A faster drop tends to track with better cardiovascular fitness; a sluggish one means the body stays revved after the work is done.",
+      a: "It is how quickly your heart rate falls after you stop exercising, usually reported as the number of beats it drops in the first minute. That first-minute fall is driven mainly by your parasympathetic nervous system (the vagal 'brake') switching back on. A faster drop tends to track with better cardiovascular fitness; a sluggish one means the body stays revved after the work is done.",
     },
     {
       q: "What is a good heart-rate recovery number?",
@@ -482,13 +482,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Isn't heart-rate recovery the same as heart-rate reserve?",
-      a: "No — they just sound alike. Heart-rate recovery is the post-exercise drop described here. Heart-rate reserve is the gap between your resting and maximum heart rates, used to set training zones. They measure different things.",
+      a: "No, they just sound alike. Heart-rate recovery is the post-exercise drop described here. Heart-rate reserve is the gap between your resting and maximum heart rates, used to set training zones. They measure different things.",
     },
   ],
   "wrist-temperature-at-night": [
     {
       q: "Is my wearable's temperature reading my actual body temperature?",
-      a: "No. It is a skin measurement at the wrist, reported as a deviation from your own multi-night baseline rather than an absolute degree. Peripheral skin temperature runs cooler and swings more than core temperature, shaped by blood flow, the room and your bedding. There is no authoritative clinical reference range for a wrist deviation — the 'normal' band a device draws is defined by the maker and is a relative cue only.",
+      a: "No. It is a skin measurement at the wrist, reported as a deviation from your own multi-night baseline rather than an absolute degree. Peripheral skin temperature runs cooler and swings more than core temperature, shaped by blood flow, the room and your bedding. There is no authoritative clinical reference range for a wrist deviation: the 'normal' band a device draws is defined by the maker and is a relative cue only.",
     },
     {
       q: "Why do devices measure temperature overnight?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Can a wrist-temperature trend tell me I have a fever?",
-      a: "No. It cannot confirm a fever, which is defined against a measured temperature — oral 38.0 °C (100.4 °F) or above — and needs a thermometer. A device deviation that looks high is a reason to take a real reading, not a substitute for one. It also cannot tell you why a night was warm: illness, a stuffy room, alcohol and a late workout all read much the same on the wrist.",
+      a: "No. It cannot confirm a fever, which is defined against a measured temperature: oral 38.0 °C (100.4 °F) or above, and needs a thermometer. A device deviation that looks high is a reason to take a real reading, not a substitute for one. It also cannot tell you why a night was warm: illness, a stuffy room, alcohol and a late workout all read much the same on the wrist.",
     },
     {
       q: "What can the trend usefully show?",

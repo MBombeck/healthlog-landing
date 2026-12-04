@@ -3,13 +3,15 @@ import Link from "next/link";
 
 import { SITE_ORIGIN } from "@/content/learn/locales";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
+import { JsonLd, SkipLink } from "@/components/PageMeta";
 
 /**
  * Legal notice / Impressum for the marketing site.
  *
  * Provider identification under § 5 DDG and § 18 Abs. 2 MStV for the
  * German-operated site. Self-contained — no auth shell — inheriting the dark
- * Dracula visual language from `globals.css`, matching `/privacy`.
+ * The visual language from `globals.css`, matching `/privacy`.
  */
 
 const TITLE = "Imprint";
@@ -28,13 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "en_US",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -47,10 +49,10 @@ interface SectionProps {
 function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="scroll-mt-24 space-y-3 sm:scroll-mt-28">
-      <h2 className="font-display text-text-primary text-xl font-bold tracking-tight md:text-2xl">
+      <h2 className="font-display text-foreground text-lg font-bold tracking-tight md:text-2xl">
         {title}
       </h2>
-      <div className="text-text-secondary space-y-3 text-sm leading-relaxed md:text-base">
+      <div className="text-muted-foreground space-y-3 text-sm leading-relaxed md:text-base">
         {children}
       </div>
     </section>
@@ -59,23 +61,31 @@ function Section({ id, title, children }: SectionProps) {
 
 export default function ImprintPage() {
   return (
-    <div className="bg-void text-text-primary relative min-h-dvh overflow-x-clip">
-      <div className="noise-overlay" />
+    <div className="bg-background text-foreground relative min-h-dvh overflow-x-clip">
+      <JsonLd
+        data={pageJsonLd({
+          path: "/imprint",
+          name: TITLE,
+          description: DESCRIPTION,
+          crumb: "Imprint",
+        })}
+      />
+      <SkipLink />
 
       <header
-        className="bg-void/80 sticky top-0 z-10 border-b border-[rgba(98,114,164,0.08)] backdrop-blur"
+        className="bg-background/80 sticky top-0 z-10 border-b border-border backdrop-blur"
         role="banner"
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3 md:px-6">
           <Link
             href="/"
-            className="text-text-primary hover:text-purple font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
+            className="text-foreground font-display inline-flex min-h-11 items-center text-sm font-semibold tracking-tight transition-colors"
           >
             HealthLog
           </Link>
           <Link
             href="/privacy"
-            className="text-text-tertiary hover:text-text-primary inline-flex min-h-11 items-center text-sm transition-colors"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors"
           >
             Privacy
           </Link>
@@ -87,13 +97,13 @@ export default function ImprintPage() {
         className="relative z-10 mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6 md:py-16"
       >
         <div className="space-y-3">
-          <p className="text-text-tertiary font-mono text-xs tracking-[0.2em] uppercase">
+          <p className="section-label">
             Impressum / Legal notice
           </p>
-          <h1 className="font-display text-text-primary text-3xl font-extrabold tracking-[-0.02em] md:text-4xl">
+          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight md:text-4xl">
             Imprint
           </h1>
-          <p className="text-text-secondary text-sm leading-relaxed">
+          <p className="text-muted-foreground text-sm leading-relaxed">
             Provider identification under § 5 of the German Digital Services Act (DDG)
             and § 18 Abs. 2 of the Interstate Media Treaty (MStV).
           </p>
@@ -114,7 +124,7 @@ export default function ImprintPage() {
             Email:{" "}
             <a
               href="mailto:support@healthlog.dev"
-              className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+              className="text-link"
             >
               support@healthlog.dev
             </a>
@@ -153,7 +163,7 @@ export default function ImprintPage() {
               href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+              className="text-link"
             >
               PolyForm Noncommercial License 1.0.0
             </a>
@@ -164,28 +174,29 @@ export default function ImprintPage() {
           </p>
         </Section>
 
-        <footer className="text-text-tertiary mt-12 border-t border-[rgba(98,114,164,0.08)] pt-6 text-xs">
+        <footer className="text-muted-foreground mt-12 border-t border-border pt-6 text-xs">
           <p>
-            HealthLog — source available under{" "}
+            HealthLog, source available under{" "}
             <a
               href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="text-link"
             >
               PolyForm Noncommercial 1.0.0
             </a>
             . See also the{" "}
             <Link
               href="/privacy"
-              className="hover:text-text-primary underline-offset-2 hover:underline"
+              className="text-link"
             >
               privacy policy
             </Link>
             .
           </p>
+          <p className="mt-2">Music in the intro film: Slow Dive (Mixkit).</p>
           <p className="mt-2">
-            <AnalyticsSettingsButton className="hover:text-text-primary cursor-pointer underline-offset-2 hover:underline" />
+            <AnalyticsSettingsButton className="text-link cursor-pointer" />
           </p>
         </footer>
       </main>

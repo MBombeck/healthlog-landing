@@ -74,15 +74,15 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
   "your-ecg-recordings": [
     {
       q: "Que mesure vraiment un ECG à une dérivation ?",
-      a: "Il enregistre un canal de l'activité électrique du cœur — la petite différence de tension entre deux points du corps — et le trace comme une bande de rythme. Un ECG clinique utilise douze de ces canaux pour voir le cœur sous douze angles ; un objet connecté en utilise un, ce qui suffit à montrer le rythme et la fréquence, mais reste une seule vue au lieu du tableau complet.",
+      a: "Il enregistre un canal de l'activité électrique du cœur (la petite différence de tension entre deux points du corps) et le trace comme une bande de rythme. Un ECG clinique utilise douze de ces canaux pour voir le cœur sous douze angles ; un objet connecté en utilise un, ce qui suffit à montrer le rythme et la fréquence, mais reste une seule vue au lieu du tableau complet.",
     },
     {
       q: "Un ECG de montre peut-il diagnostiquer une fibrillation auriculaire ou un infarctus ?",
-      a: "Non. Un résultat de fibrillation auriculaire est une alerte de dépistage, pas un diagnostic confirmé — les recommandations traitent une bande à une dérivation de 30 secondes comme une raison de chercher un ECG en bonne et due forme, pas comme un substitut. Et une seule dérivation ne peut pas du tout détecter un infarctus, car les changements qui le signalent apparaissent sur des dérivations qu'un enregistrement au poignet ne capte jamais. Une douleur ou une oppression thoracique est une urgence, quoi qu'affiche l'appareil.",
+      a: "Non. Un résultat de fibrillation auriculaire est une alerte de dépistage, pas un diagnostic confirmé : les recommandations traitent une bande à une dérivation de 30 secondes comme une raison de chercher un ECG en bonne et due forme, pas comme un substitut. Et une seule dérivation ne peut pas du tout détecter un infarctus, car les changements qui le signalent apparaissent sur des dérivations qu'un enregistrement au poignet ne capte jamais. Une douleur ou une oppression thoracique est une urgence, quoi qu'affiche l'appareil.",
     },
     {
       q: "HealthLog interprète-t-il mon ECG ?",
-      a: "Non. HealthLog affiche votre enregistrement importé sur une grille d'ECG familière et présente le résultat produit par l'appareil d'enregistrement lui-même, repris tel quel. Il ne lit pas le tracé, ne le note pas et ne propose aucun diagnostic propre — la lecture qui compte est celle d'un clinicien.",
+      a: "Non. HealthLog affiche votre enregistrement importé sur une grille d'ECG familière et présente le résultat produit par l'appareil d'enregistrement lui-même, repris tel quel. Il ne lit pas le tracé, ne le note pas et ne propose aucun diagnostic propre : la lecture qui compte est celle d'un clinicien.",
     },
     {
       q: "Pourquoi mon ECG indique-t-il « non concluant » ?",
@@ -374,7 +374,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Qu'est-ce que l'item du PHQ-9 sur l'automutilation, et que dois-je faire ?",
-      a: "La neuvième question du PHQ-9 interroge directement sur les pensées qu'il vaudrait mieux être mort ou de se faire du mal, et elle se lit pour elle-même, immédiatement, quel que soit le score total — un score global bas ne l'annule jamais. Toute pensée de ce type, même occasionnelle, est à elle seule une raison de demander de l'aide sur-le-champ : contactez immédiatement votre numéro d'urgence local ou un service de crise. Ces ressentis se soignent et de l'aide existe.",
+      a: "La neuvième question du PHQ-9 interroge directement sur les pensées qu'il vaudrait mieux être mort ou de se faire du mal, et elle se lit pour elle-même, immédiatement, quel que soit le score total, un score global bas ne l'annule jamais. Toute pensée de ce type, même occasionnelle, est à elle seule une raison de demander de l'aide sur-le-champ : contactez immédiatement votre numéro d'urgence local ou un service de crise. Ces ressentis se soignent et de l'aide existe.",
     },
   ],
   "longevity-labs-explained": [
@@ -438,7 +438,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Une mesure d'oxygène du sang plus basse est-elle normale en altitude ?",
-      a: "Oui. Plus haut, l'air contient la même fraction d'oxygène à une pression plus basse, si bien que chaque inspiration en délivre moins et que l'oxygène du sang baisse — environ 90 pour cent peut être tout à fait normal vers 2 500 m — tandis que la fréquence respiratoire et la fréquence cardiaque s'élèvent pour compenser. En quelques jours, l'acclimatation cale en partie les chiffres. Un mal de tête qui s'aggrave avec des nausées, un essoufflement au repos ou une confusion, c'est autre chose : ce sont des signes d'alerte du mal de l'altitude et une raison de redescendre.",
+      a: "Oui. Plus haut, l'air contient la même fraction d'oxygène à une pression plus basse, si bien que chaque inspiration en délivre moins et que l'oxygène du sang baisse (environ 90 pour cent peut être tout à fait normal vers 2 500 m) tandis que la fréquence respiratoire et la fréquence cardiaque s'élèvent pour compenser. En quelques jours, l'acclimatation cale en partie les chiffres. Un mal de tête qui s'aggrave avec des nausées, un essoufflement au repos ou une confusion, c'est autre chose : ce sont des signes d'alerte du mal de l'altitude et une raison de redescendre.",
     },
     {
       q: "La qualité de l'air peut-elle influencer mes mesures de santé ?",
@@ -446,17 +446,17 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Comment lire mes données quand l'environnement change ?",
-      a: "Consignez le contexte — une canicule, un séjour en altitude, une journée enfumée ou de smog — comme vous consigneriez un dîner tardif ou un entraînement intense, pour qu'une mesure isolée dictée par l'environnement ne soit pas prise pour un problème naissant. Le signal qui mérite l'attention est une dérive durable qui tient une fois les conditions revenues à la normale. Le coup de chaleur et le mal de l'altitude, en revanche, sont des urgences sur lesquelles agir selon ce que vous ressentez, et non d'après un objet connecté.",
+      a: "Consignez le contexte (une canicule, un séjour en altitude, une journée enfumée ou de smog) comme vous consigneriez un dîner tardif ou un entraînement intense, pour qu'une mesure isolée dictée par l'environnement ne soit pas prise pour un problème naissant. Le signal qui mérite l'attention est une dérive durable qui tient une fois les conditions revenues à la normale. Le coup de chaleur et le mal de l'altitude, en revanche, sont des urgences sur lesquelles agir selon ce que vous ressentez, et non d'après un objet connecté.",
     },
   ],
   "resting-heart-rate-through-the-day": [
     {
       q: "Que montre une courbe de fréquence cardiaque au cours de la journée qu'un seul chiffre au repos ne montre pas ?",
-      a: "Elle montre comment votre cœur se comporte, pas seulement à quel point il peut tourner au ralenti. La fréquence cardiaque suit un rythme quotidien — la plus basse en sommeil profond, en hausse avant votre réveil, plus haute et plus fluctuante durant la journée active — avec le mouvement, les repas, la caféine et le stress qui se superposent. Voir toute la courbe est ce qui vous permet de distinguer une fréquence haute parce que vous avez monté l'escalier d'une fréquence haute alors que vous êtes assis sans bouger.",
+      a: "Elle montre comment votre cœur se comporte, pas seulement à quel point il peut tourner au ralenti. La fréquence cardiaque suit un rythme quotidien : la plus basse en sommeil profond, en hausse avant votre réveil, plus haute et plus fluctuante durant la journée active, avec le mouvement, les repas, la caféine et le stress qui se superposent. Voir toute la courbe est ce qui vous permet de distinguer une fréquence haute parce que vous avez monté l'escalier d'une fréquence haute alors que vous êtes assis sans bouger.",
     },
     {
       q: "Que signifie vraiment « élevée au repos » ?",
-      a: "Cela signifie que votre fréquence cardiaque se tient au-dessus de votre plancher habituel au repos alors que vous êtes immobile et sans effort. Une brève montée après une activité, la caféine ou le stress est normale. Ce qui porte de l'information, c'est un plancher au repos qui reste plusieurs battements au-dessus de votre propre référence sur deux à quatre semaines pendant un jour ou plus — ce qui peut signaler une maladie, une surcharge ou un mauvais sommeil, et se lit le plus clairement quand la variabilité de la fréquence cardiaque baisse et que le sommeil se dégrade en même temps.",
+      a: "Cela signifie que votre fréquence cardiaque se tient au-dessus de votre plancher habituel au repos alors que vous êtes immobile et sans effort. Une brève montée après une activité, la caféine ou le stress est normale. Ce qui porte de l'information, c'est un plancher au repos qui reste plusieurs battements au-dessus de votre propre référence sur deux à quatre semaines pendant un jour ou plus : ce qui peut signaler une maladie, une surcharge ou un mauvais sommeil, et se lit le plus clairement quand la variabilité de la fréquence cardiaque baisse et que le sommeil se dégrade en même temps.",
     },
     {
       q: "Une seule phase haute sur la courbe est-elle un motif d'inquiétude ?",
@@ -464,13 +464,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "La courbe au cours de la journée peut-elle diagnostiquer un problème cardiaque ?",
-      a: "Non. C'est une vue de bien-être. Elle peut montrer que votre cœur bat vite ou de façon inhabituelle, mais pas pourquoi. Un pouls irrégulier, ou une fréquence au repos qui reste haute avec un essoufflement, une gêne thoracique, des étourdissements ou des évanouissements, est un motif pour consulter un clinicien — et seul un ECG peut confirmer un trouble du rythme.",
+      a: "Non. C'est une vue de bien-être. Elle peut montrer que votre cœur bat vite ou de façon inhabituelle, mais pas pourquoi. Un pouls irrégulier, ou une fréquence au repos qui reste haute avec un essoufflement, une gêne thoracique, des étourdissements ou des évanouissements, est un motif pour consulter un clinicien, et seul un ECG peut confirmer un trouble du rythme.",
     },
   ],
   "heart-rate-recovery": [
     {
       q: "Qu'est-ce que la récupération de la fréquence cardiaque ?",
-      a: "C'est la vitesse à laquelle votre fréquence cardiaque chute après l'arrêt de l'exercice, généralement rapportée comme le nombre de battements dont elle baisse dans la première minute. Cette chute de la première minute est principalement pilotée par votre système nerveux parasympathique — le « frein » vagal — qui se réenclenche. Une chute plus rapide a tendance à aller de pair avec une meilleure forme cardiovasculaire ; une chute lente signifie que le corps reste emballé une fois le travail terminé.",
+      a: "C'est la vitesse à laquelle votre fréquence cardiaque chute après l'arrêt de l'exercice, généralement rapportée comme le nombre de battements dont elle baisse dans la première minute. Cette chute de la première minute est principalement pilotée par votre système nerveux parasympathique (le « frein » vagal) qui se réenclenche. Une chute plus rapide a tendance à aller de pair avec une meilleure forme cardiovasculaire ; une chute lente signifie que le corps reste emballé une fois le travail terminé.",
     },
     {
       q: "Qu'est-ce qu'un bon chiffre de récupération de la fréquence cardiaque ?",
@@ -482,13 +482,13 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "La récupération de la fréquence cardiaque n'est-elle pas la même chose que la réserve de fréquence cardiaque ?",
-      a: "Non — les deux se ressemblent juste au nom. La récupération de la fréquence cardiaque est la chute après l'effort décrite ici. La réserve de fréquence cardiaque est l'écart entre votre fréquence de repos et votre fréquence maximale, utilisée pour définir les zones d'entraînement. Elles mesurent des choses différentes.",
+      a: "Non, les deux se ressemblent juste au nom. La récupération de la fréquence cardiaque est la chute après l'effort décrite ici. La réserve de fréquence cardiaque est l'écart entre votre fréquence de repos et votre fréquence maximale, utilisée pour définir les zones d'entraînement. Elles mesurent des choses différentes.",
     },
   ],
   "wrist-temperature-at-night": [
     {
       q: "La valeur de température de mon objet connecté est-elle ma vraie température corporelle ?",
-      a: "Non. C'est une mesure de peau au poignet, rapportée comme un écart par rapport à votre propre référence sur plusieurs nuits plutôt qu'un degré absolu. La température cutanée périphérique est plus fraîche et fluctue davantage que la température centrale, façonnée par la circulation sanguine, la pièce et votre literie. Il n'existe pas de plage de référence clinique faisant autorité pour un écart au poignet — la bande « normale » qu'un appareil trace est définie par le fabricant et n'est qu'un repère relatif.",
+      a: "Non. C'est une mesure de peau au poignet, rapportée comme un écart par rapport à votre propre référence sur plusieurs nuits plutôt qu'un degré absolu. La température cutanée périphérique est plus fraîche et fluctue davantage que la température centrale, façonnée par la circulation sanguine, la pièce et votre literie. Il n'existe pas de plage de référence clinique faisant autorité pour un écart au poignet : la bande « normale » qu'un appareil trace est définie par le fabricant et n'est qu'un repère relatif.",
     },
     {
       q: "Pourquoi les appareils mesurent-ils la température pendant la nuit ?",
@@ -496,7 +496,7 @@ export const FAQ: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Une tendance de température au poignet peut-elle me dire que j'ai de la fièvre ?",
-      a: "Non. Elle ne peut pas confirmer une fièvre, qui se définit face à une température mesurée — 38,0 °C (100,4 °F) par voie orale ou plus — et exige un thermomètre. Un écart d'appareil qui paraît élevé est une raison de prendre une vraie mesure, pas un substitut à celle-ci. Elle ne peut pas non plus vous dire pourquoi une nuit a été chaude : une maladie, une chambre étouffante, l'alcool et un entraînement tardif se lisent presque de la même façon au poignet.",
+      a: "Non. Elle ne peut pas confirmer une fièvre, qui se définit face à une température mesurée : 38,0 °C (100,4 °F) par voie orale ou plus, et exige un thermomètre. Un écart d'appareil qui paraît élevé est une raison de prendre une vraie mesure, pas un substitut à celle-ci. Elle ne peut pas non plus vous dire pourquoi une nuit a été chaude : une maladie, une chambre étouffante, l'alcool et un entraînement tardif se lisent presque de la même façon au poignet.",
     },
     {
       q: "Que peut utilement montrer la tendance ?",

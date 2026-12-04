@@ -1,49 +1,117 @@
 @import "tailwindcss";
 
-/* ── Design Tokens ──────────────────────────────── */
+/* ── Design Tokens ──────────────────────────────────
+   The app's palette: ink on warm surfaces in light, the same ink on near-black
+   in dark. One ink is both the text and the accent, so a link is told apart by
+   its underline, never by a colour. Colour is kept for meaning: success,
+   warning, error. The values are the app's own (HealthLog src/app/globals.css),
+   and the scheme follows the visitor's system. */
 :root {
-  --void: #06070b;
-  --surface: #0a0b10;
-  --surface-raised: #0f1018;
-  --surface-glass: rgba(15, 16, 24, 0.6);
-  --border-subtle: rgba(98, 114, 164, 0.12);
-  --border-glass: rgba(189, 147, 249, 0.08);
+  color-scheme: light dark;
 
-  --text-primary: #f0eff4;
-  --text-secondary: #8b8d9e;
-  --text-tertiary: #8a8c9e;
+  --background: #f2f0eb;
+  --foreground: #42403c;
+  --card: #faf8f5;
+  --popover: #ffffff;
+  --muted: #e9e6e0;
+  /* 5.2:1 on the page, 5.5:1 on a card, 4.7:1 on the fill. */
+  --muted-foreground: #67645f;
+  --primary: #42403c;
+  --primary-foreground: #faf8f5;
+  --border: rgb(120 120 128 / 0.24);
+  --border-strong: #67645f;
+  --ring: #1f1d1a;
+  --success: #14720a;
+  --warning: #96460f;
+  --destructive: #b23e3b;
+  --frame-shadow: 0 24px 60px rgb(66 64 60 / 0.14);
 
-  --purple: #bd93f9;
-  --purple-dim: rgba(189, 147, 249, 0.15);
-  --purple-glow: rgba(189, 147, 249, 0.3);
-  --cyan: #8be9fd;
-  --cyan-dim: rgba(139, 233, 253, 0.1);
-  --pink: #ff79c6;
-  --pink-dim: rgba(255, 121, 198, 0.1);
-  --green: #50fa7b;
-  --green-dim: rgba(80, 250, 123, 0.1);
-  --orange: #ffb86c;
+  --radius: 0.625rem;
 
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Code is set in the system's mono, as in the app: no font to fetch. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* One family for text and headings, the app's: Inter, from ./fonts/inter.ts.
+   The fallback is Arial scaled with the metric overrides the app uses for
+   Inter, so text keeps its box while the font loads and nothing shifts when
+   it swaps in. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+:root {
+  --font-display: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101113;
+    --foreground: #f8f8f2;
+    --card: #1a1b1f;
+    --popover: #25262b;
+    --muted: #25262b;
+    /* 7.5:1 on a card, 6.7:1 on the fill. */
+    --muted-foreground: #acadb5;
+    --primary: #ebebf5;
+    --primary-foreground: #101113;
+    --border: rgb(120 120 128 / 0.32);
+    --border-strong: #9a9b9d;
+    --ring: #ebebf5;
+    --success: #50fa7b;
+    --warning: #ffb86c;
+    --destructive: #ff5555;
+    --frame-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* A block that stays dark in both schemes. The /learn illustrations are drawn
+   on black, so the article header that carries one is always this. */
+.on-dark {
+  color-scheme: dark;
+  --background: #101113;
+  --foreground: #f8f8f2;
+  --card: #1a1b1f;
+  --popover: #25262b;
+  --muted: #25262b;
+  --muted-foreground: #acadb5;
+  --primary: #ebebf5;
+  --primary-foreground: #101113;
+  --border: rgb(120 120 128 / 0.32);
+  --border-strong: #9a9b9d;
+  --ring: #ebebf5;
+  color: var(--foreground);
 }
 
 @theme inline {
-  --color-void: var(--void);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
-  --color-purple: var(--purple);
-  --color-cyan: var(--cyan);
-  --color-pink: var(--pink);
-  --color-green: var(--green);
-  --color-orange: var(--orange);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
+  /* The app's radius steps: a control is rounded-md (8 px), a card rounded-xl
+     (14 px). The larger steps are not used on the site. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* ── Skip Navigation ─────────────────────────────── */
@@ -54,19 +122,19 @@
   transform: translateX(-50%);
   z-index: 10000;
   padding: 0.75rem 1.5rem;
-  background: var(--purple);
-  color: var(--void);
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.875rem;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   text-decoration: none;
   outline: none;
 }
 
 .skip-to-content:focus {
   top: 0;
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -76,7 +144,7 @@ button:focus-visible,
 input:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -96,8 +164,8 @@ html {
 }
 
 body {
-  background: var(--void);
-  color: var(--text-primary);
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-body);
   overflow-x: clip;
 }
@@ -111,150 +179,27 @@ p, li, summary {
   text-wrap: pretty;
 }
 
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
 ::selection {
-  background: var(--purple-dim);
-  color: var(--purple);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
-/* ── Noise/Grain Texture Overlay ──────────────── */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
+/* ── Card ───────────────────────────────────────── */
+.surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.2s ease;
 }
 
-/* ── Aurora Background ──────────────────────────── */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(140px);
-  opacity: 0.35;
-  will-change: transform;
-}
-
-.aurora::before {
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
-  top: -20%;
-  left: 10%;
-  animation: aurora-drift-1 20s ease-in-out infinite;
-}
-
-.aurora::after {
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, var(--cyan) 0%, transparent 70%);
-  top: -10%;
-  right: 5%;
-  animation: aurora-drift-2 24s ease-in-out infinite;
-}
-
-.aurora-pink {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
-  filter: blur(140px);
-  opacity: 0.2;
-  top: 15%;
-  left: 35%;
-  animation: aurora-drift-3 28s ease-in-out infinite;
-  pointer-events: none;
-  will-change: transform;
-}
-
-@keyframes aurora-drift-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(80px, 40px) scale(1.12); }
-  50% { transform: translate(-40px, 60px) scale(0.95); }
-  75% { transform: translate(50px, -30px) scale(1.08); }
-}
-
-@keyframes aurora-drift-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-60px, 50px) scale(1.1); }
-  66% { transform: translate(40px, -40px) scale(0.9); }
-}
-
-@keyframes aurora-drift-3 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  30% { transform: translate(80px, -50px) scale(1.18); }
-  60% { transform: translate(-50px, 70px) scale(0.88); }
-}
-
-/* ── Grid Pattern Background ────────────────────── */
-.grid-pattern {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(189, 147, 249, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(189, 147, 249, 0.025) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
-  pointer-events: none;
-}
-
-/* ── Hero screenshot ───────────────────────────── */
-.hero-shot {
-  filter: drop-shadow(0 30px 80px rgba(189, 147, 249, 0.12));
-}
-
-/* ── Glass Card ─────────────────────────────────── */
-.glass-card {
-  background: var(--surface-glass);
-  backdrop-filter: blur(24px) saturate(1.2);
-  -webkit-backdrop-filter: blur(24px) saturate(1.2);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(189, 147, 249, 0.15);
-  background: rgba(15, 16, 24, 0.8);
-  transform: translateY(-4px);
-  box-shadow:
-    0 12px 40px rgba(189, 147, 249, 0.08),
-    0 0 0 1px rgba(189, 147, 249, 0.06);
-}
-
-/* ── Feature Card with top accent line ──────────── */
-.feature-card-accent {
-  position: relative;
-  overflow: hidden;
-}
-
-.feature-card-accent::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-color, var(--purple)), transparent);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.feature-card-accent:hover::before {
-  opacity: 0.6;
+/* Only a card that is itself a link answers the pointer. */
+a.surface-card:hover {
+  border-color: var(--border-strong);
 }
 
 /* ── Scroll Reveal ──────────────────────────────
@@ -285,239 +230,118 @@ p, li, summary {
   }
 }
 
-/* ── Tech Badge Scroll ──────────────────────────── */
-.tech-scroll {
-  display: flex;
-  gap: 1rem;
-  animation: scroll-x 35s linear infinite;
-  width: max-content;
-}
-
-.tech-scroll:hover {
-  animation-play-state: paused;
-}
-
-@keyframes scroll-x {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* ── CTA Button ─────────────────────────────────── */
-.cta-button {
-  position: relative;
+/* ── Actions ─────────────────────────────────────
+   One height everywhere a visitor taps: 44 px, the app's height under a
+   finger. The label is the app's button label, 14 px medium. */
+.cta-button,
+.cta-secondary {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
-  gap: 0.625rem;
-  padding: 1rem 2.25rem;
-  background: var(--purple);
-  color: var(--void);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  border-radius: 100px;
-  border: none;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
   text-decoration: none;
 }
 
-.cta-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  border-radius: inherit;
+/* Primary: filled ink, the label in the card colour. */
+.cta-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+  transition: opacity 0.2s ease;
 }
 
 .cta-button:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow:
-    0 8px 32px var(--purple-glow),
-    0 0 0 1px rgba(189, 147, 249, 0.15);
+  opacity: 0.88;
 }
 
-.cta-button:hover::before {
-  opacity: 1;
-}
-
-.cta-button span {
-  position: relative;
-  z-index: 1;
-}
-
-/* ── Secondary Button ──────────────────────────── */
+/* Secondary: outline. */
 .cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
   background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  border-radius: 100px;
-  border: 1px solid var(--border-subtle);
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .cta-secondary:hover {
-  color: var(--text-primary);
-  border-color: rgba(189, 147, 249, 0.25);
-  background: rgba(189, 147, 249, 0.05);
-  transform: translateY(-1px);
+  background: var(--muted);
+  border-color: var(--border-strong);
+}
+
+/* ── Link in running text ─────────────────────────
+   The text's own ink, told apart by the underline. One rule for a link in a
+   paragraph, at the foot of a card and in the article body. */
+.text-link,
+.prose-learn a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.text-link:hover,
+.prose-learn a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* ── Feature Icon Container ─────────────────────── */
 .feature-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s ease;
+  background: var(--muted);
+  color: var(--foreground);
 }
 
-.glass-card:hover .feature-icon {
-  transform: scale(1.08);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-}
-
-/* ── Section Divider ────────────────────────────── */
-.section-glow {
-  position: relative;
-}
-
-.section-glow::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 240px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--purple), transparent);
-  opacity: 0.25;
-}
-
-/* ── Privacy Shield Icon ────────────────────────── */
-.shield-glow {
-  filter: drop-shadow(0 0 20px rgba(80, 250, 123, 0.3));
-}
-
-/* ── Section Label ─────────────────────────────── */
+/* ── Section label ───────────────────────────────
+   The app's group heading: 12 px medium, upper case, the meta ink. */
 .section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 1rem;
-  border-radius: 100px;
-  font-size: 0.7rem;
-  font-family: var(--font-mono);
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
-  border: 1px solid;
+  color: var(--muted-foreground);
 }
 
-/* ── Privacy Grid Glow ─────────────────────────── */
-.privacy-section {
-  position: relative;
-}
-
-.privacy-section::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(80, 250, 123, 0.06) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(60px);
-}
-
-/* ── Quick Start Terminal ───────────────────────── */
-.terminal-window {
-  position: relative;
-  overflow: hidden;
-}
-
-.terminal-window::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
-  background: linear-gradient(to top, var(--surface-raised), transparent);
-  pointer-events: none;
-  opacity: 0;
-}
-
-/* ── Demo Credentials Card ─────────────────────── */
-.demo-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.demo-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--pink), var(--purple), transparent);
-  opacity: 0.6;
-}
-
-.demo-card:hover {
-  border-color: rgba(255, 121, 198, 0.2);
-  box-shadow:
-    0 12px 40px rgba(255, 121, 198, 0.06),
-    0 0 0 1px rgba(255, 121, 198, 0.04);
-}
-
-/* ── Generate Button ──────────────────────────── */
-.generate-button {
+/* A topic in a row of topics. */
+.chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1.75rem;
-  background: rgba(255, 121, 198, 0.06);
-  border: 1px solid rgba(255, 121, 198, 0.12);
-  border-radius: 14px;
-  color: var(--pink);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  width: 100%;
-  justify-content: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted-foreground);
 }
 
-.generate-button:hover {
-  background: rgba(255, 121, 198, 0.1);
-  border-color: rgba(255, 121, 198, 0.25);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 121, 198, 0.08);
+a.chip {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.generate-button:active {
-  transform: translateY(0) scale(0.98);
+a.chip:hover {
+  color: var(--foreground);
+  border-color: var(--border-strong);
 }
 
 /* ── Demo dialog (native <dialog>) ────────────── */
@@ -547,27 +371,7 @@ p, li, summary {
 /* ── Credential Fields ────────────────────────── */
 .credential-field {
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
-}
-
-.credential-field:hover {
-  background: rgba(189, 147, 249, 0.04);
-  border-color: rgba(189, 147, 249, 0.12);
-}
-
-.credential-field:active {
-  transform: scale(0.98);
-}
-
-/* ── Credential Reveal Animation ──────────────── */
-.credential-enter {
-  animation: credential-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes credential-slide-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Terminal Copyable ────────────────────────── */
@@ -575,149 +379,91 @@ p, li, summary {
   cursor: pointer;
 }
 
-.terminal-copyable:hover {
-  border-color: rgba(189, 147, 249, 0.15);
-}
-
-/* ── Comparison Table ──────────────────────────── */
-.comparison-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.comparison-table th,
-.comparison-table td {
-  padding: 0.875rem 1rem;
-  text-align: center;
-  font-size: 0.8rem;
-  border-bottom: 1px solid var(--border-subtle);
-  white-space: nowrap;
-}
-
-.comparison-table th {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  position: sticky;
-  top: 0;
-  background: var(--surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.comparison-table th:first-child,
-.comparison-table td:first-child {
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
-}
-
-.comparison-table thead th:first-child {
-  color: var(--text-tertiary);
-}
-
-/* HealthLog column highlight */
-.comparison-table th:nth-child(2),
-.comparison-table td:nth-child(2) {
-  background: rgba(189, 147, 249, 0.04);
-}
-
-.comparison-table th:nth-child(2) {
-  color: var(--purple);
-}
-
-.comparison-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.comparison-table tbody tr {
-  transition: background 0.2s ease;
-}
-
-.comparison-table tbody tr:hover {
-  background: rgba(189, 147, 249, 0.02);
-}
-
-/* Mobile comparison cards */
-.comparison-cards {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .comparison-scroll {
-    display: none;
-  }
-  .comparison-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-}
-
-/* ── Gradient Rotation Keyframes ────────────────── */
-@keyframes gradient-rotate {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
 /* ── App Showcase ───────────────────────────────── */
 .showcase-frame {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 1px;
-  /* Subtle neutral frame, no glow — just depth. */
-  background: rgba(98, 114, 164, 0.16);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  background: var(--border);
+  box-shadow: var(--frame-shadow);
 }
 
 .showcase-frame-inner {
-  background: var(--surface);
-  border-radius: 18.5px;
+  background: var(--card);
+  border-radius: calc(var(--radius-xl) - 1px);
   overflow: hidden;
 }
 
-/* ── Phone frame (iOS showcase) ─────────────────── */
-.phone-frame {
-  border-radius: 1.75rem;
-  padding: 4px;
-  background: linear-gradient(
-    160deg,
-    rgba(189, 147, 249, 0.35),
-    rgba(139, 233, 253, 0.2),
-    rgba(98, 114, 164, 0.18)
-  );
-  border: 1px solid rgba(98, 114, 164, 0.18);
-  box-shadow:
-    0 0 50px rgba(139, 233, 253, 0.08),
-    0 24px 50px rgba(0, 0, 0, 0.4);
+/* ── Intro film: the still and its play button over the player ──
+   The film is paper and ink in both themes, so the button keeps that ink
+   in dark mode too. It sits in the gap between the end card's demo line
+   and its last line. */
+.intro-cover {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
 }
 
-.phone-frame > * {
-  border-radius: 1.5rem;
+.intro-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
+.intro-play {
+  position: absolute;
+  left: 50%;
+  top: 73.5%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.125rem 0 0.875rem;
+  border-radius: 999px;
+  background: #2b2926;
+  color: #faf8f5;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
 
-/* ── Phone body around a 390 px capture ────────── */
+.intro-play:hover {
+  background: #42403c;
+}
+
+@media (max-width: 479px) {
+  .intro-play {
+    height: 2.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ── Phone body around a 390 px capture ──────────
+   The status bar and the home indicator take the page colour of the capture
+   inside, which follows the visitor's scheme like the capture does. */
 .phone-device {
-  --phone-bg: #282a36;
-  --phone-fg: #f8f8f2;
+  --phone-bg: #f2f0eb;
+  --phone-fg: #42403c;
   position: relative;
   border-radius: 2.9rem;
   padding: 0.55rem;
-  background: linear-gradient(155deg, #3a3c4e 0%, #17181f 45%, #2a2b38 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 0 1px rgba(0, 0, 0, 0.6),
-    0 30px 60px -20px rgba(0, 0, 0, 0.7),
-    0 0 60px rgba(189, 147, 249, 0.08);
+  background: #2e2b27;
+  box-shadow: var(--frame-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  .phone-device {
+    --phone-bg: #101113;
+    --phone-fg: #f8f8f2;
+    background: #25262b;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      var(--frame-shadow);
+  }
 }
 .phone-screen {
   overflow: hidden;
@@ -741,9 +487,8 @@ p, li, summary {
 }
 .phone-time {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 .phone-island {
   position: absolute;
@@ -788,143 +533,35 @@ p, li, summary {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
-  .aurora::before,
-  .aurora::after,
-  .aurora-pink {
-    animation: none;
-  }
-
-  .tech-scroll {
-    animation: none;
-  }
-
-  .glass-card:hover {
-    transform: none;
-  }
-
-  .cta-button:hover {
-    transform: none;
-  }
-
-  .cta-secondary:hover {
-    transform: none;
-  }
-
-  .generate-button:hover {
-    transform: none;
-  }
-
-  .generate-button:active {
-    transform: none;
-  }
-
-  .credential-field:active {
-    transform: none;
-  }
-
-  .glass-card:hover .feature-icon {
-    transform: none;
-  }
-
 }
-/* ── Responsive ─────────────────────────────────── */
-@media (max-width: 768px) {
-  .aurora::before {
-    width: 300px;
-    height: 300px;
-    filter: blur(80px);
-  }
-  .aurora::after {
-    width: 240px;
-    height: 240px;
-    filter: blur(80px);
-  }
-  .aurora-pink {
-    width: 200px;
-    height: 200px;
-    filter: blur(80px);
-  }
-  .showcase-frame {
-    border-radius: 14px;
-  }
-  .showcase-frame-inner {
-    border-radius: 12.5px;
-  }
-  .glass-card {
-    border-radius: 16px;
-  }
-  .glass-card:hover {
-    transform: none;
-  }
-  .cta-button {
-    padding: 0.875rem 1.75rem;
-    font-size: 0.875rem;
-  }
-  .cta-secondary {
-    padding: 0.875rem 1.5rem;
-    font-size: 0.875rem;
-  }
-  .feature-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-  }
-  .section-glow::before {
-    width: 160px;
-  }
-  .privacy-section::after {
-    width: 350px;
-    height: 350px;
-  }
-}
-
-@media (max-width: 480px) {
-  .aurora::before {
-    width: 200px;
-    height: 200px;
-    filter: blur(60px);
-  }
-  .aurora::after {
-    width: 160px;
-    height: 160px;
-    filter: blur(60px);
-  }
-  .aurora-pink {
-    width: 140px;
-    height: 140px;
-    filter: blur(60px);
-  }
-}
-
 /* ── /learn — magazine prose ────────────────────── */
 .prose-learn {
-  color: var(--text-secondary);
+  color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 1.09rem;
-  line-height: 1.78;
+  font-size: 1.125rem;
+  line-height: 1.75;
   max-width: 100%;
 }
 .prose-learn > * + * {
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
 }
 .prose-learn h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   line-height: 1.25;
-  color: var(--text-primary);
-  margin-top: 3rem;
-  letter-spacing: -0.01em;
+  color: var(--foreground);
+  margin-top: 2.5rem;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 .prose-learn h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  margin-top: 2rem;
+  font-size: 1.125rem;
+  color: var(--foreground);
+  margin-top: 2.5rem;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
@@ -933,38 +570,19 @@ p, li, summary {
   color: inherit;
   text-decoration: none;
 }
-.prose-learn p {
-  color: var(--text-secondary);
-}
 .prose-learn strong {
-  color: var(--text-primary);
+  color: var(--foreground);
   font-weight: 600;
 }
-/* Body links: coloured, no underline (underlines in running text distract). */
-.prose-learn a {
-  color: var(--cyan);
+/* Footnote reference markers in the text: the raised number is the cue. */
+.prose-learn sup a {
   text-decoration: none;
   border-bottom: none;
-  transition: color 0.15s ease;
-}
-.prose-learn a:hover {
-  color: #b6f3ff;
-}
-/* Footnote reference markers in the text: no underline, just the coloured number. */
-.prose-learn sup a {
-  border-bottom: none;
   font-weight: 600;
-}
-/* But inside the Sources list, the link to each source IS underlined. */
-.prose-learn .footnotes a {
-  border-bottom: 1px solid rgba(139, 233, 253, 0.3);
-}
-.prose-learn .footnotes a:hover {
-  border-bottom-color: var(--cyan);
 }
 .prose-learn ul,
 .prose-learn ol {
-  padding-left: 1.4rem;
+  padding-left: 1.5rem;
 }
 .prose-learn ul {
   list-style: disc;
@@ -976,65 +594,66 @@ p, li, summary {
   margin-top: 0.5rem;
 }
 .prose-learn li::marker {
-  color: var(--text-tertiary);
+  color: var(--muted-foreground);
 }
 .prose-learn blockquote {
-  border-left: 2px solid var(--purple);
-  padding-left: 1.25rem;
-  color: var(--text-primary);
+  border-left: 2px solid var(--border-strong);
+  padding-left: 1rem;
+  color: var(--foreground);
   font-style: italic;
 }
 .prose-learn hr {
   border: none;
-  border-top: 1px solid var(--border-subtle);
-  margin: 3rem 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
 }
 .prose-learn table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 .prose-learn th,
 .prose-learn td {
   text-align: left;
-  padding: 0.6rem 0.85rem;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 .prose-learn th {
-  color: var(--text-primary);
+  color: var(--foreground);
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8rem;
+  font-weight: 500;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.025em;
 }
 .prose-learn code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: var(--surface-raised);
-  border: 1px solid var(--border-subtle);
-  border-radius: 5px;
-  padding: 0.12em 0.4em;
-  color: var(--cyan);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.125em 0.375em;
+  color: var(--foreground);
 }
 
 /* Footnotes (remark-gfm renders <section data-footnotes>) */
 .prose-learn .footnotes {
-  margin-top: 3.5rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.9rem;
-  color: var(--text-tertiary);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
 }
 .prose-learn .footnotes h2 {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
+  letter-spacing: 0.025em;
+  color: var(--muted-foreground);
   margin-top: 0;
 }
 .prose-learn .footnotes li {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
 }
 .prose-learn sup a {
   border-bottom: none;
@@ -1043,22 +662,21 @@ p, li, summary {
 
 /* Callout box */
 .learn-aside {
-  border-radius: 14px;
-  padding: 1.1rem 1.35rem;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-glass);
-  font-size: 0.97rem;
+  border-radius: var(--radius-xl);
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1rem;
 }
 .learn-aside > * + * {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 .learn-aside--caution {
-  border-color: rgba(255, 184, 108, 0.28);
-  background: rgba(255, 184, 108, 0.06);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  background: color-mix(in srgb, var(--warning) 8%, var(--card));
 }
 .learn-aside--note {
-  border-color: var(--border-glass);
-  background: var(--purple-dim);
+  background: var(--muted);
 }
 
 /* ── /learn language switcher (native <details> disclosure) ───────── */
@@ -1071,14 +689,14 @@ p, li, summary {
 .lang-switcher__menu {
   position: absolute;
   right: 0;
-  top: calc(100% + 0.4rem);
+  top: calc(100% + 0.5rem);
   z-index: 30;
-  min-width: 9.5rem;
-  padding: 0.35rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-raised);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  min-width: 10rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--popover);
+  box-shadow: var(--frame-shadow);
   list-style: none;
   margin: 0;
 }
@@ -1087,52 +705,31 @@ p, li, summary {
 }
 .lang-switcher__menu a {
   display: block;
-  padding: 0.5rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
   text-decoration: none;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 .lang-switcher__menu a:hover {
-  background: rgba(189, 147, 249, 0.08);
+  background: var(--muted);
 }
 
 .learn-aside__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  margin: 0 0 0.4rem;
-}
-
-/* ── /learn — softer aurora (calmer near the top), wider reading ─── */
-.learn-shell .aurora::before {
-  opacity: 0.16;
-  width: 620px;
-  height: 620px;
-  top: 6%;
-  left: -8%;
-}
-.learn-shell .aurora::after {
-  opacity: 0.14;
-  width: 520px;
-  height: 520px;
-  top: 34%;
-  right: -8%;
-}
-.learn-shell .aurora-pink {
-  opacity: 0.10;
-  top: 52%;
-  left: 30%;
+  font-size: 1rem;
+  color: var(--foreground);
+  margin: 0 0 0.5rem;
 }
 
 /* In-body article illustration (markdown image inside the prose). */
 .prose-learn img {
   width: 100%;
   height: auto;
-  border-radius: 16px;
-  border: 1px solid var(--border-subtle);
-  margin-top: 2.25rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
   margin-bottom: 0.5rem;
 }
 
@@ -1150,39 +747,38 @@ p, li, summary {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #000;
 }
 
-/* ── /learn — lighter reading text (less harsh on bright screens) ─── */
-.learn-shell {
-  --text-secondary: #b8bac9;
-  --text-tertiary: #8a8c9e;
+/* ── /learn article header ───────────────────────
+   Carries the illustration, so in light it is a dark panel (see .on-dark);
+   in dark the page is already that colour and the panel dissolves into it. */
+@media (prefers-color-scheme: light) {
+  .learn-head {
+    background: var(--background);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+  }
+  /* Away from that header an illustration would be a black box on a warm
+     page: the hub cards and the article body go without one in light. */
+  .learn-card-thumb,
+  .prose-learn img {
+    display: none;
+  }
 }
-.prose-learn {
-  color: #c2c4d2;
-}
-.prose-learn p,
-.prose-learn li {
-  color: #c2c4d2;
-}
-
-/* Gradient headline (echoes the home page's gradient text). */
-.learn-gradient-text {
-  background: linear-gradient(100deg, #d8c7ff 0%, var(--purple) 38%, var(--cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  padding-bottom: 0.08em;
+@media (prefers-color-scheme: light) and (max-width: 640px) {
+  .learn-head {
+    padding: 1rem;
+  }
 }
 
 /* Collapsible footnotes (progressively enhanced into <details>). */
 .learn-footnotes {
-  margin-top: 3.25rem;
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
 }
 .learn-footnotes > summary {
   list-style: none;
@@ -1190,17 +786,16 @@ p, li, summary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--muted-foreground);
 }
 .learn-footnotes > summary::-webkit-details-marker { display: none; }
 .learn-footnotes > summary::before {
   content: "▸";
-  color: var(--text-tertiary);
+  color: var(--muted-foreground);
   transition: transform 0.15s ease;
 }
 .learn-footnotes[open] > summary::before { content: "▾"; }
@@ -1219,7 +814,7 @@ p, li, summary {
 .learn-shell summary:focus-visible,
 .learn-shell input:focus-visible,
 .learn-shell [tabindex]:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -1246,17 +841,17 @@ p, li, summary {
 
 /* ── /learn — table of contents ──────────────────── */
 .learn-toc {
-  margin-top: 2rem;
-  border-left: 2px solid var(--border-subtle);
-  padding: 0.25rem 0 0.25rem 1.1rem;
+  margin-top: 2.5rem;
+  border-left: 2px solid var(--border);
+  padding: 0.25rem 0 0.25rem 1rem;
 }
 .learn-toc__title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin: 0 0 0.6rem;
+  color: var(--muted-foreground);
+  margin: 0 0 0.5rem;
 }
 .learn-toc ol {
   list-style: none;
@@ -1264,24 +859,29 @@ p, li, summary {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.25rem;
 }
 .learn-toc a {
-  color: var(--text-secondary);
+  color: var(--muted-foreground);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   transition: color 0.12s ease;
 }
 .learn-toc a:hover {
-  color: var(--cyan);
+  color: var(--foreground);
 }
 
-/* ── /learn — FAQ accordion ──────────────────────── */
-.learn-faq {
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--surface-glass);
-  padding: 0 1.1rem;
+/* ── FAQ ─────────────────────────────────────────
+   One card, one row per question, a hairline between rows from edge to edge.
+   A row is the app's row: 56 px, the question in the label weight. */
+.faq-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  overflow: hidden;
+}
+.learn-faq + .learn-faq {
+  border-top: 1px solid var(--border);
 }
 .learn-faq > summary {
   list-style: none;
@@ -1290,70 +890,80 @@ p, li, summary {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--text-primary);
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--foreground);
 }
 .learn-faq > summary::-webkit-details-marker { display: none; }
 .learn-faq > summary::after {
   content: "+";
-  color: var(--text-tertiary);
-  font-size: 1.2rem;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
   line-height: 1;
 }
-.learn-faq[open] > summary::after { content: "–"; }
+.learn-faq[open] > summary::after { content: "\2212"; }
 .learn-faq > p {
   margin: 0;
-  padding: 0 0 1rem;
-  color: #c2c4d2;
-  font-size: 0.97rem;
-  line-height: 1.7;
+  padding: 0 1rem 1rem;
+  max-width: 44rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+@media (min-width: 768px) {
+  .learn-faq > summary {
+    padding: 0.5rem 1.5rem;
+  }
+  .learn-faq > p {
+    padding: 0 1.5rem 1rem;
+  }
 }
 
 /* ── /learn ToC — sticky rail (desktop) + inline (mobile) ────────── */
 .learn-toc a.is-active {
+  color: var(--foreground);
   font-weight: 600;
 }
 .learn-toc a {
   display: block;
-  padding: 0.12rem 0;
+  padding: 0.125rem 0;
   border-left: 2px solid transparent;
-  margin-left: -1.1rem;
-  padding-left: 1.1rem;
+  margin-left: -1rem;
+  padding-left: 1rem;
 }
 .learn-toc a.is-active {
   border-left-color: currentColor;
 }
 /* Inline (mobile) collapsible variant; hidden on desktop where the rail shows. */
 .learn-toc--inline {
-  margin-top: 2rem;
-  border: 1px solid var(--border-subtle);
-  border-left: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-xl);
   padding: 0 1rem;
-  background: var(--surface-glass);
+  background: var(--card);
 }
 .learn-toc--inline > summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.85rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  padding: 1rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--muted-foreground);
 }
 .learn-toc--inline > summary::-webkit-details-marker { display: none; }
-.learn-toc--inline ol { padding-bottom: 0.85rem; }
+.learn-toc--inline ol { padding-bottom: 1rem; }
 @media (min-width: 1024px) {
   .learn-toc--inline { display: none; }
 }
 
 /* ── Forced colors (Windows High Contrast) ───────── */
 @media (forced-colors: active) {
-  .glass-card,
+  .surface-card,
   .cta-secondary,
   .section-label {
     border: 1px solid CanvasText;
@@ -1363,15 +973,14 @@ p, li, summary {
 /* ── Print stylesheet (long-form /learn articles) ── */
 @media print {
   /* Hide decorative layers. */
-  .noise-overlay,
-  .aurora,
-  .aurora-pink,
-  .grid-pattern,
   canvas {
     display: none !important;
   }
-  .section-glow::before {
-    display: none !important;
+  .learn-head {
+    --foreground: #000;
+    --muted-foreground: #333;
+    background: none !important;
+    padding: 0 !important;
   }
 
   /* Legible black-on-white. */

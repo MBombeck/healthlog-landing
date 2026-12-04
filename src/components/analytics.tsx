@@ -182,8 +182,7 @@ const TEXT = {
 } as const;
 
 // Both choices share one style on purpose: neither is visually preferred.
-const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-[rgba(189,147,249,0.35)] bg-purple/10 px-5 text-sm font-semibold text-text-primary transition-colors hover:bg-purple/20 sm:min-w-32";
+const BUTTON = "cta-secondary sm:min-w-32";
 
 export function Analytics() {
   const state = useSyncExternalStore(
@@ -289,27 +288,27 @@ export function Analytics() {
         onKeyDown={(e) => {
           if (e.key === "Escape") close();
         }}
-        className="bg-surface-raised/95 pointer-events-auto mx-auto max-w-3xl rounded-2xl border border-[rgba(98,114,164,0.2)] p-4 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md focus:outline-none sm:p-5"
+        className="bg-popover/95 pointer-events-auto mx-auto max-w-3xl rounded-xl border border-border p-4 shadow-(--frame-shadow) backdrop-blur-md focus:outline-none sm:p-6"
       >
         <h2
           id={titleId}
-          className="font-display text-text-primary text-sm font-semibold tracking-tight"
+          className="font-display text-foreground text-sm font-semibold tracking-tight"
         >
           {t.title}
         </h2>
         <p
           id={bodyId}
-          className="text-text-secondary mt-1.5 text-sm leading-relaxed"
+          className="text-muted-foreground mt-1.5 text-sm leading-relaxed"
         >
           {t.body}{" "}
           <Link
             href={t.privacyHref}
-            className="text-purple hover:text-cyan underline underline-offset-2"
+            className="text-link"
           >
             {t.privacy}
           </Link>
         </p>
-        <p className="text-text-tertiary mt-2 text-xs" aria-live="polite">
+        <p className="text-muted-foreground mt-2 text-xs" aria-live="polite">
           {t.current(state)}
         </p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:justify-end">

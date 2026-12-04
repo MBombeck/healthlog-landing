@@ -1,76 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-
 import { useCopy } from "@/components/useCopy";
-
-/* ── Scramble Decode Hook ─────────────────────────── */
-
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
-
-function useScrambleDecode() {
-  const intervalsRef = useRef<Set<ReturnType<typeof setInterval>>>(new Set());
-
-  const decode = useCallback((target: string, setter: (v: string) => void, durationMs = 800) => {
-    // The scramble is pure decoration: skip it for reduced motion.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setter(target);
-      return;
-    }
-    const len = target.length;
-    const iterationsPerChar = 10;
-    const totalSteps = len * iterationsPerChar;
-    let step = 0;
-
-    const id = setInterval(() => {
-      const revealed = Math.floor(step / iterationsPerChar);
-      let result = "";
-      for (let i = 0; i < len; i++) {
-        if (i < revealed) result += target[i];
-        else result += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-      }
-      setter(result);
-      step++;
-      if (step >= totalSteps) {
-        clearInterval(id);
-        intervalsRef.current.delete(id);
-        setter(target);
-      }
-    }, durationMs / totalSteps);
-    intervalsRef.current.add(id);
-  }, []);
-
-  useEffect(() => {
-    return () => { intervalsRef.current.forEach((id) => clearInterval(id)); };
-  }, []);
-
-  return decode;
-}
-
-/* ── Icons ────────────────────────────────────────── */
 
 function CopyCheckIcon() {
   return (
     <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true">
-      <path d="M3 8.5L6.5 12L13 4" stroke="#50fa7b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function ClipboardIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true">
       <rect x="5" y="2" width="6" height="2" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
       <rect x="3" y="4" width="10" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-function KeyIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4" aria-hidden="true">
-      <circle cx="10.5" cy="5.5" r="3.5" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M8 8l-5.5 5.5M4.5 11.5l2 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -84,106 +28,55 @@ function PlayIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" aria-hidden="true">
-      <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+/* What a visitor types into the demo, and into the iPhone app. */
+const FIELDS = [
+  { id: "server", label: "Server", value: "demo.healthlog.dev" },
+  { id: "user", label: "User", value: "demo" },
+  { id: "password", label: "Password", value: "demo123demo123" },
+] as const;
 
-/* ── Demo Credentials Component ───────────────────── */
-
+/**
+ * The demo card: the three values of the sign-in as rows, each copied by a
+ * click, and the demo itself at the foot.
+ */
 export function DemoCredentials() {
-  const [credentialsRevealed, setCredentialsRevealed] = useState(false);
-  const [displayUser, setDisplayUser] = useState("");
-  const [displayPassword, setDisplayPassword] = useState("");
-  const { copied: copiedField, failed: failedField, message, copy: copyToClipboard } = useCopy();
-  const scrambleDecode = useScrambleDecode();
-  const generateTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (generateTimeoutRef.current) clearTimeout(generateTimeoutRef.current);
-    };
-  }, []);
-
-  const handleGenerate = useCallback(() => {
-    if (credentialsRevealed) return;
-    setCredentialsRevealed(true);
-    scrambleDecode("demo", setDisplayUser, 250);
-    generateTimeoutRef.current = setTimeout(() => {
-      scrambleDecode("demo123demo123", setDisplayPassword, 900);
-    }, 300);
-  }, [scrambleDecode, credentialsRevealed]);
+  const { copied, failed, message, copy } = useCopy();
 
   return (
-    <div className="reveal demo-card glass-card max-w-md mx-auto p-8 mb-10">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-pink/10 flex items-center justify-center">
-          <KeyIcon />
-        </div>
-        <div className="text-left">
-          <p className="text-xs text-text-tertiary font-mono tracking-wider uppercase">Demo credentials</p>
-        </div>
-      </div>
+    <div className="reveal surface-card flex flex-col p-4 md:p-6">
+      <h3 className="font-display text-foreground flex min-h-10 items-center text-lg font-semibold">
+        Live demo
+      </h3>
+      <p className="text-muted-foreground mt-2 mb-4 text-sm">
+        Made-up data, read-only. Works in the iPhone app too.
+      </p>
 
-      <div className="mb-8">
-        {!credentialsRevealed ? (
+      <div className="mb-4 divide-y divide-border border-y border-border">
+        {FIELDS.map((f) => (
           <button
-            onClick={handleGenerate}
-            className="generate-button group"
+            key={f.id}
+            type="button"
+            className="credential-field flex min-h-14 w-full items-center justify-between gap-4 py-2 text-left"
+            onClick={() => copy(f.value, f.id)}
+            aria-label={`Copy ${f.label.toLowerCase()}: ${f.value}`}
           >
-            <KeyIcon />
-            <span>Reveal credentials</span>
-            <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4 transition-transform group-hover:rotate-90" aria-hidden="true">
-              <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <span className="text-foreground text-sm font-medium">{f.label}</span>
+            {failed === f.id ? (
+              <span className="text-destructive text-sm">Copy failed</span>
+            ) : copied === f.id ? (
+              <span className="text-success flex items-center gap-2 text-sm">
+                <CopyCheckIcon /> Copied
+              </span>
+            ) : (
+              <span className="text-foreground flex items-center gap-2 font-mono text-sm">
+                {f.value}
+                <span className="text-muted-foreground">
+                  <ClipboardIcon />
+                </span>
+              </span>
+            )}
           </button>
-        ) : (
-          <div className="space-y-3 credential-enter">
-            <button
-              type="button"
-              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-[rgba(15,16,24,0.8)] border border-[rgba(98,114,164,0.08)]"
-              onClick={() => copyToClipboard("demo", "user")}
-              aria-label="Copy username: demo"
-            >
-              <span className="text-xs text-text-tertiary font-mono tracking-wider uppercase">User</span>
-              {failedField === "user" ? (
-                <span className="text-sm font-mono text-pink font-semibold">Copy failed</span>
-              ) : copiedField === "user" ? (
-                <span className="text-sm font-mono text-green font-semibold flex items-center gap-1.5">
-                  <CopyCheckIcon /> Copied
-                </span>
-              ) : (
-                <span className="text-sm font-mono text-purple font-semibold tracking-wide tabular-nums flex items-center gap-2">
-                  {displayUser}
-                  <ClipboardIcon />
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              className="credential-field flex w-full items-center justify-between px-4 py-3 rounded-xl bg-[rgba(15,16,24,0.8)] border border-[rgba(98,114,164,0.08)]"
-              onClick={() => copyToClipboard("demo123demo123", "password")}
-              aria-label="Copy password"
-            >
-              <span className="text-xs text-text-tertiary font-mono tracking-wider uppercase">Password</span>
-              {failedField === "password" ? (
-                <span className="text-sm font-mono text-pink font-semibold">Copy failed</span>
-              ) : copiedField === "password" ? (
-                <span className="text-sm font-mono text-green font-semibold flex items-center gap-1.5">
-                  <CopyCheckIcon /> Copied
-                </span>
-              ) : (
-                <span className="text-sm font-mono text-purple font-semibold tracking-wide tabular-nums flex items-center gap-2">
-                  {displayPassword}
-                  <ClipboardIcon />
-                </span>
-              )}
-            </button>
-          </div>
-        )}
+        ))}
       </div>
 
       <p role="status" className="sr-only">
@@ -192,13 +85,12 @@ export function DemoCredentials() {
 
       <a
         href="https://demo.healthlog.dev"
-        className="cta-button group w-full justify-center"
+        className="cta-button mt-auto w-full"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <PlayIcon className="w-5 h-5 relative z-10" />
-        <span>Try the live demo</span>
-        <ArrowIcon />
+        <PlayIcon className="h-4 w-4" />
+        <span>Open the demo</span>
       </a>
     </div>
   );

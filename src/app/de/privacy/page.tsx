@@ -19,6 +19,7 @@ import {
   type SubProcessorLabels,
 } from "@/components/privacy/privacy-layout";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { OG_IMAGE, pageJsonLd } from "@/content/site";
 
 /**
  * Deutsche Fassung der Datenschutzerklaerung (/de/privacy).
@@ -48,13 +49,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "HealthLog",
     locale: "de_DE",
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-image-source-available.png"],
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -93,6 +94,14 @@ const TOC = [
 export default function DatenschutzSeite() {
   return (
     <PrivacyShell
+      skipLabel="Zum Inhalt springen"
+      jsonLd={pageJsonLd({
+        path: PRIVACY_PATH_DE,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumb: "Datenschutzerklärung",
+        lang: "de",
+      })}
       supportLabel="Support"
       switchHref={PRIVACY_PATH_EN}
       switchLabel="English"
@@ -110,7 +119,7 @@ export default function DatenschutzSeite() {
             href="https://github.com/MBombeck/HealthLog/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-text-primary underline-offset-2 hover:underline"
+            className="text-link"
           >
             PolyForm Noncommercial 1.0.0
           </a>
@@ -147,7 +156,7 @@ export default function DatenschutzSeite() {
           Abschnitte 2 und 4 bis 11 beschreiben, was die Software mit
           personenbezogenen Daten tut, in der Webanwendung ab Fassung{" "}
           {POLICY_VERSION} und in der zugehörigen iOS-Anwendung{" "}
-          <em className="text-text-primary not-italic">HealthLog for iOS</em>{" "}
+          <em className="text-foreground not-italic">HealthLog for iOS</em>{" "}
           (Bundle-Kennung <Code>dev.healthlog.app</Code>) ab Version 0.3, damit
           Nutzerinnen und Nutzer sehen, was eine Instanz tut, und Betreiber eine
           Grundlage für ihre eigene Datenschutzerklärung haben. Fragen zu Daten
@@ -237,7 +246,7 @@ export default function DatenschutzSeite() {
           im{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-link"
           >
             Impressum
           </Link>
@@ -290,7 +299,7 @@ export default function DatenschutzSeite() {
           Analyseserver weiter, wie jede andere Anfrage über Cloudflare. Kein
           Analyseanbieter erhält die Daten. Die Ereignisse sind:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             ein Seitenaufruf, auch ein Seitenwechsel ohne Neuladen, mit der
             Seitenadresse ohne URL-Parameter außer den Kampagnenkennungen{" "}
@@ -326,7 +335,7 @@ export default function DatenschutzSeite() {
           Auf Ihrem Gerät wird dafür nichts gespeichert, deshalb wird keine
           Einwilligung nach § 25 Abs. 1 TDDDG abgefragt. Sie können jederzeit
           widersprechen (Art. 21 DSGVO): Öffnen Sie die{" "}
-          <AnalyticsSettingsButton className="text-purple hover:text-cyan cursor-pointer underline underline-offset-2">
+          <AnalyticsSettingsButton className="text-link cursor-pointer">
             Analyse-Einstellungen
           </AnalyticsSettingsButton>{" "}
           (auch am Ende jeder Seite) und wählen Sie „Nicht mitzählen“. Dieser
@@ -373,7 +382,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.1 Konto und Anmeldung</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>E-Mail-Adresse und gewählter Benutzername.</li>
           <li>
             Passwort-Hash (Argon2id; das Klartextpasswort wird nie gespeichert
@@ -450,7 +459,7 @@ export default function DatenschutzSeite() {
           Die Berechtigungsansicht bei der Einrichtung fragt Lesezugriff auf
           diese Typen an:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Herz und Vitalwerte: Herzfrequenz, Ruhepuls, durchschnittliche
             Herzfrequenz beim Gehen, Herzfrequenzerholung nach einer Minute,
@@ -501,7 +510,7 @@ export default function DatenschutzSeite() {
           Weitere Typen fragt die App erst an, wenn Sie die zugehörige Funktion
           einschalten, jeweils in einer eigenen Berechtigungsanfrage:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Trainingsrouten: die GPS-Strecke eines Trainings, wenn Sie das
             Senden von Routen einschalten.
@@ -594,7 +603,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.5 Medikamente</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Laufende Verordnungen: Wirkstoff- oder Präparatname, Stärke,
             Darreichungsweg, Einnahmeplan, Kennzeichnung der Behandlungsklasse.
@@ -618,7 +627,7 @@ export default function DatenschutzSeite() {
           drei Wegen erreicht.
         </p>
         <p>
-          <span className="text-text-primary font-medium">
+          <span className="text-foreground font-medium">
             Über den HealthLog-Server.
           </span>
           Sie wählen einen auf der Instanz eingerichteten Anbieter: Anthropic,
@@ -629,7 +638,7 @@ export default function DatenschutzSeite() {
           Anbieter weiterleitet.
         </p>
         <p>
-          <span className="text-text-primary font-medium">
+          <span className="text-foreground font-medium">
             Direkt aus der iOS-App mit eigenem Schlüssel.
           </span>
           In der iOS-App können Sie stattdessen einen eigenen API-Schlüssel für
@@ -642,7 +651,7 @@ export default function DatenschutzSeite() {
           HealthLog-Server gesendet. Akzeptiert werden nur https://-Adressen.
         </p>
         <p>
-          <span className="text-text-primary font-medium">Auf dem Gerät.</span>
+          <span className="text-foreground font-medium">Auf dem Gerät.</span>
           Auf einem iPhone mit Apple Intelligence können das tägliche Briefing
           und kurze Coach-Antworten mit Apples geräteinternen Foundation Models
           laufen. Dann bleiben Gesundheitskontext und Antwort auf dem Telefon.
@@ -710,7 +719,7 @@ export default function DatenschutzSeite() {
         </p>
 
         <SubHeading>4.8 Geräte- und Integrationsdaten</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Eine Gerätekennung (zufällige UUID, auf dem Gerät erzeugt, im
             iOS-Schlüsselbund abgelegt), gesendet als Kopfzeile{" "}
@@ -740,7 +749,7 @@ export default function DatenschutzSeite() {
         </ul>
 
         <SubHeading>4.9 Sicherheit und Protokolle</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Anmeldeereignisse: erfolgreiche und fehlgeschlagene Anmeldung,
             Passkey-Registrierung, Passwortänderung, Sitzungswiderruf.
@@ -763,7 +772,7 @@ export default function DatenschutzSeite() {
         </ul>
 
         <SubHeading>4.10 Nicht erhobene Daten</SubHeading>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
             Keine Werbekennungen Dritter, keine Fingerabdrücke, keine
             app-übergreifende Verfolgung.
@@ -800,14 +809,14 @@ export default function DatenschutzSeite() {
           Rechtsgrundlagen sind die, die nach der DSGVO zu diesen Zwecken
           passen; auf sie stützt sich der Betreiber der jeweiligen Instanz.
         </p>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
-            <span className="text-text-primary font-medium">Anmeldedaten</span>:
+            <span className="text-foreground font-medium">Anmeldedaten</span>:
             Sie zu identifizieren und die Sitzung abzusichern. Rechtsgrundlage:
             Art. 6 Abs. 1 lit. b DSGVO, Erfüllung des Vertrags.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Gesundheitsdaten
             </span>
             : Verläufe darstellen, Zielerreichung berechnen, auf Ihren Abruf hin
@@ -816,7 +825,7 @@ export default function DatenschutzSeite() {
             Kategorien personenbezogener Daten.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Coach-Kontextpakete und gespeicherte Unterhaltungen
             </span>
             : persönlich zugeschnittene schriftliche Rückmeldung erzeugen und
@@ -825,18 +834,18 @@ export default function DatenschutzSeite() {
             Unterhaltung bleibt verschlüsselt auf der Instanz.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Gerätedaten</span>:
+            <span className="text-foreground font-medium">Gerätedaten</span>:
             Push-Benachrichtigungen, Missbrauchsabwehr und Ordnung bei Sitzungen
             über mehrere Geräte.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Protokolle</span>:
+            <span className="text-foreground font-medium">Protokolle</span>:
             Nachvollziehen sicherheitsrelevanter Ereignisse und Begrenzung der
             Anfragerate. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO,
             berechtigtes Interesse am sicheren Betrieb des Dienstes.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Passwortprüfung und Ortsangabe zur Anmeldung
             </span>
             : Konten gegen das Ausprobieren geleakter Zugangsdaten schützen und
@@ -846,12 +855,12 @@ export default function DatenschutzSeite() {
             Nutzerentscheidung; beides kann der Betreiber abschalten.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Wetterkontext</span>
+            <span className="text-foreground font-medium">Wetterkontext</span>
             : selbst erfasste Werte zu den Bedingungen des Tages in Beziehung
             setzen, für die Nutzer, die das Umweltmodul einschalten.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Produktanalyse
             </span>
             : findet durch Dritte nicht statt.
@@ -1184,7 +1193,7 @@ export default function DatenschutzSeite() {
           Fragen zum Relay richten Sie an{" "}
           <a
             href="mailto:privacy@healthlog.dev"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-link"
           >
             privacy@healthlog.dev
           </a>
@@ -1196,9 +1205,9 @@ export default function DatenschutzSeite() {
         id="storage"
         title="7. Speicherung, Verschlüsselung, Aufbewahrung"
       >
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Kein iCloud, kein CloudKit.
             </span>{" "}
             HealthLog legt keine eigenen Daten in iCloud oder CloudKit ab. Die
@@ -1270,64 +1279,64 @@ export default function DatenschutzSeite() {
       </Section>
 
       <Section id="rights" title="8. Ihre Rechte (Art. 15 bis 22 DSGVO)">
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-6">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Auskunft (Art. 15)
             </span>
             : Jeder gespeicherte Wert ist über die Verlaufsansichten der
             Anwendung erreichbar. Einen zusammengefassten JSON-Export gibt es
             unter{" "}
-            <em className="not-italic">Einstellungen → Daten &amp; Export</em>.
+            <em className="not-italic">Einstellungen &gt; Daten &amp; Export</em>.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Berichtigung (Art. 16)
             </span>
             : Jeder Datensatz lässt sich in der Anwendung bearbeiten und
             löschen.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Löschung (Art. 17)
             </span>
             :{" "}
             <em className="not-italic">
-              Einstellungen → Konto → Konto löschen
+              Einstellungen &gt; Konto &gt; Konto löschen
             </em>
             . Die Aktion greift sofort durch alle nutzerbezogenen Tabellen; wie
             mit Sicherungen umgegangen wird, steht in Abschnitt 7.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Einschränkung der Verarbeitung (Art. 18)
             </span>
             : Eine administrative Aussetzung können Sie unter der Adresse in
             Abschnitt 13 verlangen.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Widerruf der Einwilligung (Art. 7 Abs. 3)
             </span>
             : Die KI-Funktionen laufen auf ausdrückliche Einwilligung, und
             dieser Widerruf ist auf derselben Oberfläche möglich, die sie
-            erteilt, unter <em className="not-italic">Einstellungen → KI</em>.
+            erteilt, unter <em className="not-italic">Einstellungen &gt; KI</em>.
             Der Widerruf wirkt sofort: Die Einwilligungsprüfung fällt ohne
             gültigen Nachweis auf Verweigerung zurück, sodass jede KI-Oberfläche
             in ihren Zustand ohne Einwilligung zurückgeht. Der Widerruf löscht
             nichts bereits Erfasstes; dafür ist der Löschweg oben da.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Datenübertragbarkeit (Art. 20)
             </span>
             : Der JSON-Export unter{" "}
-            <em className="not-italic">Einstellungen → Daten &amp; Export</em>{" "}
+            <em className="not-italic">Einstellungen &gt; Daten &amp; Export</em>{" "}
             liefert den gesamten Datenbestand in einem strukturierten,
             maschinenlesbaren Format.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Automatisierte Entscheidungen im Einzelfall (Art. 22)
             </span>
             : Der KI-Coach trifft keine automatisierten Entscheidungen im Sinne
@@ -1335,7 +1344,7 @@ export default function DatenschutzSeite() {
             ausdrückliche Bestätigung wird nichts in Ihrem Namen ausgeführt.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Beschwerderecht
             </span>
             : bei der Aufsichtsbehörde Ihres gewöhnlichen Aufenthalts oder der
@@ -1352,7 +1361,7 @@ export default function DatenschutzSeite() {
       >
         <p>
           HealthLog ist{" "}
-          <strong className="text-text-primary">kein Medizinprodukt</strong> im
+          <strong className="text-foreground">kein Medizinprodukt</strong> im
           Sinne der Verordnung (EU) 2017/745 (MDR). Die Anwendung erfasst und
           zeigt Beobachtungen, die Sie eingegeben haben; sie diagnostiziert
           nicht, behandelt nicht, verordnet nicht und überwacht keinen
@@ -1382,63 +1391,63 @@ export default function DatenschutzSeite() {
           Die Privacy Nutrition Labels der iOS-Anwendung in App Store Connect
           entsprechen den folgenden Kategorien:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-6">
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Gesundheit &amp; Fitness
             </span>
             : mit dem Konto verknüpft; für die Funktion der App.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Sensible Daten
             </span>{" "}
             (Blutdruck, Blutzucker, Medikamente): mit dem Konto verknüpft; für
             die Funktion der App.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Kontaktdaten</span>{" "}
+            <span className="text-foreground font-medium">Kontaktdaten</span>{" "}
             (E-Mail-Adresse): mit dem Konto verknüpft; für die Funktion der App
             und die Kontoverwaltung.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Benutzerinhalte
             </span>{" "}
             (Notizen an Messwerten, Stimmungsnotizen, Coach-Unterhaltungen,
             Fehlerberichte): mit dem Konto verknüpft; für die Funktion der App.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Kennungen</span>{" "}
+            <span className="text-foreground font-medium">Kennungen</span>{" "}
             (Gerätekennung, Nutzerkennung): mit dem Konto verknüpft; für die
             Funktion der App.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Diagnose</span>:
+            <span className="text-foreground font-medium">Diagnose</span>:
             wird nicht erhoben.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Nutzungsdaten</span>
+            <span className="text-foreground font-medium">Nutzungsdaten</span>
             : werden nicht erhoben.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Standort</span>:
+            <span className="text-foreground font-medium">Standort</span>:
             wird nicht erhoben, außer einer optionalen GPS-Strecke eines
             Trainings, die Sie selbst anhängen oder aus Apple Health senden, und
             dem groben Heimatort des optionalen Umweltmoduls.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Browserverlauf
             </span>
             : wird nicht erhoben.
           </li>
           <li>
-            <span className="text-text-primary font-medium">Suchverlauf</span>:
+            <span className="text-foreground font-medium">Suchverlauf</span>:
             wird nicht erhoben.
           </li>
           <li>
-            <span className="text-text-primary font-medium">
+            <span className="text-foreground font-medium">
               Sonstige Daten
             </span>
             : werden nicht erhoben.
@@ -1479,7 +1488,7 @@ export default function DatenschutzSeite() {
           iOS-Anwendung schreiben Sie an{" "}
           <a
             href="mailto:support@healthlog.dev?subject=DSGVO-Anfrage"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-link"
           >
             support@healthlog.dev
           </a>
@@ -1504,14 +1513,14 @@ export default function DatenschutzSeite() {
           Allgemeine Supportfragen gehören auf die{" "}
           <Link
             href="/support"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-link"
           >
             Support-Seite
           </Link>
           . Die Postanschrift des Betreibers steht im{" "}
           <Link
             href="/imprint"
-            className="text-purple hover:text-cyan underline-offset-2 hover:underline"
+            className="text-link"
           >
             Impressum
           </Link>
