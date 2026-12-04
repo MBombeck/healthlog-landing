@@ -4,7 +4,9 @@ import Link from "next/link";
 import { AppScreen, type AppScreenName } from "@/components/AppScreen";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { SITE_ORIGIN } from "@/content/learn/locales";
+import { InstallBlock } from "@/components/InstallBlock";
 import { SubFooter } from "@/components/SubFooter";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { OG_IMAGE, pageJsonLd } from "@/content/site";
 import { JsonLd, SkipLink } from "@/components/PageMeta";
 
@@ -248,6 +250,7 @@ export default function FeaturesPage() {
             >
               GitHub
             </a>
+            <ThemeSwitch className="-mr-3" />
           </nav>
         </div>
       </header>
@@ -339,35 +342,15 @@ export default function FeaturesPage() {
           </section>
         ))}
 
-        {/* CTAs */}
-        <section aria-labelledby="see-heading">
+        {/* The same install block as the home page. */}
+        <section aria-labelledby="try-heading">
           <h2
-            id="see-heading"
+            id="try-heading"
             className="font-display text-foreground mb-6 text-2xl font-bold tracking-tight md:text-3xl"
           >
-            See it for yourself
+            Try it, then run it
           </h2>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/#demo" className="cta-button">
-              Try the live demo
-            </Link>
-            <a
-              href="https://github.com/MBombeck/HealthLog"
-              className="cta-secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://docs.healthlog.dev"
-              className="cta-secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Docs
-            </a>
-          </div>
+          <InstallBlock />
         </section>
 
         <SubFooter

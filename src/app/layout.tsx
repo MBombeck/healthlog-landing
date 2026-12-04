@@ -22,6 +22,10 @@ const localeRedirect = readFileSync(
   .replace(/^\s*\/\/.*$/gm, "")
   .replace(/\n\s*\n/g, "\n");
 
+// See ThemeSwitch: "light" or "dark" in localStorage overrides the system.
+const THEME_BOOT =
+  'try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}';
+
 const TITLE = "HealthLog: Self-Hosted Health Tracker and Health Record";
 const DESCRIPTION =
   "A self-hosted health record: Apple Health, Withings, Garmin, labs, medications and doctor visits on one timeline on your own server. Free for noncommercial use.";
@@ -130,7 +134,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/*
           Selects the matching /learn locale on first visit (browser language)
@@ -141,6 +145,11 @@ export default function RootLayout({
           other inline script.
         */}
         <script dangerouslySetInnerHTML={{ __html: localeRedirect }} />
+        {/*
+          A scheme picked with the header switch, set before the first paint
+          so the page never flashes the other one. Hashed into the CSP too.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
