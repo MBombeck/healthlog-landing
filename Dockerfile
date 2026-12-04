@@ -59,6 +59,11 @@ COPY --from=builder /app/csp-hashes.conf /etc/nginx/conf.d/csp-hashes.conf
 # a content hash, so they cache like the other assets. nginx has no type for
 # vtt, and a caption track served as octet-stream is ignored. The docs site
 # plays the same files cross-origin; a plain <video> needs no CORS for that.
+# The proxy in front gzips every response it does not find already encoded,
+# video included, and Cloudflare cannot answer a range request from a
+# gzipped copy; Safari plays nothing without one. "Content-Encoding:
+# identity" marks these files as sent as they are, so the proxy leaves them
+# alone and the CDN serves byte ranges.
 RUN echo 'map $http_cf_connecting_ip $visitor_ip { \
     "" $remote_addr; \
     default $http_cf_connecting_ip; \
@@ -123,6 +128,7 @@ server { \
         expires 1y; \
         add_header Cache-Control "public, immutable"; \
         add_header X-Content-Type-Options "nosniff"; \
+        add_header Content-Encoding "identity"; \
     } \
     \
     gzip on; \
