@@ -25,6 +25,7 @@
   --warning: #96460f;
   --destructive: #b23e3b;
   --frame-shadow: 0 24px 60px rgb(66 64 60 / 0.14);
+  --code-accent: #1f5c99;
 
   --radius: 0.625rem;
 
@@ -75,6 +76,7 @@
   --warning: #ffb86c;
   --destructive: #ff5555;
   --frame-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+  --code-accent: #8be9fd;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -94,6 +96,7 @@
     --warning: #ffb86c;
     --destructive: #ff5555;
     --frame-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+    --code-accent: #8be9fd;
   }
 }
 
@@ -375,6 +378,25 @@ a.chip:hover {
 /* ── Terminal Copyable ────────────────────────── */
 .terminal-copyable {
   cursor: pointer;
+}
+
+/* Shell highlighting in the install card: the ink for what you type, the
+   meta ink for flags, redirects and comments, one accent for the $(...)
+   that generates a secret. The accent holds AA on the card in both schemes
+   (light 6.5:1 on #faf8f5, dark 12.4:1 on #1a1b1f). */
+.sh-cmd {
+  font-weight: 600;
+}
+.sh-flag,
+.sh-op,
+.sh-comment {
+  color: var(--muted-foreground);
+}
+.sh-comment {
+  font-style: italic;
+}
+.sh-sub {
+  color: var(--code-accent);
 }
 
 /* ── App Showcase ───────────────────────────────── */

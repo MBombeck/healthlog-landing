@@ -31,6 +31,52 @@ echo "API_TOKEN_HMAC_KEY=$(openssl rand -hex 32)"  >> .env
 echo "SESSION_COOKIE_SECURE=false"                 >> .env
 docker compose up -d`;
 
+/* A small shell tokeniser for these lines only: the command, flags, quoted
+   strings with the $(...) inside them, the >> redirect and comments. Static,
+   so no highlighter ships to the browser; the copy button copies COMMANDS. */
+const TOKEN = /("[^"]*")|(>>)|(\s)(-{1,2}[\w-]+)|(\S+)|(\s+)/g;
+
+function Str({ text }: { text: string }) {
+  return (
+    <span className="sh-str">
+      {text.split(/(\$\([^)]*\))/).map((part, i) =>
+        part.startsWith("$(") ? (
+          <span key={i} className="sh-sub">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </span>
+  );
+}
+
+function Line({ line }: { line: string }) {
+  if (line.startsWith("#")) return <span className="sh-comment">{line}</span>;
+  let first = true;
+  return (
+    <>
+      {[...line.matchAll(TOKEN)].map((m, i) => {
+        const [, str, op, space, flag, word, gap] = m;
+        if (str) return <Str key={i} text={str} />;
+        if (op) return <span key={i} className="sh-op">{op}</span>;
+        if (flag)
+          return (
+            <span key={i}>
+              {space}
+              <span className="sh-flag">{flag}</span>
+            </span>
+          );
+        if (word && first) {
+          first = false;
+          return <span key={i} className="sh-cmd">{word}</span>;
+        }
+        return <span key={i}>{word ?? gap}</span>;
+      })}
+    </>
+  );
+}
 
 /**
  * The install card: the commands with a copy button, and the guide that
@@ -84,7 +130,13 @@ export function TerminalBlock() {
         className="terminal-copyable text-foreground mb-4 overflow-x-auto font-mono text-xs leading-relaxed sm:text-sm"
         onClick={() => copy(commands, "terminal")}
       >
-        <code>{commands}</code>
+        <code>
+          {commands.split("\n").map((line, i) => (
+            <span key={i} className="block">
+              <Line line={line} />
+            </span>
+          ))}
+        </code>
       </pre>
       <a
         href="https://docs.healthlog.dev/getting-started/self-host-in-10-minutes/"
