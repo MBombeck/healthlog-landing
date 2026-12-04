@@ -43,7 +43,7 @@ export function DemoCredentials() {
   const { copied, failed, message, copy } = useCopy();
 
   return (
-    <div className="reveal surface-card flex flex-col p-4 md:p-6">
+    <div className="surface-card flex flex-col p-4 md:p-6">
       <h3 className="font-display text-foreground flex min-h-10 items-center text-lg font-semibold">
         Live demo
       </h3>

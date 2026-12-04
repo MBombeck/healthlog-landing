@@ -1,14 +1,17 @@
 import Link from "next/link";
 
-import { DemoCredentials } from "@/components/DemoCredentials";
 import { DemoPopupLink } from "@/components/DemoPopupLink";
-import { TerminalBlock } from "@/components/TerminalBlock";
+import { InstallBlock } from "@/components/InstallBlock";
 import { AppScreen } from "@/components/AppScreen";
-import { ThemeSplitShot } from "@/components/ThemeSplitShot";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { IntroVideo } from "@/components/IntroVideo";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { AnalyticsSettingsButton } from "@/components/analytics";
+import { LearnImage } from "@/components/learn/learn-image";
+import { LEARN_ARTICLES } from "@/content/learn";
+import { getMeta } from "@/content/learn/meta";
+import { learnArticlePath } from "@/content/learn/locales";
 import {
   homeAppJsonLd,
   homeFaqJsonLd,
@@ -375,9 +378,6 @@ const MINI: Record<string, string> = {
   bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0",
   globe:
     "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M2 12h20 M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
-  box: "M21 8 12 3 3 8v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8",
-  lock: "M5 11h14v10H5z M8 11V7a4 4 0 1 1 8 0v4",
-  code: "m16 18 6-6-6-6 M8 6l-6 6 6 6",
 };
 
 function MiniIcon({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
@@ -396,31 +396,6 @@ function MiniIcon({ name, className = "h-4 w-4" }: { name: string; className?: s
     </svg>
   );
 }
-
-/* Three things a self-hoster checks first: a title, one sentence, one link. */
-const pillars = [
-  {
-    icon: "box",
-    title: "Your server",
-    body: "One docker compose up starts the app and PostgreSQL in a single volume, with encrypted backups to any S3 bucket.",
-    link: "Self-host in 10 minutes",
-    href: "https://docs.healthlog.dev/getting-started/self-host-in-10-minutes/",
-  },
-  {
-    icon: "lock",
-    title: "Secure by default",
-    body: "Notes, documents and keys are encrypted with AES-256-GCM, sign-in takes passkeys, 2FA or OpenID Connect, and there is no telemetry.",
-    link: "Security and privacy",
-    href: "/security",
-  },
-  {
-    icon: "code",
-    title: "Open at every edge",
-    body: "Source available, with a REST API under an OpenAPI 3.1 contract, FHIR R4 export and an MCP server for AI assistants.",
-    link: "API overview",
-    href: "https://docs.healthlog.dev/reference/api-overview/",
-  },
-];
 
 /* One message per section, one picture and one link each. */
 const stories: {
@@ -577,15 +552,21 @@ const faqs = [
   },
 ];
 
-const terminalCommands = `git clone https://github.com/MBombeck/HealthLog.git
-cd HealthLog
-cp .env.example .env
-echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)"   >> .env
-echo "ENCRYPTION_KEY=$(openssl rand -hex 32)"      >> .env
-echo "API_TOKEN_HMAC_KEY=$(openssl rand -hex 32)"  >> .env
-# Plain HTTP (LAN, NAS, Tailscale) only; omit behind HTTPS:
-echo "SESSION_COOKIE_SECURE=false"                 >> .env
-docker compose up -d`;
+/* The Learn teaser at the foot of the page: six guides, one per topic. */
+const learnMeta = getMeta("en");
+const learnTeaser = [
+  "resting-heart-rate",
+  "heart-rate-variability",
+  "sleep-consistency",
+  "blood-sugar-beyond-diabetes",
+  "vo2max-and-longevity",
+  "beyond-the-scale",
+].map((slug) => {
+  const article = LEARN_ARTICLES.find((a) => a.slug === slug);
+  const meta = learnMeta.articles[slug];
+  if (!article || !meta) throw new Error(`Learn teaser: no guide "${slug}"`);
+  return { slug, title: meta.title, dek: meta.dek, minutes: article.readingTimeMin };
+});
 
 /* One left edge for the whole page: the bar, every heading and every card. */
 const CONTAINER = "mx-auto max-w-6xl";
@@ -667,6 +648,7 @@ export default function Home() {
             >
               Docs
             </a>
+            <ThemeSwitch className="-mr-3" />
           </div>
         </div>
       </nav>
@@ -733,51 +715,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── SELF-HOSTED ──────────────────────────── */}
-        <section
-          id="self-hosted"
-          className={SECTION}
-          aria-labelledby="self-hosted-heading"
-        >
-          <div className={CONTAINER}>
-            <h2 id="self-hosted-heading" className={`reveal ${H2} mb-10`}>
-              Built to run on your own server
-            </h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {pillars.map((p, i) => (
-                <div
-                  key={p.title}
-                  className={`reveal reveal-delay-${i + 1} surface-card flex flex-col p-4 md:p-6`}
-                >
-                  <div className="flex min-h-10 items-center gap-3">
-                    <MiniIcon
-                      name={p.icon}
-                      className="text-muted-foreground h-5 w-5 flex-shrink-0"
-                    />
-                    <h3 className="font-display text-foreground text-lg font-semibold">
-                      {p.title}
-                    </h3>
-                  </div>
-                  <p className="text-foreground mt-2 mb-4 text-sm leading-relaxed">
-                    {p.body}
-                  </p>
-                  <p className="mt-auto">
-                    <TextLink href={p.href}>{p.link}</TextLink>
-                  </p>
-                </div>
-              ))}
-            </div>
-            <figure className="reveal mt-16">
-              <BrowserFrame>
-                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
-              </BrowserFrame>
-              <figcaption className="text-muted-foreground mt-3 text-sm">
-                Dark or light, or follow your system.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
         {/* ─── STORIES: one message, one picture ────── */}
         {stories.map((st, i) => (
           <section
@@ -789,7 +726,7 @@ export default function Home() {
             <div
               className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:gap-16 ${i % 2 === 1 ? "lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"}`}
             >
-              <div className={`reveal ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+              <div className={`${i % 2 === 1 ? "lg:order-2" : ""}`}>
                 <p className="section-label mb-3">{st.kicker}</p>
                 <h2 id={`${st.id}-heading`} className={`${H2} mb-4`}>
                   {st.title}
@@ -800,7 +737,7 @@ export default function Home() {
                 <TextLink href={st.href}>{st.link}</TextLink>
               </div>
               <div
-                className={`reveal reveal-delay-1 ${i % 2 === 1 ? "lg:order-1" : ""}`}
+                className={`${i % 2 === 1 ? "lg:order-1" : ""}`}
               >
                 <BrowserFrame>
                   <AppScreen
@@ -820,15 +757,16 @@ export default function Home() {
           <div
             className={`${CONTAINER} grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16`}
           >
-            <div className="reveal lg:order-2">
-              <p className="section-label mb-3">Mobile</p>
+            <div className="lg:order-2">
+              <p className="section-label mb-3">Mobile / PWA</p>
               <h2 id="mobile-heading" className={`${H2} mb-4`}>
                 In your pocket
               </h2>
               <p className="text-foreground mb-6 text-base leading-relaxed">
                 The iPhone app keeps Apple Health in two-way sync with your
-                server. Everywhere else, install the web app from the browser.
-                A sync app for Android is in early preview.
+                server. On Android, HealthLog Sync sends Health Connect data to
+                your server; it is an early preview. Everywhere else, install
+                the web app from the browser.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -849,6 +787,15 @@ export default function Home() {
                   <AppleIcon className="h-4 w-4" />
                   <span>TestFlight beta</span>
                 </a>
+                <a
+                  href="https://github.com/MBombeck/healthlog-android-sync/releases/latest"
+                  className="cta-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MiniIcon name="phone" className="h-4 w-4" />
+                  <span>Android preview</span>
+                </a>
               </div>
             </div>
             <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 md:gap-6 lg:order-1">
@@ -864,7 +811,7 @@ export default function Home() {
                   },
                 ] as const
               ).map((shot, i) => (
-                <div key={shot.name} className={`reveal reveal-delay-${i + 1}`}>
+                <div key={shot.name}>
                   <PhoneFrame>
                     <AppScreen
                       name={shot.name}
@@ -882,12 +829,12 @@ export default function Home() {
         {/* ─── EVERYTHING ELSE ──────────────────────── */}
         <section id="more" className={SECTION} aria-labelledby="more-heading">
           <div className={CONTAINER}>
-            <h2 id="more-heading" className={`reveal ${H2} mb-10`}>
+            <h2 id="more-heading" className={`${H2} mb-10`}>
               And everything else
             </h2>
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {everythingElse.map((g) => (
-                <div key={g.group} className="reveal">
+                <div key={g.group}>
                   <h3 className="section-label mb-3">{g.group}</h3>
                   <ul className="space-y-3">
                     {g.items.map(([icon, label]) => (
@@ -906,7 +853,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <p className="reveal mt-10">
+            <p className="mt-10">
               <Link href="/features" className="text-link text-sm font-medium">
                 All features
               </Link>
@@ -917,22 +864,17 @@ export default function Home() {
         {/* ─── DEMO + QUICK START ───────────────────── */}
         <section id="demo" className={SECTION} aria-labelledby="demo-heading">
           <div className={CONTAINER}>
-            <h2 id="demo-heading" className={`reveal ${H2} mb-10`}>
+            <h2 id="demo-heading" className={`${H2} mb-10`}>
               Try it, then run it
             </h2>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <DemoCredentials />
-              <TerminalBlock commands={terminalCommands} />
-            </div>
+            <InstallBlock />
           </div>
         </section>
 
         {/* ─── FAQ ──────────────────────────────────── */}
         <section id="faq" className={SECTION} aria-labelledby="faq-heading">
-          <div
-            className={`${CONTAINER} grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16`}
-          >
-            <div className="reveal">
+          <div className={CONTAINER}>
+            <div className="mb-10">
               <h2 id="faq-heading" className={`${H2} mb-4`}>
                 Questions
               </h2>
@@ -940,7 +882,7 @@ export default function Home() {
                 Everything else is in the docs
               </TextLink>
             </div>
-            <div className="reveal faq-list">
+            <div className="faq-list">
               {faqs.map((faq) => (
                 <details key={faq.question} className="learn-faq">
                   <summary>{faq.question}</summary>
@@ -948,6 +890,53 @@ export default function Home() {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ─── LEARN ────────────────────────────────── */}
+        <section id="learn" className={SECTION} aria-labelledby="learn-heading">
+          <div className={CONTAINER}>
+            <div className="mb-10">
+              <p className="section-label mb-3">Learn</p>
+              <h2 id="learn-heading" className={`${H2} mb-4`}>
+                Understand your numbers
+              </h2>
+              <p className="text-foreground max-w-2xl text-base leading-relaxed">
+                Plain guides to the metrics HealthLog tracks: what they mean,
+                what moves them, and when a change is worth a closer look.
+                Every claim has a source.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {learnTeaser.map(({ slug, title, dek, minutes }, i) => (
+                <Link
+                  key={slug}
+                  href={learnArticlePath("en", slug)}
+                  className={`surface-card group flex flex-col gap-3 p-4`}
+                >
+                  <LearnImage
+                    base={`/learn-img/${slug}`}
+                    alt=""
+                    thumb
+                    className="learn-card-thumb"
+                  />
+                  <h3 className="font-display text-foreground mt-1 text-lg font-semibold group-hover:underline">
+                    {title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {dek}
+                  </p>
+                  <p className="text-muted-foreground mt-auto pt-2 text-xs tabular-nums">
+                    {learnMeta.ui.minRead(minutes)}
+                  </p>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-10">
+              <Link href="/learn" className="text-link text-sm font-medium">
+                All guides
+              </Link>
+            </p>
           </div>
         </section>
       </main>
