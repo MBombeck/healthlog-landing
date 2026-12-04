@@ -595,10 +595,30 @@ export default function PrivacyPage() {
 
         <SubHeading>4.6 AI Coach and Insights</SubHeading>
         <p>
-          The AI features are off until the user turns them on and grants AI
-          consent. Nothing described in this subsection or the next is sent to a
-          language model before that. Once enabled, a model is reached on one of
-          three paths.
+          Coach and Insights are switched on in a new account, but they reach a
+          language model only once a provider is available for it. That happens
+          when the user sets up a provider of their own (an API key, their own
+          ChatGPT account, a local model or an OpenAI-compatible endpoint), or
+          when the operator has stored a shared API key for the instance, or
+          connected a shared ChatGPT account that the user then chooses to use.
+          Without one of these, nothing described in this subsection or the next
+          is sent to a language model. Once a provider is available, a model is
+          reached on one of three paths.
+        </p>
+        <p>
+          Explicit AI consent is asked for where the data leaves through a
+          credential the operator holds. Before the Coach or Insights send
+          anything through the operator&apos;s shared API key or the
+          operator&apos;s shared ChatGPT account, the server checks for the
+          user&apos;s active AI consent for that feature and refuses the request
+          without it. This applies as soon as one of those credentials is
+          anywhere in the user&apos;s provider list, even behind a provider of
+          the user&apos;s own, because a request can fall through to it. A
+          provider the user set up themselves, meaning their own API key, their
+          own ChatGPT account or a local model, is used without a separate
+          consent step, because setting it up was the user&apos;s own choice.
+          Reading a stored document is stricter: it needs consent for every
+          provider except a local model (section 4.7).
         </p>
         <p>
           <span className="text-foreground font-medium">
@@ -630,20 +650,26 @@ export default function PrivacyPage() {
           that mode the health context and the reply stay on the phone.
         </p>
         <p>
-          On both paths that leave the device, what is sent is the same: health
-          context derived from the data above (aggregates, recent observations,
-          target ranges, optional medication context) and the user&apos;s
-          prompt, built fresh for each request. See section 6 for what each
-          provider does with the data. Consent and each provider can be
-          withdrawn at any time in the AI settings.
+          On both paths that leave the device, what is sent is built fresh for
+          each request: health context derived from the data above (per-metric
+          aggregates, recent daily values, target and reference ranges, optional
+          medication context), leaving out every metric and module the user
+          excluded or switched off, and the user&apos;s prompt with the
+          conversation so far. Through the HealthLog server the request also
+          carries what the user wrote about themselves for the Coach, their age
+          in years and gender (not the date of birth), and the first name taken
+          from the display name; older turns of a long conversation go as the
+          rolling summary described below. The email address is not sent. See
+          section 6 for what each provider does with the data. Consent and each
+          provider can be withdrawn at any time in the AI settings.
         </p>
         <p>
           The user can bind each AI task to a named chain of the providers they
           have set up, for example document reading to a local model only. A
           task bound to a chain sends data only to the providers in that chain,
           and stops with a reason when none of them can answer rather than
-          falling back to another provider. Consent and the operator&apos;s
-          switches apply to every chain the same way.
+          falling back to another provider. The consent rule above and the
+          operator&apos;s switches apply to every chain the same way.
         </p>
         <p>
           Coach conversations are stored on the instance. Each message is held
@@ -658,16 +684,23 @@ export default function PrivacyPage() {
           proposals and only become active when the user confirms them. These
           are produced in the background by the same language-model provider the
           user configured, from the turns of that conversation, and they are
-          used only to continue the Coach conversation. They are not used to
-          train any model, not shared with other users, and not sent anywhere
-          else.
+          used only to continue the Coach conversation. HealthLog does not use
+          them to train a model, does not share them with other users and sends
+          them to no one but the configured provider. Whether a provider may
+          train on what it receives is set by that provider&apos;s terms; see
+          section 6.
         </p>
         <p>
-          The user can delete an individual conversation, an individual fact and
-          an individual plan in the app, which removes the stored text; deleting
-          the account removes all of it. Until v1.38 this section claimed the
-          Coach kept no long-term conversation state, which was never what the
-          software did.
+          Deleting a conversation removes it and all its messages from the
+          database. Deleting a single fact, plan or reminder, or forgetting all
+          facts at once, hides it from the Coach straight away, but the row is
+          kept, still encrypted, until the user deletes all their data or the
+          account. There is no single action that deletes every conversation at
+          once; deleting all data does. A daily job deletes Coach messages older
+          than 365 days; an operator can change that window with{" "}
+          <Code>COACH_MESSAGE_RETENTION_DAYS</Code>, and a value under 30 days
+          falls back to 365. Until v1.38 this section claimed the Coach kept no
+          long-term conversation state, which was never what the software did.
         </p>
 
         <SubHeading>4.7 Lab scanning and document AI</SubHeading>
@@ -683,8 +716,11 @@ export default function PrivacyPage() {
         <p>
           A filing suggestion, a summary or a chat about a stored document is
           different: it sends the stored text of that document to the AI
-          provider configured on the instance, through the HealthLog server, and
-          only after the user has granted AI consent and asked for it.
+          provider configured on the instance, through the HealthLog server. For
+          every provider except a local model this needs the user&apos;s consent
+          to document reading. It happens only when the user asks for it, or
+          when the user has turned on automatic reading of new documents, which
+          is off by default.
         </p>
 
         <SubHeading>4.8 Device and integration metadata</SubHeading>
@@ -849,7 +885,7 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="Anthropic, PBC"
-            role="AI Coach and Insights provider when the user selects Anthropic Claude. Reached through the HealthLog server, or directly from the iOS app when the user enters their own Anthropic key; in that case the request does not pass through the HealthLog server. Requires the user's explicit AI consent."
+            role="AI Coach and Insights provider when the user selects Anthropic Claude. Reached through the HealthLog server, or directly from the iOS app when the user enters their own Anthropic key; in that case the request does not pass through the HealthLog server. With the user's own key no separate consent step is asked for, because the user set the key up. When the operator points the instance's shared API key at Anthropic, Coach and Insights use it only after the user's explicit AI consent."
             data="Coach snapshot bundle (health-data context) and the turns of the conversation, for the duration of the request."
             location="United States. Anthropic states a 30-day retention window for abuse-monitoring."
             policyUrl="https://www.anthropic.com/legal/privacy"
@@ -857,7 +893,7 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="OpenAI, L.L.C. (API key)"
-            role="Alternative AI Coach and Insights provider when the user selects an OpenAI model. Reached through the HealthLog server, or directly from the iOS app when the user enters their own OpenAI key. Requires the user's explicit AI consent."
+            role="Alternative AI Coach and Insights provider when the user selects an OpenAI model. Reached through the HealthLog server, or directly from the iOS app when the user enters their own OpenAI key. With the user's own key no separate consent step is asked for, because the user set the key up. The operator's shared API key, which by default points at OpenAI, is used by Coach and Insights only after the user's explicit AI consent."
             data="Coach snapshot bundle, same shape as the Anthropic variant."
             location="United States. Retention governed by OpenAI's policy applicable to the configured API key."
             policyUrl="https://openai.com/policies/privacy-policy"
@@ -865,7 +901,7 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="OpenAI, L.L.C. (ChatGPT account)"
-            role="Third way to reach a model: instead of an API key, the user signs in to their own ChatGPT account and HealthLog talks to the ChatGPT backend on that account's behalf. The sign-in itself runs against auth.openai.com. Requires the user's explicit AI consent."
+            role="Third way to reach a model: instead of an API key, the user signs in to their own ChatGPT account and HealthLog talks to the ChatGPT backend on that account's behalf. The sign-in itself runs against auth.openai.com. The user's own account is used without a separate consent step, because the user connected it. The operator can also connect one shared ChatGPT account for the instance; a user's data goes there only if the user chooses to use it and has given explicit AI consent. Requests on this path are sent with storage at OpenAI turned off (store: false)."
             data="The OAuth tokens of that ChatGPT account (encrypted at rest on the instance), the ChatGPT account identifier, and the same Coach snapshot bundle and conversation turns as above."
             location="United States. Usage falls under the terms of the user's own ChatGPT plan."
             policyUrl="https://openai.com/policies/privacy-policy"
@@ -873,7 +909,7 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="Google LLC (Gemini API)"
-            role="AI Coach and Insights provider when the user enters their own Google Gemini key in the iOS app. The request goes directly from the iOS app to Gemini and does not pass through the HealthLog server. Requires the user's explicit AI consent. Separate from the Google Health entry below."
+            role="AI Coach and Insights provider when the user enters their own Google Gemini key in the iOS app. The request goes directly from the iOS app to Gemini and does not pass through the HealthLog server. Used only with a key the user enters themselves. Separate from the Google Health entry below."
             data="The same snapshot bundle and conversation turns as above, for the duration of the request."
             location="United States and other countries where Google operates infrastructure."
             policyUrl="https://policies.google.com/privacy"
@@ -881,7 +917,7 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="An OpenAI-compatible endpoint the user names"
-            role="AI Coach and Insights provider when the user points the iOS app, or the instance, at their own OpenAI-compatible HTTPS endpoint, such as a self-hosted gateway. This is not a fixed company: the destination is the address the user enters. Requires the user's explicit AI consent."
+            role="AI Coach and Insights provider when the user points the iOS app, or the instance, at their own OpenAI-compatible HTTPS endpoint, such as a self-hosted gateway. This is not a fixed company: the destination is the address the user enters. Used without a separate consent step, because the user set the endpoint up; an endpoint the operator configured as the instance's shared key needs the user's explicit AI consent first."
             data="The same snapshot bundle and conversation turns as above, and the API key if the user set one."
             location="Wherever the configured endpoint runs."
             policyUrl="https://docs.healthlog.dev/"
@@ -1201,8 +1237,8 @@ export default function PrivacyPage() {
           <li>
             Retention: account data is retained until the user requests erasure
             (see section 8) or the account is administratively closed. Audit
-            logs are retained for 365 days by default; notification-delivery
-            attempts for 90 days; request logs as long as the operator&apos;s
+            logs are retained for 365 days by default; Coach messages for 365
+            days (section 4.6); notification-delivery attempts for 90 days; request logs as long as the operator&apos;s
             log setup keeps them. This page said 90 days for the audit log until
             August 2026, which was never what the software did: 365 days is the
             built-in default, and every operator sets their own window with{" "}
@@ -1213,8 +1249,11 @@ export default function PrivacyPage() {
             user-scoped table, including health observations, sessions, audit
             log, integration tokens, notification subscriptions, Coach
             conversations, facts and plans, achievements, uploaded files and the
-            weekly copies in the database. Deletion is immediate in the live
-            database. Where the operator has configured off-host backups, a
+            weekly copies in the database. Deleting the account locks it at once,
+            revoking every credential and refusing sign-in, and the data is
+            erased when a grace window ends: 14 days by default, which the
+            operator can set anywhere from 0, for immediate erasure, to 30 days.
+            Until then an admin can undo the deletion. Where the operator has configured off-host backups, a
             background job deletes the account&apos;s copies from the bucket
             after the deletion, and retries every night until none is left.
           </li>
@@ -1243,8 +1282,9 @@ export default function PrivacyPage() {
             </span>
             :{" "}
             <em className="not-italic">Settings &gt; Account &gt; Delete account</em>.
-            The action cascades immediately through user-scoped tables; see
-            section 7 for how backups are handled.
+            The action locks the account at once and erases it through every
+            user-scoped table when the grace window ends; see section 7 for the
+            window and for how backups are handled.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1257,13 +1297,16 @@ export default function PrivacyPage() {
             <span className="text-foreground font-medium">
               Right to withdraw consent (Art. 7 (3))
             </span>
-            : the AI features run on explicit consent, and that consent is
-            withdrawable on the same surface that grants it, under{" "}
+            : AI consent, where it is asked for (section 4.6), is withdrawable
+            on the same surface that grants it, under{" "}
             <em className="not-italic">Settings &gt; AI</em>. Withdrawal takes
-            effect immediately: the consent gate fails closed without an active
-            receipt, so every AI surface falls back to its no-consent state.
-            Withdrawing deletes nothing already recorded, which is the erasure
-            path above.
+            effect immediately: the server checks for an active consent again
+            right before anything is sent, so no further data leaves through the
+            operator&apos;s shared credentials, and no document goes to an
+            external provider. Withdrawing also deletes the AI-written insight
+            texts it no longer covers. Coach conversations, Coach memory and
+            document summaries stay until the user deletes them, which is the
+            erasure path above.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1309,10 +1352,8 @@ export default function PrivacyPage() {
         <p>
           The AI Coach surface is constrained by explicit ground rules in its
           system prompt: it does not recommend GLP-1 doses, and it does not
-          produce drug-level estimates. The GLP-1 Research Mode chart is a
-          display-only visualisation gated behind a versioned acknowledgment
-          that cites the MDR boundary to the user before unlocking. None of
-          these surfaces issue clinical recommendations.
+          produce drug-level estimates. It does not issue clinical
+          recommendations.
         </p>
         <p>
           For medical advice the user must consult a licensed clinician.
