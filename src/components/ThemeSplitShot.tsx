@@ -3,10 +3,10 @@ const DESKTOP = [
   { w: 2400, src: "/screenshots/theme/theme-split-desktop-2400.3701a9e6.webp" },
 ];
 const PHONE = [
-  { w: 585, src: "/screenshots/theme/theme-split-phone-585.61bcad28.webp" },
+  { w: 585, src: "/screenshots/theme/theme-split-phone-585.f08e4727.webp" },
   // For phones around density 2, which would otherwise fetch the 1170 file.
-  { w: 780, src: "/screenshots/theme/theme-split-phone-780.61bcad28.webp" },
-  { w: 1170, src: "/screenshots/theme/theme-split-phone-1170.61bcad28.webp" },
+  { w: 780, src: "/screenshots/theme/theme-split-phone-780.f08e4727.webp" },
+  { w: 1170, src: "/screenshots/theme/theme-split-phone-1170.f08e4727.webp" },
 ];
 
 const srcSet = (list: { w: number; src: string }[], type: "avif" | "webp") =>

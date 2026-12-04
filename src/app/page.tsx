@@ -721,7 +721,7 @@ export default function Home() {
 
             <figure className="mt-16">
               <BrowserFrame>
-                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a check-up due and a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
+                <ThemeSplitShot alt="The HealthLog dashboard split diagonally between the dark theme (top left) and the light theme (bottom right): a visit tomorrow, three score rings for health, sleep and readiness, tiles with 7-day and 30-day averages, and the weight chart" />
               </BrowserFrame>
               <figcaption className="text-muted-foreground mt-3 text-sm">
                 Dark or light, or follow your system.
@@ -845,7 +845,7 @@ export default function Home() {
                 [
                   {
                     name: "phone-dashboard",
-                    alt: "HealthLog on a phone: the dashboard with a check-up due and a visit tomorrow, the health, sleep and readiness scores, and tiles for weight, blood pressure, resting heart rate and HRV",
+                    alt: "HealthLog on a phone: the dashboard with a visit tomorrow, the health, sleep and readiness scores, and tiles for blood pressure, weight, resting heart rate and HRV",
                   },
                   {
                     name: "phone-day",
