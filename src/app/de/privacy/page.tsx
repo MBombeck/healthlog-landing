@@ -621,10 +621,32 @@ export default function DatenschutzSeite() {
 
         <SubHeading>4.6 KI-Coach und Insights</SubHeading>
         <p>
-          Die KI-Funktionen sind ausgeschaltet, bis Sie sie einschalten und der
-          KI-Nutzung zustimmen. Vorher geht nichts aus diesem oder dem nächsten
-          Abschnitt an ein Sprachmodell. Danach wird ein Modell auf einem von
-          drei Wegen erreicht.
+          Coach und Insights sind in einem neuen Konto eingeschaltet, erreichen
+          ein Sprachmodell aber erst, wenn für das Konto ein Anbieter bereitsteht.
+          Das ist der Fall, wenn Sie selbst einen Anbieter einrichten (einen
+          API-Schlüssel, Ihr eigenes ChatGPT-Konto, ein lokales Modell oder einen
+          OpenAI-kompatiblen Endpunkt), oder wenn der Betreiber einen gemeinsamen
+          API-Schlüssel für die Instanz hinterlegt oder ein gemeinsames
+          ChatGPT-Konto verbunden hat, das Sie dann selbst zur Nutzung wählen.
+          Ohne eines davon geht nichts aus diesem oder dem nächsten Abschnitt an
+          ein Sprachmodell. Steht ein Anbieter bereit, wird ein Modell auf einem
+          von drei Wegen erreicht.
+        </p>
+        <p>
+          Ihre ausdrückliche KI-Einwilligung wird dort verlangt, wo Daten über
+          einen Zugang des Betreibers hinausgehen. Bevor Coach oder Insights
+          etwas über den gemeinsamen API-Schlüssel oder das gemeinsame
+          ChatGPT-Konto des Betreibers senden, prüft der Server, ob Ihre
+          KI-Einwilligung für diese Funktion vorliegt, und lehnt die Anfrage
+          ohne sie ab. Das gilt, sobald einer dieser Zugänge irgendwo in Ihrer
+          Anbieterliste steht, auch hinter einem eigenen Anbieter, weil eine
+          Anfrage zu ihm weiterfallen kann. Einen Anbieter, den Sie selbst
+          eingerichtet haben, also Ihren eigenen API-Schlüssel, Ihr eigenes
+          ChatGPT-Konto oder ein lokales Modell, nutzt die Software ohne
+          gesonderte Einwilligung, denn das Einrichten war Ihre eigene
+          Entscheidung. Strenger ist das Lesen eines gespeicherten Dokuments:
+          Dafür braucht es Ihre Einwilligung bei jedem Anbieter außer einem
+          lokalen Modell (Abschnitt 4.7).
         </p>
         <p>
           <span className="text-foreground font-medium">
@@ -657,10 +679,18 @@ export default function DatenschutzSeite() {
           laufen. Dann bleiben Gesundheitskontext und Antwort auf dem Telefon.
         </p>
         <p>
-          Auf beiden Wegen, die das Gerät verlassen, wird dasselbe gesendet: aus
-          den obigen Daten abgeleiteter Gesundheitskontext (Aggregate, jüngste
-          Beobachtungen, Zielbereiche, optional Medikationskontext) und Ihre
-          Eingabe, für jede Anfrage neu gebildet. Was der jeweilige Anbieter
+          Auf beiden Wegen, die das Gerät verlassen, wird für jede Anfrage neu
+          gebildet: aus den obigen Daten abgeleiteter Gesundheitskontext
+          (Aggregate je Messgröße, Tageswerte der letzten Zeit, Ziel- und
+          Referenzbereiche, optional Medikationskontext), ohne jede Messgröße
+          und jedes Modul, die Sie ausgeschlossen oder ausgeschaltet haben,
+          dazu Ihre Eingabe mit dem bisherigen Gesprächsverlauf. Über den
+          HealthLog-Server gehen außerdem mit, was Sie dem Coach über sich
+          selbst geschrieben haben, Ihr Alter in Jahren und Ihr Geschlecht
+          (nicht das Geburtsdatum) und der Vorname aus Ihrem Anzeigenamen;
+          ältere Züge eines langen Gesprächs gehen als die unten beschriebene
+          fortlaufende Zusammenfassung mit. Die E-Mail-Adresse wird nicht
+          gesendet. Was der jeweilige Anbieter
           damit tut, steht in Abschnitt 6. Zustimmung und jeden einzelnen
           Anbieter können Sie jederzeit in den KI-Einstellungen widerrufen.
         </p>
@@ -670,8 +700,8 @@ export default function DatenschutzSeite() {
           Modell. Eine so gebundene Aufgabe sendet Daten nur an die Anbieter
           dieser Kette und bricht mit einer Begründung ab, wenn keiner von ihnen
           antworten kann, statt auf einen anderen Anbieter auszuweichen.
-          Einwilligung und die Schalter des Betreibers gelten für jede Kette
-          gleich.
+          Die Einwilligungsregel oben und die Schalter des Betreibers gelten für
+          jede Kette gleich.
         </p>
         <p>
           Coach-Unterhaltungen werden auf der Instanz gespeichert. Jede
@@ -688,14 +718,22 @@ export default function DatenschutzSeite() {
           aktiv werden. Erzeugt wird all das im Hintergrund von demselben
           Sprachmodell-Anbieter, den Sie eingerichtet haben, aus den Zügen
           dieser Unterhaltung, und es dient allein der Fortsetzung des
-          Coach-Gesprächs. Es wird nicht zum Training eines Modells verwendet,
-          nicht mit anderen Nutzern geteilt und an keinen weiteren Empfänger
-          gesendet.
+          Coach-Gesprächs. HealthLog nutzt es nicht zum Training eines Modells,
+          teilt es nicht mit anderen Nutzern und sendet es an niemanden außer
+          dem eingerichteten Anbieter. Ob ein Anbieter mit dem, was er erhält,
+          trainieren darf, regeln dessen Bedingungen; siehe Abschnitt 6.
         </p>
         <p>
-          Sie können eine einzelne Unterhaltung, eine einzelne Angabe und einen
-          einzelnen Vorsatz in der Anwendung löschen, womit der gespeicherte
-          Text entfernt wird; das Löschen des Kontos entfernt alles davon. Bis
+          Das Löschen einer Unterhaltung entfernt sie mit allen Nachrichten aus
+          der Datenbank. Löschen Sie eine einzelne Angabe, einen Vorsatz oder
+          eine Erinnerung, oder vergessen Sie alle Angaben auf einmal, sieht der
+          Coach sie sofort nicht mehr, die Zeile bleibt aber verschlüsselt
+          erhalten, bis Sie alle Ihre Daten oder das Konto löschen. Eine
+          einzelne Aktion, die alle Unterhaltungen auf einmal löscht, gibt es
+          nicht; das Löschen aller Daten erledigt das. Ein täglicher Auftrag
+          löscht Coach-Nachrichten, die älter als 365 Tage sind; der Betreiber
+          kann diese Frist mit <Code>COACH_MESSAGE_RETENTION_DAYS</Code>{" "}
+          ändern, ein Wert unter 30 Tagen fällt auf 365 zurück. Bis
           v1.38 stand an dieser Stelle, der Coach halte keinen dauerhaften
           Gesprächszustand vor. Das hat die Software nie so gemacht.
         </p>
@@ -714,8 +752,10 @@ export default function DatenschutzSeite() {
           Ein Ablagevorschlag, eine Zusammenfassung oder ein Chat zu einem
           gespeicherten Dokument ist etwas anderes: Dabei geht der gespeicherte
           Text dieses Dokuments über den HealthLog-Server an den auf der Instanz
-          eingerichteten KI-Anbieter, und zwar erst, wenn Sie der KI-Nutzung
-          zugestimmt und die Funktion aufgerufen haben.
+          eingerichteten KI-Anbieter. Bei jedem Anbieter außer einem lokalen
+          Modell braucht das Ihre Einwilligung in das Lesen von Dokumenten. Es
+          geschieht nur, wenn Sie es aufrufen oder das automatische Lesen neuer
+          Dokumente eingeschaltet haben, das in der Voreinstellung aus ist.
         </p>
 
         <SubHeading>4.8 Geräte- und Integrationsdaten</SubHeading>
@@ -889,7 +929,7 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="Anthropic, PBC"
-            role="Anbieter für KI-Coach und Insights, wenn Sie Anthropic Claude wählen. Erreicht über den HealthLog-Server oder direkt aus der iOS-App, wenn Sie dort einen eigenen Anthropic-Schlüssel eintragen; dann läuft die Anfrage nicht über den HealthLog-Server. Setzt Ihre ausdrückliche KI-Einwilligung voraus."
+            role="Anbieter für KI-Coach und Insights, wenn Sie Anthropic Claude wählen. Erreicht über den HealthLog-Server oder direkt aus der iOS-App, wenn Sie dort einen eigenen Anthropic-Schlüssel eintragen; dann läuft die Anfrage nicht über den HealthLog-Server. Mit Ihrem eigenen Schlüssel wird keine gesonderte Einwilligung verlangt, weil Sie ihn selbst eingerichtet haben. Richtet der Betreiber den gemeinsamen API-Schlüssel der Instanz auf Anthropic, nutzen Coach und Insights ihn erst nach Ihrer ausdrücklichen KI-Einwilligung."
             data="Coach-Kontextpaket (Gesundheitskontext) und die Züge der Unterhaltung, für die Dauer der Anfrage."
             location="Vereinigte Staaten. Anthropic nennt ein Aufbewahrungsfenster von 30 Tagen zur Missbrauchskontrolle."
             policyUrl="https://www.anthropic.com/legal/privacy"
@@ -897,7 +937,7 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="OpenAI, L.L.C. (API-Schlüssel)"
-            role="Alternativer Anbieter für KI-Coach und Insights, wenn Sie ein OpenAI-Modell wählen. Erreicht über den HealthLog-Server oder direkt aus der iOS-App, wenn Sie dort einen eigenen OpenAI-Schlüssel eintragen. Setzt Ihre ausdrückliche KI-Einwilligung voraus."
+            role="Alternativer Anbieter für KI-Coach und Insights, wenn Sie ein OpenAI-Modell wählen. Erreicht über den HealthLog-Server oder direkt aus der iOS-App, wenn Sie dort einen eigenen OpenAI-Schlüssel eintragen. Mit Ihrem eigenen Schlüssel wird keine gesonderte Einwilligung verlangt, weil Sie ihn selbst eingerichtet haben. Den gemeinsamen API-Schlüssel des Betreibers, der in der Voreinstellung auf OpenAI zeigt, nutzen Coach und Insights erst nach Ihrer ausdrücklichen KI-Einwilligung."
             data="Coach-Kontextpaket in derselben Form wie bei Anthropic."
             location="Vereinigte Staaten. Die Aufbewahrung richtet sich nach der für den hinterlegten API-Schlüssel geltenden Regelung von OpenAI."
             policyUrl="https://openai.com/policies/privacy-policy"
@@ -905,7 +945,7 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="OpenAI, L.L.C. (ChatGPT-Konto)"
-            role="Dritter Weg zu einem Modell: statt eines API-Schlüssels melden Sie sich an Ihrem eigenen ChatGPT-Konto an, und HealthLog spricht im Namen dieses Kontos mit dem ChatGPT-Backend. Die Anmeldung selbst läuft über auth.openai.com. Setzt Ihre ausdrückliche KI-Einwilligung voraus."
+            role="Dritter Weg zu einem Modell: statt eines API-Schlüssels melden Sie sich an Ihrem eigenen ChatGPT-Konto an, und HealthLog spricht im Namen dieses Kontos mit dem ChatGPT-Backend. Die Anmeldung selbst läuft über auth.openai.com. Ihr eigenes Konto wird ohne gesonderte Einwilligung genutzt, weil Sie es selbst verbunden haben. Der Betreiber kann zusätzlich ein gemeinsames ChatGPT-Konto für die Instanz verbinden; Ihre Daten gehen dorthin nur, wenn Sie es zur Nutzung wählen und ausdrücklich in die KI-Nutzung eingewilligt haben. Anfragen auf diesem Weg gehen mit ausgeschalteter Speicherung bei OpenAI (store: false)."
             data="Die OAuth-Token dieses ChatGPT-Kontos (verschlüsselt auf der Instanz gespeichert), die Kennung des ChatGPT-Kontos sowie dasselbe Coach-Kontextpaket und dieselben Gesprächszüge wie oben."
             location="Vereinigte Staaten. Die Nutzung fällt unter die Bedingungen Ihres eigenen ChatGPT-Tarifs."
             policyUrl="https://openai.com/policies/privacy-policy"
@@ -913,7 +953,7 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="Google LLC (Gemini API)"
-            role="Anbieter für KI-Coach und Insights, wenn Sie in der iOS-App einen eigenen Google-Gemini-Schlüssel eintragen. Die Anfrage geht direkt von der iOS-App an Gemini und läuft nicht über den HealthLog-Server. Setzt Ihre ausdrückliche KI-Einwilligung voraus. Getrennt vom Eintrag Google Health weiter unten."
+            role="Anbieter für KI-Coach und Insights, wenn Sie in der iOS-App einen eigenen Google-Gemini-Schlüssel eintragen. Die Anfrage geht direkt von der iOS-App an Gemini und läuft nicht über den HealthLog-Server. Genutzt nur mit einem Schlüssel, den Sie selbst eintragen. Getrennt vom Eintrag Google Health weiter unten."
             data="Dasselbe Kontextpaket und dieselben Gesprächszüge wie oben, für die Dauer der Anfrage."
             location="Vereinigte Staaten und weitere Länder, in denen Google Infrastruktur betreibt."
             policyUrl="https://policies.google.com/privacy"
@@ -921,7 +961,7 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="Ein von Ihnen angegebener OpenAI-kompatibler Endpunkt"
-            role="Anbieter für KI-Coach und Insights, wenn Sie die iOS-App oder die Instanz auf einen eigenen OpenAI-kompatiblen HTTPS-Endpunkt richten, etwa ein selbst betriebenes Gateway. Das ist keine feste Firma: Ziel ist die Adresse, die Sie eintragen. Setzt Ihre ausdrückliche KI-Einwilligung voraus."
+            role="Anbieter für KI-Coach und Insights, wenn Sie die iOS-App oder die Instanz auf einen eigenen OpenAI-kompatiblen HTTPS-Endpunkt richten, etwa ein selbst betriebenes Gateway. Das ist keine feste Firma: Ziel ist die Adresse, die Sie eintragen. Genutzt ohne gesonderte Einwilligung, weil Sie den Endpunkt selbst eingerichtet haben; ein Endpunkt, den der Betreiber als gemeinsamen Schlüssel der Instanz eingerichtet hat, braucht vorher Ihre ausdrückliche KI-Einwilligung."
             data="Dasselbe Kontextpaket und dieselben Gesprächszüge wie oben, dazu der API-Schlüssel, falls Sie einen hinterlegt haben."
             location="Dort, wo der eingerichtete Endpunkt läuft."
             policyUrl="https://docs.healthlog.dev/"
@@ -1256,7 +1296,8 @@ export default function DatenschutzSeite() {
             Aufbewahrung: Kontodaten bleiben, bis Sie die Löschung verlangen
             (siehe Abschnitt 8) oder das Konto administrativ geschlossen wird.
             Sicherheitsprotokolle werden in der Voreinstellung 365 Tage
-            aufbewahrt, Zustellversuche von Benachrichtigungen 90 Tage,
+            aufbewahrt, Coach-Nachrichten 365 Tage (Abschnitt 4.6),
+            Zustellversuche von Benachrichtigungen 90 Tage,
             Anfrageprotokolle so lange, wie die Protokolleinrichtung des
             Betreibers sie hält. Bis August 2026 stand hier eine Frist von 90
             Tagen für das Sicherheitsprotokoll, was die Software nie so gemacht
@@ -1270,7 +1311,11 @@ export default function DatenschutzSeite() {
             Sicherheitsprotokoll, Token von Anbindungen, Abonnements für
             Benachrichtigungen, Coach-Unterhaltungen, Angaben und Vorsätze,
             Erfolge, hochgeladene Dateien und die wöchentlichen Kopien in der
-            Datenbank. Die Löschung wirkt in der laufenden Datenbank sofort. Hat
+            Datenbank. Die Kontolöschung sperrt das Konto sofort, widerruft jeden
+            Zugang und verweigert die Anmeldung; gelöscht werden die Daten, wenn
+            eine Frist abläuft: in der Voreinstellung 14 Tage, die der Betreiber
+            zwischen 0, für sofortiges Löschen, und 30 Tagen festlegen kann. Bis
+            dahin kann ein Admin die Löschung rückgängig machen. Hat
             der Betreiber Off-Host-Sicherungen eingerichtet, löscht ein
             Hintergrundauftrag nach der Löschung die Kopien des Kontos aus dem
             Bucket und versucht es jede Nacht erneut, bis keine mehr übrig ist.
@@ -1304,8 +1349,9 @@ export default function DatenschutzSeite() {
             <em className="not-italic">
               Einstellungen &gt; Konto &gt; Konto löschen
             </em>
-            . Die Aktion greift sofort durch alle nutzerbezogenen Tabellen; wie
-            mit Sicherungen umgegangen wird, steht in Abschnitt 7.
+            . Die Aktion sperrt das Konto sofort und löscht es aus allen
+            nutzerbezogenen Tabellen, wenn die Frist abläuft; die Frist und der
+            Umgang mit Sicherungen stehen in Abschnitt 7.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1318,13 +1364,16 @@ export default function DatenschutzSeite() {
             <span className="text-foreground font-medium">
               Widerruf der Einwilligung (Art. 7 Abs. 3)
             </span>
-            : Die KI-Funktionen laufen auf ausdrückliche Einwilligung, und
-            dieser Widerruf ist auf derselben Oberfläche möglich, die sie
-            erteilt, unter <em className="not-italic">Einstellungen &gt; KI</em>.
-            Der Widerruf wirkt sofort: Die Einwilligungsprüfung fällt ohne
-            gültigen Nachweis auf Verweigerung zurück, sodass jede KI-Oberfläche
-            in ihren Zustand ohne Einwilligung zurückgeht. Der Widerruf löscht
-            nichts bereits Erfasstes; dafür ist der Löschweg oben da.
+            : Die KI-Einwilligung, wo sie verlangt wird (Abschnitt 4.6), lässt
+            sich auf derselben Oberfläche widerrufen, die sie erteilt, unter{" "}
+            <em className="not-italic">Einstellungen &gt; KI</em>. Der Widerruf
+            wirkt sofort: Der Server prüft die Einwilligung unmittelbar vor
+            jedem Senden erneut, sodass keine weiteren Daten über die
+            gemeinsamen Zugänge des Betreibers hinausgehen und kein Dokument an
+            einen externen Anbieter. Der Widerruf löscht außerdem die von der KI
+            geschriebenen Insight-Texte, die er nicht mehr abdeckt.
+            Coach-Unterhaltungen, Coach-Gedächtnis und Dokumentzusammenfassungen
+            bleiben, bis Sie sie löschen; dafür ist der Löschweg oben da.
           </li>
           <li>
             <span className="text-foreground font-medium">
@@ -1370,11 +1419,8 @@ export default function DatenschutzSeite() {
         <p>
           Der KI-Coach ist durch ausdrückliche Grundregeln in seiner
           Systemanweisung eingeschränkt: Er empfiehlt keine GLP-1-Dosierungen
-          und erzeugt keine wirkstoffbezogenen Schätzungen. Das Diagramm im
-          GLP-1-Forschungsmodus ist eine reine Anzeige hinter einer
-          versionierten Bestätigung, die Ihnen die MDR-Grenze vor dem
-          Freischalten nennt. Keine dieser Oberflächen gibt klinische
-          Empfehlungen.
+          und erzeugt keine wirkstoffbezogenen Schätzungen. Er gibt keine
+          klinischen Empfehlungen.
         </p>
         <p>
           Für medizinischen Rat wenden Sie sich an eine ärztliche Fachperson.
