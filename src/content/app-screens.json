@@ -390,29 +390,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/medications-dark-960.ae69d45f.avif"
+          "src": "/screenshots/app/medications-dark-960.3aae55f7.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/medications-dark-1680.ae69d45f.avif"
+          "src": "/screenshots/app/medications-dark-1680.3aae55f7.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/medications-dark-2400.ae69d45f.avif"
+          "src": "/screenshots/app/medications-dark-2400.3aae55f7.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/medications-dark-960.ae69d45f.webp"
+          "src": "/screenshots/app/medications-dark-960.3aae55f7.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/medications-dark-1680.ae69d45f.webp"
+          "src": "/screenshots/app/medications-dark-1680.3aae55f7.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/medications-dark-2400.ae69d45f.webp"
+          "src": "/screenshots/app/medications-dark-2400.3aae55f7.webp"
         }
       ]
     },
@@ -420,29 +420,29 @@
       "avif": [
         {
           "w": 960,
-          "src": "/screenshots/app/medications-light-960.1df548fa.avif"
+          "src": "/screenshots/app/medications-light-960.16c14a25.avif"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/medications-light-1680.1df548fa.avif"
+          "src": "/screenshots/app/medications-light-1680.16c14a25.avif"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/medications-light-2400.1df548fa.avif"
+          "src": "/screenshots/app/medications-light-2400.16c14a25.avif"
         }
       ],
       "webp": [
         {
           "w": 960,
-          "src": "/screenshots/app/medications-light-960.1df548fa.webp"
+          "src": "/screenshots/app/medications-light-960.16c14a25.webp"
         },
         {
           "w": 1680,
-          "src": "/screenshots/app/medications-light-1680.1df548fa.webp"
+          "src": "/screenshots/app/medications-light-1680.16c14a25.webp"
         },
         {
           "w": 2400,
-          "src": "/screenshots/app/medications-light-2400.1df548fa.webp"
+          "src": "/screenshots/app/medications-light-2400.16c14a25.webp"
         }
       ]
     }
