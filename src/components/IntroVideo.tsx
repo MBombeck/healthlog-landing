@@ -6,8 +6,8 @@ import { useRef, useState } from "react";
    plays the same two films from here, so a new cut gets new names and the
    docs move to them in their own change. */
 const INTRO_VIDEO = {
-  webm: "/video/intro.6581bca5.webm",
-  mp4: "/video/intro.fb8819f7.mp4",
+  webm: "/video/intro.6593df2d.webm",
+  mp4: "/video/intro.979451af.mp4",
   poster: "/video/intro-poster.c3a4e8a4.webp",
   captions: "/video/intro.62ff6b96.en.vtt",
 };
