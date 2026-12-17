@@ -709,7 +709,7 @@ export default function Home() {
                 </div>
               </div>
               <figcaption className="text-muted-foreground mt-3 text-sm">
-                One minute, with music. Captions in the player.
+                One minute. Captions in the player.
               </figcaption>
             </figure>
           </div>
