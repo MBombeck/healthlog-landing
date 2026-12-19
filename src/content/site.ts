@@ -1,7 +1,7 @@
 import { SITE_ORIGIN } from "@/content/learn/locales";
 
 /** The HealthLog server release the site describes. Bumped with each release. */
-export const RELEASE_VERSION = "1.50.0";
+export const RELEASE_VERSION = "1.50.2";
 
 /**
  * Social cards. PNG files are served as immutable for a year, so a redrawn
