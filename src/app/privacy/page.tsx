@@ -137,7 +137,7 @@ export default function PrivacyPage() {
         <p>
           HealthLog is a source-available, self-hostable
           personal-health-tracking application released under the{" "}
-          <ExternalLink href="https://polyformproject.org/licenses/noncommercial/1.0.0/">
+          <ExternalLink href="https://polyformproject.org/licenses/noncommercial/1.0.0">
             PolyForm Noncommercial License 1.0.0
           </ExternalLink>
           . Source code is published at{" "}

@@ -368,7 +368,7 @@ export default function SecurityPage() {
           <p>
             Every line of HealthLog is published under the{" "}
             <a
-              href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+              href="https://polyformproject.org/licenses/noncommercial/1.0.0"
               target="_blank"
               rel="noopener noreferrer"
               className="text-link"

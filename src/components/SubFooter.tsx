@@ -24,7 +24,7 @@ export function SubFooter({
           </Link>
         ))}
         <a
-          href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+          href="https://polyformproject.org/licenses/noncommercial/1.0.0"
           target="_blank"
           rel="noopener noreferrer"
           className={LINK}
