@@ -131,7 +131,7 @@ export default function DatenschutzSeite() {
         <p>
           HealthLog ist eine quelloffen einsehbare, selbst hostbare Anwendung
           zur Erfassung persönlicher Gesundheitsdaten unter der{" "}
-          <ExternalLink href="https://polyformproject.org/licenses/noncommercial/1.0.0/">
+          <ExternalLink href="https://polyformproject.org/licenses/noncommercial/1.0.0">
             PolyForm Noncommercial License 1.0.0
           </ExternalLink>
           . Der Quelltext ist unter{" "}

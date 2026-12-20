@@ -50,7 +50,7 @@ export const homeAppJsonLd = {
   // The dashboard capture the page shows.
   screenshot: `${SITE_ORIGIN}${screens.dashboard.light.webp[1].src}`,
   softwareVersion: RELEASE_VERSION,
-  license: "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  license: "https://polyformproject.org/licenses/noncommercial/1.0.0",
   // The landing page is English-only today (the /learn guides and the
   // privacy policy have their own locales).
   inLanguage: "en",

@@ -160,7 +160,7 @@ export default function ImprintPage() {
           <p>
             HealthLog is source-available software published under the{" "}
             <a
-              href="https://polyformproject.org/licenses/noncommercial/1.0.0/"
+              href="https://polyformproject.org/licenses/noncommercial/1.0.0"
               target="_blank"
               rel="noopener noreferrer"
               className="text-link"
