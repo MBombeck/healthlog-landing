@@ -47,3 +47,8 @@ overrides:
   # denial of service. Only 11.0.1 carries the fix; typescript-eslint still asks
   # for ^10, so the floor is lifted here. Arrives under ESLint; lint-time only.
   "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+  # CVE-2026-137201: ReDoS in range parsing. 6.x arrives under the Babel and
+  # ESLint plugin toolchain, 7.x under the TypeScript resolver; build- and
+  # lint-time only.
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
