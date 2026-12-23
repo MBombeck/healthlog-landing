@@ -159,10 +159,13 @@ export default function PrivacyPage() {
           This page has two parts. Section 3 covers this website, healthlog.dev,
           which the maintainer runs and is responsible for. Sections 2 and 4 to
           11 describe what the software does with personal data, in the web
-          application version {POLICY_VERSION} and the companion iOS application{" "}
+          application version {POLICY_VERSION}, the companion iOS application{" "}
           <em className="text-foreground not-italic">HealthLog for iOS</em>{" "}
           (bundle identifier <Code>dev.healthlog.app</Code>) version 0.3 and
-          later, so that a user can see what an instance does and an operator
+          later, and the companion Android application{" "}
+          <em className="text-foreground not-italic">HealthLog Sync</em>{" "}
+          (package name <Code>dev.healthlog.sync</Code>) version 0.6 and later,
+          so that a user can see what an instance does and an operator
           has a basis for their own privacy policy. Questions about data held in
           a particular instance go to the operator of that instance.
         </p>
@@ -787,8 +790,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             No precise background location (workouts carry GPS only when the
-            user attaches a route or switches on sending routes from Apple
-            Health, and the environmental module stores only a coarse home
+            user attaches a route, switches on sending routes from Apple Health
+            or allows them in Health Connect, and the environmental module stores only a coarse home
             location).
           </li>
           <li>No social-network identifiers or contact-list scrapes.</li>
@@ -801,6 +804,106 @@ export default function PrivacyPage() {
             on.
           </li>
         </ul>
+
+        {/* HealthLog Sync links to this anchor from its own privacy screen. */}
+        <SubHeading id="android">4.11 Health Connect (Android application)</SubHeading>
+        <p>
+          HealthLog Sync reads health data from Health Connect on the
+          user&apos;s phone and sends it to the HealthLog instance the user
+          connected, over HTTPS. It sends nothing to the maintainer.
+        </p>
+        <p>
+          Before Health Connect asks for access, the app says which server the
+          data goes to, that it also sends while it is closed, and that the
+          first sync brings the whole history. On the same screen the user
+          picks groups of data, and then single types in Health Connect. The app
+          offers only what the instance takes. In a new connection the group for
+          cycle and sexual activity is off until the user switches it on. A
+          connection made with an earlier version of the app, which did not ask
+          by group, goes on with what the user had allowed in Health Connect
+          until a group is switched off.
+        </p>
+        <p>With the user&apos;s permission the app sends:</p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>
+            Activity and workouts: steps, distance, flights climbed, active
+            energy, wheelchair pushes, VO₂ max, and workouts with their sport,
+            time, energy, distance, steps, elevation gained, heart rate and
+            pauses.
+          </li>
+          <li>
+            Body and vitals: weight, height, body fat, lean body mass, body
+            water, bone mass, resting energy, heart rate, resting heart rate,
+            heart rate variability, blood pressure, blood glucose, blood oxygen,
+            respiratory rate, body temperature and skin temperature.
+          </li>
+          <li>Sleep with its stages, and mindfulness sessions.</li>
+          <li>
+            Hydration, and meals with their name, kind, energy and nutrients.
+          </li>
+          <li>
+            Cycle and sexual activity: menstruation, spotting, basal body
+            temperature, ovulation tests, cervical mucus, and sexual activity
+            with whether protection was used.
+          </li>
+          <li>
+            Workout routes: the GPS track of a workout, only when the user
+            allows it in Health Connect and the instance says that it keeps
+            routes. Otherwise the track stays on the phone. The app never uses
+            the phone&apos;s own location.
+          </li>
+        </ul>
+        <p>
+          Each entry carries its time and time zone, when it was last changed,
+          how it was recorded, the app that wrote it and, where Health Connect
+          knows them, the maker and model of the device that measured it. Sleep,
+          workouts and mindfulness sessions keep the title and note they have in
+          Health Connect. Some types go out as totals per day or averages per
+          hour instead. When an entry is deleted in Health Connect, its
+          identifier goes to the instance so the entry can be deleted there too.
+        </p>
+        <p>
+          When the phone is connected, the instance also receives the
+          phone&apos;s maker and model, the app&apos;s version and a random
+          identifier of the installation. As with any connection it sees the IP
+          address the phone calls from.
+        </p>
+        <p>
+          The app reads and sends about once an hour, also when it is closed or
+          not in use. Health Connect asks the user separately for this and for
+          the history; without the history the app sends the last 30 days.
+        </p>
+        <p>
+          The build from GitHub can also send screen time, when the user allows
+          usage access in Android&apos;s settings and the instance takes it:
+          minutes per day and after 21:00, the number of unlocks, and minutes
+          per app category. The names and package names of apps and the minutes
+          per app go along only when the user switches that on. The build from
+          Google Play has no screen time.
+        </p>
+        <p>
+          The app stores no readings on the phone. The connection, the sync
+          progress and the list of apps that write to Health Connect stay until
+          the user disconnects, the random identifier until the app is
+          uninstalled. Data on the instance stays until the user deletes it
+          there; disconnecting the phone deletes nothing on the instance.
+          Permissions can be withdrawn in Health Connect at any time, groups can
+          be switched off in the app, and the connection can be revoked in
+          HealthLog.
+        </p>
+        <p>
+          The app contains no analytics, advertising or crash reporting. When it
+          is installed from Google Play, Google counts installations and may
+          show the maintainer crash reports from phones that share them with
+          developers. They contain no data from Health Connect.
+        </p>
+        <p>
+          The full text for the app is in its repository:{" "}
+          <ExternalLink href="https://github.com/MBombeck/healthlog-android-sync/blob/main/docs/privacy.md">
+            docs/privacy.md
+          </ExternalLink>
+          .
+        </p>
       </Section>
 
       <Section id="purpose" title="5. Why each category is collected">
@@ -1348,6 +1451,9 @@ export default function PrivacyPage() {
           within the meaning of EU Regulation 2017/745 (MDR). The application
           records and displays observations the user has entered; it does not
           diagnose, treat, prescribe, or monitor a specific medical condition.
+          The same holds for the iOS and Android applications: they are not
+          medical devices and do not diagnose, treat, cure, or prevent any
+          medical condition.
         </p>
         <p>
           The AI Coach surface is constrained by explicit ground rules in its

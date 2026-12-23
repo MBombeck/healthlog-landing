@@ -157,7 +157,10 @@ export default function DatenschutzSeite() {
           personenbezogenen Daten tut, in der Webanwendung ab Fassung{" "}
           {POLICY_VERSION} und in der zugehörigen iOS-Anwendung{" "}
           <em className="text-foreground not-italic">HealthLog for iOS</em>{" "}
-          (Bundle-Kennung <Code>dev.healthlog.app</Code>) ab Version 0.3, damit
+          (Bundle-Kennung <Code>dev.healthlog.app</Code>) ab Version 0.3 sowie
+          in der zugehörigen Android-Anwendung{" "}
+          <em className="text-foreground not-italic">HealthLog Sync</em>{" "}
+          (Paketname <Code>dev.healthlog.sync</Code>) ab Version 0.6, damit
           Nutzerinnen und Nutzer sehen, was eine Instanz tut, und Betreiber eine
           Grundlage für ihre eigene Datenschutzerklärung haben. Fragen zu Daten
           in einer bestimmten Instanz richten Sie an deren Betreiber.
@@ -825,8 +828,8 @@ export default function DatenschutzSeite() {
           </li>
           <li>
             Kein genauer Standort im Hintergrund (Trainingseinheiten tragen GPS
-            nur, wenn Sie eine Strecke anhängen oder das Senden von Routen aus
-            Apple Health einschalten, und das Umweltmodul speichert nur einen
+            nur, wenn Sie eine Strecke anhängen, das Senden von Routen aus Apple
+            Health einschalten oder sie in Health Connect erlauben, und das Umweltmodul speichert nur einen
             groben Heimatort).
           </li>
           <li>
@@ -841,6 +844,110 @@ export default function DatenschutzSeite() {
             abgeschaltet, bis der Betreiber es einschaltet.
           </li>
         </ul>
+
+        {/* HealthLog Sync verlinkt diesen Anker aus der eigenen Datenschutzansicht. */}
+        <SubHeading id="android">4.11 Health Connect (Android-Anwendung)</SubHeading>
+        <p>
+          HealthLog Sync liest Gesundheitsdaten aus Health Connect auf Ihrem
+          Telefon und schickt sie über HTTPS an die HealthLog-Instanz, mit der
+          Sie die App verbunden haben. Der Entwickler erhält von der App nichts.
+        </p>
+        <p>
+          Bevor Health Connect nach dem Zugriff fragt, nennt die App den Server,
+          an den die Daten gehen, und sagt, dass sie auch bei geschlossener App
+          sendet und beim ersten Mal den ganzen Verlauf überträgt. Auf demselben
+          Bildschirm wählen Sie Gruppen von Daten, danach in Health Connect die
+          einzelnen Arten. Angeboten wird nur, was Ihre Instanz annimmt. Die
+          Gruppe „Zyklus und Sexualität“ ist bei einer neuen Verbindung aus, bis
+          Sie sie einschalten. Eine Verbindung aus einer früheren Version der
+          App, die noch nicht nach Gruppen fragte, läuft mit dem weiter, was Sie
+          in Health Connect erlaubt hatten, bis Sie eine Gruppe ausschalten.
+        </p>
+        <p>Mit Ihrer Erlaubnis sendet die App:</p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>
+            Aktivität und Trainings: Schritte, Strecke, Etagen,
+            Aktivitätsenergie, Rollstuhlschübe, VO₂max und Trainings mit
+            Sportart, Zeit, Energie, Strecke, Schritten, Höhenmetern,
+            Herzfrequenz und Pausen.
+          </li>
+          <li>
+            Körper und Vitalwerte: Gewicht, Größe, Körperfett, fettfreie
+            Körpermasse, Körperwasser, Knochenmasse, Ruheenergie, Herzfrequenz,
+            Ruhepuls, Herzratenvariabilität, Blutdruck, Blutzucker,
+            Sauerstoffsättigung, Atemfrequenz, Körpertemperatur und
+            Hauttemperatur.
+          </li>
+          <li>Schlaf mit seinen Phasen und Achtsamkeitsübungen.</li>
+          <li>
+            Trinkmenge und Mahlzeiten mit Namen, Art, Energie und Nährstoffen.
+          </li>
+          <li>
+            Zyklus und Sexualität: Menstruation, Schmierblutung,
+            Basaltemperatur, Ovulationstests, Zervixschleim und sexuelle
+            Aktivität samt der Angabe, ob Schutz verwendet wurde.
+          </li>
+          <li>
+            Trainingsrouten: die GPS-Strecke eines Trainings, nur wenn Sie sie
+            in Health Connect erlauben und Ihre Instanz angibt, dass sie Routen
+            speichert. Sonst bleibt die Strecke auf dem Telefon. Den Standort
+            des Telefons selbst nutzt die App nie.
+          </li>
+        </ul>
+        <p>
+          Zu jedem Eintrag gehören Zeitpunkt und Zeitzone, die letzte Änderung,
+          die Art der Erfassung, die App, die ihn geschrieben hat, und, soweit
+          Health Connect sie kennt, Hersteller und Modell des Messgeräts.
+          Schlaf, Trainings und Achtsamkeitsübungen behalten Titel und Notiz aus
+          Health Connect. Manche Arten gehen stattdessen als Tagessumme oder
+          Stundenmittel hinaus. Wird ein Eintrag in Health Connect gelöscht,
+          geht seine Kennung an die Instanz, damit er auch dort gelöscht werden
+          kann.
+        </p>
+        <p>
+          Beim Verbinden erhält die Instanz außerdem Hersteller und Modell des
+          Telefons, die Version der App und eine zufällige Kennung der
+          Installation. Wie bei jeder Verbindung sieht sie die IP-Adresse, von
+          der das Telefon anfragt.
+        </p>
+        <p>
+          Die App liest und sendet etwa stündlich, auch wenn sie geschlossen ist
+          oder nicht benutzt wird. Health Connect fragt Sie danach und nach dem
+          Verlauf jeweils gesondert; ohne den Verlauf sendet die App die letzten
+          30 Tage.
+        </p>
+        <p>
+          Die Fassung von GitHub kann zusätzlich die Bildschirmzeit senden, wenn
+          Sie in den Android-Einstellungen den Nutzungszugriff erlauben und Ihre
+          Instanz sie annimmt: Minuten pro Tag und nach 21 Uhr, Zahl der
+          Entsperrungen und Minuten je App-Kategorie. Namen und Paketnamen von
+          Apps und die Minuten je App gehen nur mit, wenn Sie das einschalten.
+          Die Fassung aus Google Play hat keine Bildschirmzeit.
+        </p>
+        <p>
+          Die App speichert auf dem Telefon keine Messwerte. Die Verbindung, der
+          Stand der Übertragung und die Liste der Apps, die in Health Connect
+          schreiben, bleiben, bis Sie die Verbindung trennen, die zufällige
+          Kennung, bis Sie die App deinstallieren. Daten auf der Instanz
+          bleiben, bis Sie sie dort löschen; das Trennen des Telefons löscht auf
+          der Instanz nichts. Berechtigungen können Sie in Health Connect
+          jederzeit zurücknehmen, Gruppen in der App ausschalten und die
+          Verbindung in HealthLog widerrufen.
+        </p>
+        <p>
+          Die App enthält keine Analyse, keine Werbung und keine
+          Absturzberichte. Bei einer Installation aus Google Play zählt Google
+          die Installationen und zeigt dem Entwickler möglicherweise
+          Absturzberichte von Telefonen, die sie mit Entwicklern teilen. Daten
+          aus Health Connect stehen nicht darin.
+        </p>
+        <p>
+          Der vollständige Text zur App steht auf Englisch in ihrem Repository:{" "}
+          <ExternalLink href="https://github.com/MBombeck/healthlog-android-sync/blob/main/docs/privacy.md">
+            docs/privacy.md
+          </ExternalLink>
+          .
+        </p>
       </Section>
 
       <Section id="purpose" title="5. Warum jede Kategorie erhoben wird">
@@ -1414,7 +1521,10 @@ export default function DatenschutzSeite() {
           Sinne der Verordnung (EU) 2017/745 (MDR). Die Anwendung erfasst und
           zeigt Beobachtungen, die Sie eingegeben haben; sie diagnostiziert
           nicht, behandelt nicht, verordnet nicht und überwacht keinen
-          bestimmten Krankheitszustand.
+          bestimmten Krankheitszustand. Das gilt auch für die iOS- und die
+          Android-Anwendung: Sie sind keine Medizinprodukte und dienen nicht
+          dazu, Krankheiten zu diagnostizieren, zu behandeln, zu heilen oder
+          ihnen vorzubeugen.
         </p>
         <p>
           Der KI-Coach ist durch ausdrückliche Grundregeln in seiner
