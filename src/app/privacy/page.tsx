@@ -856,11 +856,12 @@ export default function PrivacyPage() {
         <p>
           Each entry carries its time and time zone, when it was last changed,
           how it was recorded, the app that wrote it and, where Health Connect
-          knows them, the maker and model of the device that measured it. Sleep,
-          workouts and mindfulness sessions keep the title and note they have in
-          Health Connect. Some types go out as totals per day or averages per
-          hour instead. When an entry is deleted in Health Connect, its
-          identifier goes to the instance so the entry can be deleted there too.
+          knows them, the kind of device that measured it (a watch or a scale,
+          for example) with its maker and model. Sleep, workouts and mindfulness
+          sessions keep the title and note they have in Health Connect. Some
+          types go out as totals per day or averages per hour instead. When an
+          entry is deleted in Health Connect, its identifier goes to the
+          instance so the entry can be deleted there too.
         </p>
         <p>
           When the phone is connected, the instance also receives the

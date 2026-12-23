@@ -897,12 +897,12 @@ export default function DatenschutzSeite() {
         <p>
           Zu jedem Eintrag gehören Zeitpunkt und Zeitzone, die letzte Änderung,
           die Art der Erfassung, die App, die ihn geschrieben hat, und, soweit
-          Health Connect sie kennt, Hersteller und Modell des Messgeräts.
-          Schlaf, Trainings und Achtsamkeitsübungen behalten Titel und Notiz aus
-          Health Connect. Manche Arten gehen stattdessen als Tagessumme oder
-          Stundenmittel hinaus. Wird ein Eintrag in Health Connect gelöscht,
-          geht seine Kennung an die Instanz, damit er auch dort gelöscht werden
-          kann.
+          Health Connect sie kennt, die Art des Messgeräts (etwa Uhr oder Waage)
+          mit Hersteller und Modell. Schlaf, Trainings und Achtsamkeitsübungen
+          behalten Titel und Notiz aus Health Connect. Manche Arten gehen
+          stattdessen als Tagessumme oder Stundenmittel hinaus. Wird ein Eintrag
+          in Health Connect gelöscht, geht seine Kennung an die Instanz, damit
+          er auch dort gelöscht werden kann.
         </p>
         <p>
           Beim Verbinden erhält die Instanz außerdem Hersteller und Modell des
