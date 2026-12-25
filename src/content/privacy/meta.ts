@@ -10,7 +10,7 @@ import { SITE_ORIGIN } from "@/content/learn/locales";
  * LAST_UPDATED whenever the text changes materially.
  */
 export const POLICY_VERSION = "1.50.0";
-export const LAST_UPDATED = "2026-12-23";
+export const LAST_UPDATED = "2026-12-25";
 
 export const PRIVACY_PATH_EN = "/privacy";
 export const PRIVACY_PATH_DE = "/de/privacy";

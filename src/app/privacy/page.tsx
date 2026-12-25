@@ -859,15 +859,18 @@ export default function PrivacyPage() {
           knows them, the kind of device that measured it (a watch or a scale,
           for example) with its maker and model. Sleep, workouts and mindfulness
           sessions keep the title and note they have in Health Connect. Some
-          types go out as totals per day or averages per hour instead. When an
+          types go out as totals per day or averages per hour instead. From
+          version 0.6.1 on, a total also carries the one this phone last sent
+          for the same day, so the instance can tell a correction from an
+          incomplete total. When an
           entry is deleted in Health Connect, its identifier goes to the
           instance so the entry can be deleted there too.
         </p>
         <p>
           When the phone is connected, the instance also receives the
-          phone&apos;s maker and model, the app&apos;s version and a random
-          identifier of the installation. As with any connection it sees the IP
-          address the phone calls from.
+          phone&apos;s maker and model and a random identifier of the
+          installation. With every request it sees the app&apos;s version and,
+          as with any connection, the IP address the phone calls from.
         </p>
         <p>
           The app reads and sends about once an hour, also when it is closed or
@@ -883,14 +886,30 @@ export default function PrivacyPage() {
           Google Play has no screen time.
         </p>
         <p>
-          The app stores no readings on the phone. The connection, the sync
-          progress and the list of apps that write to Health Connect stay until
-          the user disconnects, the random identifier until the app is
-          uninstalled. Data on the instance stays until the user deletes it
-          there; disconnecting the phone deletes nothing on the instance.
-          Permissions can be withdrawn in Health Connect at any time, groups can
-          be switched off in the app, and the connection can be revoked in
-          HealthLog.
+          The app keeps no single readings on the phone. In its own storage,
+          which is left out of Android&apos;s backups, it keeps the connection,
+          the sync progress with counts of what was sent, the list of apps that
+          write to Health Connect, and the identifiers of recent workouts and of
+          those whose route is still to come, with their start time.
+        </p>
+        <p>
+          Version 0.6.1 and later also keeps the last total it sent for each day
+          (steps, distance, energy or water, for example), and for each meal a
+          mark from the instance. This way only the phone that sent a value can
+          lower it later. A meal itself, with its name, time and nutrients, is
+          kept only until the instance has confirmed it.
+        </p>
+        <p>
+          All of this is deleted from the phone when the user disconnects it or
+          uninstalls the app. The random identifier stays until the app is
+          uninstalled.
+        </p>
+        <p>
+          Data on the instance stays until the user deletes it there, as single
+          entries or with the whole account. Disconnecting the phone deletes
+          nothing on the instance. Permissions can be withdrawn in Health
+          Connect at any time, groups can be switched off in the app, and the
+          connection can be revoked in HealthLog.
         </p>
         <p>
           The app contains no analytics, advertising or crash reporting. When it
@@ -1567,8 +1586,8 @@ export default function PrivacyPage() {
           instances run by other people.
         </p>
         <p>
-          For privacy questions about this website, the software or the iOS
-          application, write to{" "}
+          For privacy questions about this website, the software or the iOS and
+          Android applications, write to{" "}
           <a
             href="mailto:support@healthlog.dev?subject=GDPR%20request"
             className="text-link"

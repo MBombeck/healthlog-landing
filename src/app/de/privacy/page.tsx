@@ -900,15 +900,18 @@ export default function DatenschutzSeite() {
           Health Connect sie kennt, die Art des Messgeräts (etwa Uhr oder Waage)
           mit Hersteller und Modell. Schlaf, Trainings und Achtsamkeitsübungen
           behalten Titel und Notiz aus Health Connect. Manche Arten gehen
-          stattdessen als Tagessumme oder Stundenmittel hinaus. Wird ein Eintrag
+          stattdessen als Tagessumme oder Stundenmittel hinaus. Ab Version 0.6.1
+          geht mit einer Tagessumme auch die mit, die dieses Telefon zuletzt für
+          denselben Tag gesendet hat, damit die Instanz eine Korrektur von einer
+          unvollständigen Summe unterscheiden kann. Wird ein Eintrag
           in Health Connect gelöscht, geht seine Kennung an die Instanz, damit
           er auch dort gelöscht werden kann.
         </p>
         <p>
           Beim Verbinden erhält die Instanz außerdem Hersteller und Modell des
-          Telefons, die Version der App und eine zufällige Kennung der
-          Installation. Wie bei jeder Verbindung sieht sie die IP-Adresse, von
-          der das Telefon anfragt.
+          Telefons und eine zufällige Kennung der Installation. Bei jeder Anfrage
+          sieht sie die Version der App und, wie bei jeder Verbindung, die
+          IP-Adresse, von der das Telefon anfragt.
         </p>
         <p>
           Die App liest und sendet etwa stündlich, auch wenn sie geschlossen ist
@@ -925,14 +928,32 @@ export default function DatenschutzSeite() {
           Die Fassung aus Google Play hat keine Bildschirmzeit.
         </p>
         <p>
-          Die App speichert auf dem Telefon keine Messwerte. Die Verbindung, der
-          Stand der Übertragung und die Liste der Apps, die in Health Connect
-          schreiben, bleiben, bis Sie die Verbindung trennen, die zufällige
-          Kennung, bis Sie die App deinstallieren. Daten auf der Instanz
-          bleiben, bis Sie sie dort löschen; das Trennen des Telefons löscht auf
-          der Instanz nichts. Berechtigungen können Sie in Health Connect
-          jederzeit zurücknehmen, Gruppen in der App ausschalten und die
-          Verbindung in HealthLog widerrufen.
+          Einzelne Messwerte bewahrt die App nicht auf dem Telefon auf. In ihrem
+          eigenen Speicher, der von den Sicherungen von Android ausgenommen ist,
+          merkt sie sich die Verbindung, den Stand der Übertragung mit der Zahl
+          der gesendeten Einträge, die Liste der Apps, die in Health Connect
+          schreiben, sowie die Kennungen der letzten Trainings und derjenigen,
+          deren Route noch aussteht, mit ihrem Beginn.
+        </p>
+        <p>
+          Ab Version 0.6.1 merkt sie sich außerdem für jeden Tag die zuletzt
+          gesendete Summe (etwa Schritte, Strecke, Energie oder Wasser) und zu
+          jeder Mahlzeit ein Kennzeichen der Instanz. So kann nur das Telefon,
+          das einen Wert gesendet hat, ihn später senken. Die Mahlzeit selbst
+          mit Name, Zeit und Nährstoffen bleibt nur gespeichert, bis die Instanz
+          sie bestätigt hat.
+        </p>
+        <p>
+          All das wird vom Telefon gelöscht, wenn Sie die Verbindung trennen oder
+          die App deinstallieren. Die zufällige Kennung bleibt, bis Sie die App
+          deinstallieren.
+        </p>
+        <p>
+          Daten auf der Instanz bleiben, bis Sie sie dort löschen, einzeln oder
+          mit dem ganzen Konto. Das Trennen des Telefons löscht auf der Instanz
+          nichts. Berechtigungen können Sie in Health Connect jederzeit
+          zurücknehmen, Gruppen in der App ausschalten und die Verbindung in
+          HealthLog widerrufen.
         </p>
         <p>
           Die App enthält keine Analyse, keine Werbung und keine
@@ -1641,7 +1662,7 @@ export default function DatenschutzSeite() {
         </p>
         <p>
           Für Datenschutzfragen zu dieser Website, zur Software oder zur
-          iOS-Anwendung schreiben Sie an{" "}
+          iOS- und Android-Anwendung schreiben Sie an{" "}
           <a
             href="mailto:support@healthlog.dev?subject=DSGVO-Anfrage"
             className="text-link"
