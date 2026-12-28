@@ -160,7 +160,9 @@ export default function DatenschutzSeite() {
           (Bundle-Kennung <Code>dev.healthlog.app</Code>) ab Version 0.3 sowie
           in der zugehörigen Android-Anwendung{" "}
           <em className="text-foreground not-italic">HealthLog Sync</em>{" "}
-          (Paketname <Code>dev.healthlog.sync</Code>) ab Version 0.6, damit
+          (Paketname <Code>dev.healthlog.sync</Code>) ab Version 0.6 und in{" "}
+          <em className="text-foreground not-italic">HealthLog für Android</em>{" "}
+          (Paketname <Code>dev.healthlog.android</Code>) ab Version 0.1, damit
           Nutzerinnen und Nutzer sehen, was eine Instanz tut, und Betreiber eine
           Grundlage für ihre eigene Datenschutzerklärung haben. Fragen zu Daten
           in einer bestimmten Instanz richten Sie an deren Betreiber.
@@ -968,6 +970,72 @@ export default function DatenschutzSeite() {
             docs/privacy.md
           </ExternalLink>
           .
+        </p>
+
+        {/* Der Play-Eintrag und die App verlinken diesen Anker. */}
+        <SubHeading id="android-app">4.12 HealthLog für Android</SubHeading>
+        <p>
+          HealthLog für Android (Paketname <Code>dev.healthlog.android</Code>)
+          zeigt und bearbeitet das Konto auf der Instanz, bei der Sie sich
+          anmelden. Die App spricht nur mit dieser Instanz, über HTTPS, und
+          schickt dem Entwickler nichts. Was Sie in der App eintragen, speichert
+          die Instanz wie einen Eintrag in der Webanwendung (Abschnitte 4.1 bis
+          4.9).
+        </p>
+        <p>
+          Health Connect ist freiwillig. Was die App dort liest, wie oft und was
+          zu einem Eintrag mitgeht, entspricht Abschnitt 4.11, ohne
+          Bildschirmzeit. Die Gruppe „Zyklus und Sexualität“ ist anfangs aus, es
+          sei denn, das Konto führt einen Zyklus.
+        </p>
+        <p>Diese Berechtigungen fragt die App ab, wenn sie gebraucht werden:</p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>
+            Kamera, um ein Dokument, einen Laborbefund oder ein Etikett zu
+            fotografieren und den Code einer Instanz zu lesen. Das Bild geht an
+            die Instanz. Lässt die Instanz es von einem externen KI-Dienst
+            lesen, gilt Abschnitt 4.7.
+          </li>
+          <li>
+            Mikrofon, um dem Coach eine Frage zu diktieren. Das Telefon wandelt
+            die Sprache selbst in Text um; die App speichert und sendet die
+            Aufnahme nicht.
+          </li>
+          <li>
+            Mitteilungen und genaue Wecker für Erinnerungen. Das Telefon
+            erzeugt sie selbst, ohne Push-Dienst. Den Namen des Medikaments und
+            den Inhalt der Mitteilungen können Sie ausblenden.
+          </li>
+          <li>
+            Fingerabdruck oder Gesicht, um die App zu sperren. Die Prüfung macht
+            Android.
+          </li>
+        </ul>
+        <p>
+          Damit sie auch ohne Verbindung funktioniert, behält die App Kopien des
+          Angezeigten in ihrem privaten Speicher auf dem Telefon, dazu Einträge,
+          die noch nicht bei der Instanz angekommen sind. Diese Einträge sind
+          verschlüsselt, ebenso die Schlüssel der Anmeldung. Die Sicherungen von
+          Android lassen all das aus.
+        </p>
+        <p>
+          Beim Abmelden löscht die App die Kopien, die Erinnerungen und
+          exportierte Dateien, und Health Connect wird nicht mehr gelesen. Noch
+          nicht gesendete Einträge bleiben verschlüsselt auf dem Telefon, bis
+          sich dasselbe Konto wieder anmeldet. Wechseln Sie die Instanz, löschen
+          Sie das Konto oder deinstallieren Sie die App, sind auch sie weg.
+        </p>
+        <p>
+          Das Konto mit allen Daten löschen Sie in der App unter{" "}
+          <em className="not-italic">Einstellungen &gt; Konto</em> oder in der
+          Webanwendung der Instanz. Wann die Daten gelöscht sind, steht in
+          Abschnitt 7. Können Sie sich nicht mehr anmelden, wenden Sie sich an
+          den Betreiber der Instanz.
+        </p>
+        <p>
+          Die App enthält keine Analyse, keine Werbung und keine
+          Absturzberichte. Für Installationen aus Google Play gilt auch hier,
+          was Abschnitt 4.11 zu Googles eigenen Zahlen sagt.
         </p>
       </Section>
 

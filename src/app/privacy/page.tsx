@@ -165,6 +165,8 @@ export default function PrivacyPage() {
           later, and the companion Android application{" "}
           <em className="text-foreground not-italic">HealthLog Sync</em>{" "}
           (package name <Code>dev.healthlog.sync</Code>) version 0.6 and later,
+          and <em className="text-foreground not-italic">HealthLog for Android</em>{" "}
+          (package name <Code>dev.healthlog.android</Code>) version 0.1 and later,
           so that a user can see what an instance does and an operator
           has a basis for their own privacy policy. Questions about data held in
           a particular instance go to the operator of that instance.
@@ -923,6 +925,66 @@ export default function PrivacyPage() {
             docs/privacy.md
           </ExternalLink>
           .
+        </p>
+
+        {/* The Play listing and the app link to this anchor. */}
+        <SubHeading id="android-app">4.12 HealthLog for Android</SubHeading>
+        <p>
+          HealthLog for Android (package name <Code>dev.healthlog.android</Code>)
+          shows and edits the account on the instance the user signs in to. It
+          talks to that instance only, over HTTPS, and sends nothing to the
+          maintainer. What is entered in the app is stored on the instance like
+          an entry in the web application (sections 4.1 to 4.9).
+        </p>
+        <p>
+          Health Connect is optional. What the app reads there, how often, and
+          what goes along with an entry is the same as in section 4.11, without
+          screen time. The group for cycle and sexual activity starts switched
+          off unless the account tracks a cycle.
+        </p>
+        <p>The app asks for these permissions when they are needed:</p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>
+            Camera, to photograph a document, a lab report or a label and to
+            scan the code of an instance. The picture goes to the instance. If
+            the instance uses an outside AI service to read it, section 4.7
+            applies.
+          </li>
+          <li>
+            Microphone, to dictate a question to the Coach. The phone itself
+            turns speech into text; the app neither stores nor sends the
+            recording.
+          </li>
+          <li>
+            Notifications and exact alarms, for reminders. The phone creates
+            them itself, without a push service. The user can hide the name of
+            the medication and the content of notifications.
+          </li>
+          <li>Fingerprint or face, to lock the app. Android does the check.</li>
+        </ul>
+        <p>
+          So that it also works offline, the app keeps copies of what it has
+          shown in its private storage on the phone, together with entries that
+          have not reached the instance yet. Those entries are encrypted, and so
+          are the sign-in tokens. Android&apos;s backups leave all of it out.
+        </p>
+        <p>
+          Signing out deletes the copies, the reminders and exported files, and
+          Health Connect is no longer read. Entries not sent yet stay encrypted
+          on the phone until the same account signs in again. Switching to
+          another instance, deleting the account or uninstalling the app removes
+          them too.
+        </p>
+        <p>
+          The account and all its data can be deleted in the app under{" "}
+          <em className="not-italic">Settings &gt; Account</em> or in the web
+          application of the instance. Section 7 says when the data is erased.
+          Somebody who can no longer sign in asks the operator of the instance.
+        </p>
+        <p>
+          The app contains no analytics, advertising or crash reporting. For
+          installations from Google Play, what section 4.11 says about
+          Google&apos;s own figures applies here as well.
         </p>
       </Section>
 
