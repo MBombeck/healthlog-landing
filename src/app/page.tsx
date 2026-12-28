@@ -765,10 +765,16 @@ export default function Home() {
               <p className="text-foreground mb-6 text-base leading-relaxed">
                 The iPhone app keeps Apple Health in two-way sync with your
                 server. The new Android app brings charts, medication reminders
-                and Health Connect sync to your phone. It is an early beta, and
-                testers are very welcome. Both apps need your own HealthLog
-                server, reachable over HTTPS. Everywhere else, install the web
-                app from the browser.
+                and Health Connect sync to your phone. Both apps need your own
+                HealthLog server, reachable over HTTPS. Everywhere else, install
+                the web app from the browser.
+              </p>
+              <p className="text-foreground mb-6 text-base leading-relaxed">
+                Help us get HealthLog on Google Play: Google wants at least 12
+                testers for 14 days before an app can go public. Join the test
+                group with the Google account you use in the Play Store.
+                HealthLog Sync comes first, and the install link follows in the
+                group as soon as Google has approved the test.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -799,13 +805,13 @@ export default function Home() {
                   <span>Android beta</span>
                 </a>
                 <a
-                  href="https://github.com/MBombeck/HealthLog/discussions/2313"
+                  href="https://groups.google.com/g/healthlog-android-beta"
                   className="cta-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <MiniIcon name="phone" className="h-4 w-4" />
-                  <span>Become a tester</span>
+                  <span>Join the test group</span>
                 </a>
               </div>
             </div>
