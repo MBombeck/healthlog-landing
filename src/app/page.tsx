@@ -488,7 +488,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
       ["watch", "Withings, WHOOP, Oura, Polar"],
       ["watch", "Fitbit and Pixel through Google Health"],
       ["link", "Strava, Nightscout, Dawarich"],
-      ["phone", "Android sync and Health Connect import"],
+      ["phone", "Health Connect on Android"],
       ["file", "FIT files from your watch"],
       ["watch", "Garmin, directly"],
       ["bell", "Push, Telegram, ntfy, e-mail"],
@@ -518,7 +518,7 @@ const faqs = [
   {
     question: "Which devices and services does HealthLog integrate with?",
     answer:
-      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync directly. Apple Health syncs through the iPhone app or an export, lab results from Health Records included. On Android, the HealthLog Sync app (in early preview) sends Health Connect data as it arrives, or you upload an export. FIT files from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token.",
+      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync directly. Apple Health syncs through the iPhone app or an export, lab results from Health Records included. On Android, the native app or the smaller HealthLog Sync (both in beta) sends Health Connect data as it arrives, or you upload an export. FIT files from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token.",
   },
   {
     question: "Can I connect HealthLog to an AI assistant?",
@@ -543,7 +543,7 @@ const faqs = [
   {
     question: "Is there an Android app?",
     answer:
-      "A sync app is in early preview. HealthLog Sync reads Health Connect on your phone and sends readings, sleep, workouts, meals, water and periods to your own server. Until it is out, upload a Health Connect export on the import page. HealthLog itself is a web app you can install to your home screen.",
+      "Yes, a native one, in early beta. It has the home screen, charts, medication reminders, your health record and the Health Connect sync in one app, runs on Android 9 or newer and talks to your own server. The signed APK is on GitHub, and testers for the Google Play version are welcome. If you use HealthLog in the browser and only want the background sync, take the smaller HealthLog Sync app instead.",
   },
   {
     question: "Is HealthLog a medical device?",
@@ -764,9 +764,11 @@ export default function Home() {
               </h2>
               <p className="text-foreground mb-6 text-base leading-relaxed">
                 The iPhone app keeps Apple Health in two-way sync with your
-                server. On Android, HealthLog Sync sends Health Connect data to
-                your server; it is an early preview. Everywhere else, install
-                the web app from the browser.
+                server. The new Android app brings charts, medication reminders
+                and Health Connect sync to your phone. It is an early beta, and
+                testers are very welcome. Both apps need your own HealthLog
+                server, reachable over HTTPS. Everywhere else, install the web
+                app from the browser.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -788,13 +790,22 @@ export default function Home() {
                   <span>TestFlight beta</span>
                 </a>
                 <a
-                  href="https://github.com/MBombeck/healthlog-android-sync/releases/latest"
+                  href="https://github.com/MBombeck/healthlog-android"
                   className="cta-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <MiniIcon name="phone" className="h-4 w-4" />
-                  <span>Android preview</span>
+                  <span>Android beta</span>
+                </a>
+                <a
+                  href="https://github.com/MBombeck/HealthLog/discussions/2313"
+                  className="cta-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MiniIcon name="phone" className="h-4 w-4" />
+                  <span>Become a tester</span>
                 </a>
               </div>
             </div>

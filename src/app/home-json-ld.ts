@@ -33,7 +33,7 @@ export const homeAppJsonLd = {
   featureList: [
     "Weight, blood pressure, pulse, glucose, sleep, mood and cycle on one timeline",
     "Sync with Apple Health, Withings, WHOOP, Oura, Polar, Garmin, Strava, Google Health and Nightscout",
-    "HealthLog Sync for Android phones, in preview, through Health Connect",
+    "Native Android app in beta, with Health Connect sync",
     "Medication schedules, reminders and adherence, with one dose record across devices",
     "Lab results on their reference ranges, with unit conversion",
     "Sleep night timeline with pulse and HRV drawn over the stages",
