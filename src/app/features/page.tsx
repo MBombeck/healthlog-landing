@@ -168,7 +168,7 @@ const groups: Group[] = [
       ["Nightscout", "Continuous glucose from your own instance."],
       ["Dawarich", "Distance, travel days and time away from home from your own instance, without places or coordinates."],
       ["Apple Health", "Live two-way sync in the iPhone app, or an export.zip with your full history."],
-      ["Android", "HealthLog Sync, in early preview, pairs with a QR code and sends what Health Connect records as it arrives."],
+      ["Android", "A native app in early beta with charts, reminders and Health Connect sync, or the smaller HealthLog Sync if you only want the sync."],
       ["Health Connect", "Upload an export; apps you already connect directly are skipped."],
       ["Activity files (FIT)", "A .fit file or a Garmin export ZIP becomes a workout with its heart-rate, speed, power and cadence curves."],
       ["Source priority", "Per metric, you pick which source counts when two report the same day."],
