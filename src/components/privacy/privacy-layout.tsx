@@ -28,9 +28,19 @@ export function Section({ id, title, children }: SectionProps) {
   );
 }
 
-export function SubHeading({ children }: { children: React.ReactNode }) {
+export function SubHeading({
+  id,
+  children,
+}: {
+  /** An anchor other sites or apps link to. */
+  id?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <h3 className="text-foreground font-display pt-2 text-base font-semibold">
+    <h3
+      id={id}
+      className="text-foreground font-display scroll-mt-24 pt-2 text-base font-semibold sm:scroll-mt-28"
+    >
       {children}
     </h3>
   );
