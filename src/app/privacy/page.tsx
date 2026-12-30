@@ -180,8 +180,8 @@ export default function PrivacyPage() {
           third-party analytics back-end. When somebody installs HealthLog on
           their own server, no health data leaves that server unless the
           operator or the user explicitly configures an outbound integration (an
-          AI provider, a device sync, a Telegram bot, ntfy, push notifications,
-          an off-host backup target). By default the server also sends a
+          AI provider, a device sync, a Telegram bot, ntfy, push notifications, a connected AI assistant, an
+          off-host backup target). By default the server also sends a
           password hash prefix to Have I Been Pwned, asks the GitHub releases
           API for the current version, and looks up the location of sign-in
           addresses; none of these carries health data, and each can be switched
@@ -578,7 +578,10 @@ export default function PrivacyPage() {
           October 2026, and since version 1.48.0 HealthLog has no Fitbit
           connection and stores no Fitbit tokens or credentials; data imported
           from Fitbit before then stays in the record. Fitbit and Pixel devices
-          connect through Google Health.
+          connect through Google Health. Two more connect to a server the user
+          names, with an API key instead of OAuth: Dawarich (distances, places
+          visited as a number, time away from home and the country of each day)
+          and, from version 1.51.0, SparkyFitness (meals, water and nutrients).
         </p>
 
         <SubHeading>4.5 Medications</SubHeading>
@@ -751,8 +754,10 @@ export default function PrivacyPage() {
           </li>
           <li>
             Home location for the optional environmental-context module: a place
-            the user picks, stored as coordinates rounded to two decimal places
-            (roughly one kilometre) together with its timezone.
+            the user picks, stored as coordinates rounded to one
+            decimal place (about 11 kilometres from north to south) together
+            with its timezone. From version 1.51.0 a user can save several homes.
+            Travel periods the user enters are stored with the same rounding.
           </li>
         </ul>
 
@@ -1056,8 +1061,9 @@ export default function PrivacyPage() {
       <Section id="sub-processors" title="6. Third-party sub-processors">
         <p>
           The following outside services receive personal data from an instance
-          when the matching feature is in use. The list is exhaustive for the
-          released feature set. Every connected device or service and every AI
+          when the matching feature is in use. The list is exhaustive for the released feature
+          set; whom a user gives access to with a share link or an API token of
+          their own is up to that user. Every connected device or service and every AI
           provider is used only for a feature the user has explicitly enabled,
           and the off-host backup only when the operator configures it. The
           password-breach check, the update check and the sign-in geolocation
@@ -1182,15 +1188,39 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="SparkyFitness instance (address supplied by the user)"
-            role="Nutrition sync when the user connects a SparkyFitness server. SparkyFitness is self-hosted software: the address is the one the user enters, usually a server they run themselves. The instance reads it every hour."
+            role="From version 1.51.0: nutrition sync when the user connects a SparkyFitness server. SparkyFitness is self-hosted software: the address is the one the user enters, usually a server they run themselves. The instance reads it every hour."
             data="The user's read-only SparkyFitness API key (encrypted at rest on the instance) and, on each sync, read requests with a date range for food entries, water and custom nutrients. Nothing is written to SparkyFitness."
             location="Wherever the user hosts that SparkyFitness instance."
             policyUrl="https://docs.healthlog.dev/guides/connect-sparkyfitness/"
           />
           <SubProcessor
             labels={LABELS}
+            name="Dawarich instance (address supplied by the user)"
+            role="Movement sync when the user connects a Dawarich server, a self-hosted location history. The address is the one the user enters. The instance reads it once a night and when the user asks for a sync."
+            data="The user's Dawarich API key (encrypted at rest on the instance) and read requests for a range of days, for the visits in it, for the countries of a year and for the list of saved places. HealthLog keeps distances, the number of places visited, time away from home and the country of a day, and does not store the coordinates or place names in the answers. Nothing is written to Dawarich."
+            location="Wherever the user hosts that Dawarich instance."
+            policyUrl="https://docs.healthlog.dev/guides/connect-dawarich/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="Paperless-ngx or Papra server (address supplied by the user)"
+            role="Optional import of documents from a document archive. Available only for servers the operator has approved, and used only when the user connects one and then tests, searches or imports. There is no scheduled fetch."
+            data="The user's access token for that server (encrypted at rest on the instance), for Papra also the organisation identifier, the search words and tags the user enters, and download requests for the documents they pick. Nothing is written to the archive."
+            location="Wherever that server is hosted."
+            policyUrl="https://docs.healthlog.dev/guides/import-documents/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="The AI assistant the user connects over MCP (optional)"
+            role="Lets an assistant such as Claude or ChatGPT read the user's record. Off until the user turns on the MCP module for their account and then approves the connection or creates a token for it. The assistant asks the instance, and the instance answers. The user can revoke a connection at any time in the settings."
+            data="What the assistant asks for, for example readings, sleep, workouts, laboratory values, medications and doses, visits, conditions, vaccinations, and for a document its name, its summary and an excerpt of its text, as well as cycle and seizure entries where those modules are on. Mental-health questionnaires are never given out. Access is read-only unless the user creates a token that may add entries. When a connection is set up, the instance may fetch the assistant's public description from the provider's website, a request without personal data."
+            location="The provider of the assistant receives the answers and processes them under its own terms, for a hosted assistant on its own servers. HealthLog has no influence on how long they are kept there."
+            policyUrl="https://docs.healthlog.dev/guides/mcp-server/"
+          />
+          <SubProcessor
+            labels={LABELS}
             name="Google LLC (Google Drive)"
-            role="Optional import of documents and a Health Connect export from one Google Drive folder, when the user names the folder and stores the key of a Google service account that can read it. The instance reads the folder about every six hours and when the user asks for it."
+            role="From version 1.51.0: optional import of documents and a Health Connect export from one Google Drive folder, when the user names the folder and stores the key of a Google service account that can read it. The instance reads the folder about every six hours and when the user asks for it."
             data="The address of the service account, a request signed with its key, the folder identifier, and read requests for the files in it. The key itself is encrypted at rest on the instance and never sent. The access requested is read-only, and nothing is written to the folder."
             location="Provider-operated infrastructure. The integration does not pin a region."
             policyUrl="https://policies.google.com/privacy"
@@ -1199,15 +1229,15 @@ export default function PrivacyPage() {
             labels={LABELS}
             name="Apple, Inc."
             role="HealthKit (on-device store; samples never leave the user's device or iCloud unless the user grants read access to HealthLog) and Apple Push Notification service (when notifications are enabled)."
-            data="HealthKit access is local to the device. APNs receives a device token, the application bundle identifier, and the notification payload. For an app that registered an encryption key, the payload is an envelope encrypted for that device with a neutral text."
+            data="HealthKit access is local to the device. APNs receives a device token, the application bundle identifier, and the notification payload. For an app that registered an encryption key, the payload is an envelope encrypted for that device with a neutral text. For an emergency card in Apple Wallet, Apple receives the push token of the pass and an empty push when the pass changes."
             location="United States. HealthKit data lives on the user's device and iCloud-encrypted backups under the user's Apple ID."
             policyUrl="https://www.apple.com/legal/privacy/"
           />
           <SubProcessor
             labels={LABELS}
             name="HealthLog push relay (push.healthlog.dev)"
-            role="Optional delivery of notifications to the HealthLog iPhone app from the App Store, for an instance without its own Apple push key. Off until the operator of an instance switches it on, and then used only for people who turn it on in the app. Run by the maintainer of the HealthLog project, as an independent controller for the relay's metadata."
-            data="An envelope encrypted on the instance for one device, which the relay cannot open, and the delivery metadata described in section 6.1. No health data, names or account data."
+            role="Optional delivery of notifications to the HealthLog iPhone app from the App Store, for an instance without its own Apple push key, and signing of the emergency card for Apple Wallet. Off until the operator of an instance switches it on, and then used only for people who turn it on in the app or, for Wallet, accept the notice on the card page. Run by the maintainer of the HealthLog project, as an independent controller for the relay's metadata."
+            data="An envelope encrypted on the instance for one device, which the relay cannot open, and the delivery metadata described in section 6.1. For a Wallet pass, the names and checksums of its files, never their content. No health data, names or account data."
             location="Germany."
             policyUrl="https://push.healthlog.dev/privacy"
           />
@@ -1270,8 +1300,8 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="Open-Meteo"
-            role="Historical weather and place lookup for the optional environmental-context module, which is off until the user enables it and sets a home location. A nightly job then fetches the days in the lookback window."
-            data="The coarse home coordinates (rounded to two decimal places, roughly one kilometre), the timezone, and the date range. No account identifier and no health data. Picking the home location sends the search term the user typed to the same provider's geocoding endpoint."
+            role="Historical weather, air quality, pollen and UV index, and place lookup, for the optional environmental-context module, which is off until the user enables it and sets a home location. A nightly job then fetches the days in the lookback window. The operator can switch off the air-quality part, which includes pollen and UV, with ENVIRONMENT_AIR_QUALITY_DISABLED=1."
+            data="The coarse coordinates of the home, or of the travel destination for days the user entered as travel (rounded to one decimal place, about 11 kilometres from north to south), the timezone, the date range and the names of the requested values. No account identifier and no health data. Picking a location sends the search term the user typed to the same provider's geocoding endpoint."
             location="Provider-operated infrastructure. The hosted endpoints are the default; an operator can point the module at a self-hosted Open-Meteo instance instead."
             policyUrl="https://open-meteo.com/en/terms"
           />
@@ -1294,13 +1324,19 @@ export default function PrivacyPage() {
           <SubProcessor
             labels={LABELS}
             name="Off-host backup storage (address supplied by the operator)"
-            role="Optional nightly backup of every account to an S3-compatible bucket, such as AWS S3, Cloudflare R2 or a MinIO server the operator runs. Off until the operator sets the BACKUP_* environment variables."
-            data="A copy of each account's record, encrypted on the instance with AES-256-GCM under a key separate from the database key before it is uploaded. The storage provider holds no key that can read it."
+            role="Optional nightly backup of every account and of the whole database to an S3-compatible bucket, such as AWS S3, Cloudflare R2 or a MinIO server the operator runs. Off until the operator sets the BACKUP_* environment variables."
+            data="A copy of each account's record and a dump of the whole database, both encrypted on the instance with AES-256-GCM under a key separate from the database key before it is uploaded. The storage provider holds no key that can read it."
             location="Wherever the operator's bucket is hosted."
             policyUrl="https://docs.healthlog.dev"
           />
         </ul>
 
+        <p>
+          One kind of link leads outside without the instance sending anything: on
+          a medication, the user can open the official leaflet search of a
+          national medicines authority. The user&apos;s own browser opens that page,
+          and the address can contain the name and strength of the medication.
+        </p>
         <p>
           The software supports further outbound destinations, each off unless
           an operator configures it: error reports to a GlitchTip installation
@@ -1368,6 +1404,23 @@ export default function PrivacyPage() {
           another device at that moment.
         </p>
         <p>
+          Apple Wallet: since version 1.50.0 the relay also signs the emergency
+          card for Apple Wallet, unless the operator has set up a Wallet
+          certificate of their own. The owner of the card first accepts a notice
+          that says so. The pass is built on the instance. The relay receives
+          the list of the file names in the pass with a SHA-1 checksum of each
+          file, the instance&apos;s id and the time of the request. It never
+          receives the content of the card, its link or the serial number of the
+          pass, and a random value in every pass keeps a checksum from
+          confirming a guess at the content. For 400 days the relay keeps a
+          SHA-256 checksum of each signed list with the instance&apos;s id and the
+          day, so that a misused pass can be traced to the instance that had it
+          signed. When a pass changes, the relay forwards an empty push and sees
+          the push token of the pass only while it does so. From version 1.51.0
+          the owner chooses whether the pass carries the QR code that links to
+          the full card.
+        </p>
+        <p>
           Retention: at rest the relay keeps the token only as a keyed hash. A
           device binding is deleted when the person opts out, when the instance
           removes it or leaves the relay, when Apple reports the token as no
@@ -1427,11 +1480,19 @@ export default function PrivacyPage() {
           </li>
           <li>
             Backups: the application keeps a weekly encrypted copy of each
-            account in its own database. It can also write an encrypted off-host
-            backup every night to an S3-compatible target, under a key separate
-            from the database key, once the operator configures it through the
-            BACKUP_* environment variables. How long off-host copies live is set
-            by the lifecycle rule of the operator&apos;s bucket. What the server
+            account in its own database. By default it also writes a dump of the
+            whole database, with every account in it, to the server&apos;s backup
+            volume every night. It keeps the last seven, or the number the
+            operator sets with <Code>DB_BACKUP_KEEP</Code>, and up to two from
+            before an update. In a dump on the server the columns named above
+            stay encrypted; the rest is as readable as in the database. Once the
+            operator configures a bucket through the BACKUP_* environment
+            variables, the application also writes a copy of each account and
+            that dump to an S3-compatible target every night, both encrypted
+            under a key separate from the database key. The software does not
+            remove these copies by age. Only the lifecycle rule of the
+            operator&apos;s bucket does; without one that covers them, they are
+            kept for good. What the server
             or the hosting provider backs up at their own level is outside the
             software and up to the operator.
           </li>
@@ -1454,9 +1515,13 @@ export default function PrivacyPage() {
             revoking every credential and refusing sign-in, and the data is
             erased when a grace window ends: 14 days by default, which the
             operator can set anywhere from 0, for immediate erasure, to 30 days.
-            Until then an admin can undo the deletion. Where the operator has configured off-host backups, a
-            background job deletes the account&apos;s copies from the bucket
-            after the deletion, and retries every night until none is left.
+            Until then an admin can undo the deletion. Where the operator has configured
+            off-host backups, a background job deletes the account&apos;s own
+            copies from the bucket after the deletion, and retries every night
+            until none is left. Dumps of the whole database are not rewritten: a
+            deleted account stays in them until they age out, on the server
+            after seven nights by default (longer in a dump from before an
+            update), in the bucket under its lifecycle rule.
           </li>
         </ul>
       </Section>

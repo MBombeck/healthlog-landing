@@ -178,8 +178,8 @@ export default function DatenschutzSeite() {
           verlassen diesen Server nur, wenn der Betreiber oder die Nutzerin bzw.
           der Nutzer ausdrücklich eine ausgehende Verbindung einrichtet (einen
           KI-Anbieter, eine Geräteanbindung, einen Telegram-Bot, ntfy,
-          Push-Benachrichtigungen, ein externes Backup-Ziel). In der
-          Voreinstellung sendet der Server außerdem einen Hash-Anfang neuer
+          Push-Benachrichtigungen, einen verbundenen KI-Assistenten, ein
+          externes Backup-Ziel). In der Voreinstellung sendet der Server außerdem einen Hash-Anfang neuer
           Passwörter an Have I Been Pwned, fragt die GitHub-Releases-API nach
           der aktuellen Version und ermittelt den Ort von Anmelde-Adressen;
           keine dieser Anfragen enthält Gesundheitsdaten, und jede lässt sich
@@ -604,7 +604,11 @@ export default function DatenschutzSeite() {
           30. Oktober 2026 abgeschaltet; seit Version 1.48.0 hat HealthLog keine
           Fitbit-Verbindung mehr und speichert keine Fitbit-Token oder
           -Zugangsdaten. Zuvor aus Fitbit importierte Daten bleiben in der Akte.
-          Fitbit- und Pixel-Geräte werden über Google Health verbunden.
+          Fitbit- und Pixel-Geräte werden über Google Health verbunden. Zwei
+          weitere Verbindungen gehen zu einem Server, den Sie angeben, mit einem
+          API-Schlüssel statt OAuth: Dawarich (Strecken, Zahl der besuchten
+          Orte, Zeit außer Haus und Land jedes Tages) und ab Version 1.51.0
+          SparkyFitness (Mahlzeiten, Wasser und Nährstoffe).
         </p>
 
         <SubHeading>4.5 Medikamente</SubHeading>
@@ -788,8 +792,10 @@ export default function DatenschutzSeite() {
           </li>
           <li>
             Heimatort für das optionale Umweltkontext-Modul: ein von Ihnen
-            gewählter Ort, gespeichert als auf zwei Nachkommastellen gerundete
-            Koordinaten (etwa ein Kilometer) samt Zeitzone.
+            gewählter Ort, gespeichert als auf eine Nachkommastelle gerundete
+            Koordinaten (etwa 11 Kilometer von Nord nach Süd) samt Zeitzone. Ab
+            Version 1.51.0 können Sie mehrere Heimatorte speichern. Reisezeiten,
+            die Sie eintragen, werden mit derselben Rundung gespeichert.
           </li>
         </ul>
 
@@ -1111,7 +1117,9 @@ export default function DatenschutzSeite() {
         <p>
           Die folgenden externen Dienste erhalten personenbezogene Daten von
           einer Instanz, wenn die zugehörige Funktion genutzt wird. Die Liste
-          ist für den veröffentlichten Funktionsumfang abschließend. Jedes
+          ist für den veröffentlichten Funktionsumfang abschließend; wem Sie mit
+          einem Freigabelink oder einem eigenen API-Token Zugriff geben,
+          entscheiden Sie selbst. Jedes
           verbundene Gerät oder jeder verbundene Dienst und jeder KI-Anbieter
           wird nur für eine Funktion eingesetzt, die ausdrücklich eingeschaltet
           wurde, und die Off-Host-Sicherung nur, wenn der Betreiber sie
@@ -1237,15 +1245,39 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="SparkyFitness-Instanz (Adresse von Ihnen angegeben)"
-            role="Abgleich der Ernährungsdaten, wenn Sie einen SparkyFitness-Server verbinden. SparkyFitness ist selbst betriebene Software: Die Adresse ist die, die Sie eintragen, meist ein eigener Server. Die Instanz liest ihn stündlich."
+            role="Ab Version 1.51.0: Abgleich der Ernährungsdaten, wenn Sie einen SparkyFitness-Server verbinden. SparkyFitness ist selbst betriebene Software: Die Adresse ist die, die Sie eintragen, meist ein eigener Server. Die Instanz liest ihn stündlich."
             data="Ihr SparkyFitness-API-Schlüssel mit Leserecht (auf der Instanz verschlüsselt gespeichert) und bei jedem Abgleich Leseanfragen mit einem Datumsbereich nach Mahlzeiten, Wasser und eigenen Nährstoffen. In SparkyFitness wird nichts geschrieben."
             location="Dort, wo Sie diese SparkyFitness-Instanz betreiben."
             policyUrl="https://docs.healthlog.dev/guides/connect-sparkyfitness/"
           />
           <SubProcessor
             labels={LABELS}
+            name="Dawarich-Instanz (Adresse von Ihnen angegeben)"
+            role="Abgleich der Bewegungsdaten, wenn Sie einen Dawarich-Server verbinden, einen selbst betriebenen Standortverlauf. Die Adresse ist die, die Sie eintragen. Die Instanz liest ihn einmal in der Nacht und wenn Sie einen Abgleich anfordern."
+            data="Ihr Dawarich-API-Schlüssel (auf der Instanz verschlüsselt gespeichert) und Leseanfragen nach einem Zeitraum, den Besuchen darin, den Ländern eines Jahres und der Liste gespeicherter Orte. HealthLog behält Strecken, die Zahl der besuchten Orte, die Zeit außer Haus und das Land eines Tages; Koordinaten und Ortsnamen aus den Antworten speichert es nicht. In Dawarich wird nichts geschrieben."
+            location="Dort, wo Sie diese Dawarich-Instanz betreiben."
+            policyUrl="https://docs.healthlog.dev/guides/connect-dawarich/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="Paperless-ngx- oder Papra-Server (Adresse von Ihnen angegeben)"
+            role="Optionaler Import von Dokumenten aus einem Dokumentenarchiv. Möglich nur für Server, die der Betreiber freigegeben hat, und nur genutzt, wenn Sie einen verbinden und dann testen, suchen oder importieren. Einen Abruf nach Zeitplan gibt es nicht."
+            data="Ihr Zugangstoken für diesen Server (auf der Instanz verschlüsselt gespeichert), bei Papra auch die Kennung der Organisation, die Suchwörter und Schlagwörter, die Sie eingeben, und Download-Anfragen für die Dokumente, die Sie auswählen. In das Archiv wird nichts geschrieben."
+            location="Dort, wo dieser Server betrieben wird."
+            policyUrl="https://docs.healthlog.dev/guides/import-documents/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="Der KI-Assistent, den Sie über MCP verbinden (optional)"
+            role="Lässt einen Assistenten wie Claude oder ChatGPT Ihre Akte lesen. Ausgeschaltet, bis Sie das MCP-Modul für Ihr Konto einschalten und dann die Verbindung bestätigen oder ein Token dafür anlegen. Der Assistent fragt die Instanz, und die Instanz antwortet. Eine Verbindung können Sie jederzeit in den Einstellungen widerrufen."
+            data="Was der Assistent abfragt, zum Beispiel Messwerte, Schlaf, Trainings, Laborwerte, Medikamente und Einnahmen, Termine, Erkrankungen, Impfungen und zu einem Dokument Name, Zusammenfassung und einen Auszug des Textes, dazu Einträge zu Zyklus und Anfällen, wenn diese Module eingeschaltet sind. Fragebögen zur psychischen Gesundheit werden nie herausgegeben. Der Zugriff ist rein lesend, solange Sie kein Token anlegen, das Einträge hinzufügen darf. Beim Einrichten einer Verbindung ruft die Instanz unter Umständen die öffentliche Beschreibung des Assistenten von der Website des Anbieters ab, ohne personenbezogene Daten."
+            location="Der Anbieter des Assistenten erhält die Antworten und verarbeitet sie nach seinen eigenen Bedingungen, bei einem gehosteten Assistenten auf seinen Servern. Wie lange sie dort bleiben, kann HealthLog nicht beeinflussen."
+            policyUrl="https://docs.healthlog.dev/guides/mcp-server/"
+          />
+          <SubProcessor
+            labels={LABELS}
             name="Google LLC (Google Drive)"
-            role="Optionaler Import von Dokumenten und einem Health-Connect-Export aus einem Google-Drive-Ordner, wenn Sie den Ordner angeben und den Schlüssel eines Google-Dienstkontos hinterlegen, das ihn lesen darf. Die Instanz liest den Ordner etwa alle sechs Stunden und auf Ihren Abruf hin."
+            role="Ab Version 1.51.0: optionaler Import von Dokumenten und einem Health-Connect-Export aus einem Google-Drive-Ordner, wenn Sie den Ordner angeben und den Schlüssel eines Google-Dienstkontos hinterlegen, das ihn lesen darf. Die Instanz liest den Ordner etwa alle sechs Stunden und auf Ihren Abruf hin."
             data="Die Adresse des Dienstkontos, eine mit seinem Schlüssel signierte Anfrage, die Ordnerkennung und Leseanfragen nach den Dateien darin. Der Schlüssel selbst liegt verschlüsselt auf der Instanz und wird nie gesendet. Angefragt wird nur Lesezugriff, und in den Ordner wird nichts geschrieben."
             location="Infrastruktur des Anbieters. Die Anbindung legt keine Region fest."
             policyUrl="https://policies.google.com/privacy"
@@ -1254,15 +1286,15 @@ export default function DatenschutzSeite() {
             labels={LABELS}
             name="Apple, Inc."
             role="HealthKit (Speicher auf dem Gerät; Datensätze verlassen Gerät und iCloud nicht, solange Sie HealthLog keinen Lesezugriff erteilen) und Apple Push Notification service (bei aktivierten Benachrichtigungen)."
-            data="Der HealthKit-Zugriff bleibt lokal auf dem Gerät. APNs erhält ein Gerätetoken, die Bundle-Kennung der Anwendung und den Inhalt der Benachrichtigung. Hat die App einen Schlüssel hinterlegt, ist der Inhalt ein für dieses Gerät verschlüsselter Umschlag mit einem neutralen Text."
+            data="Der HealthKit-Zugriff bleibt lokal auf dem Gerät. APNs erhält ein Gerätetoken, die Bundle-Kennung der Anwendung und den Inhalt der Benachrichtigung. Hat die App einen Schlüssel hinterlegt, ist der Inhalt ein für dieses Gerät verschlüsselter Umschlag mit einem neutralen Text. Bei einer Notfallkarte in Apple Wallet erhält Apple das Push-Token der Karte und eine leere Benachrichtigung, wenn sich die Karte ändert."
             location="Vereinigte Staaten. HealthKit-Daten liegen auf Ihrem Gerät und in iCloud-verschlüsselten Sicherungen unter Ihrer Apple-ID."
             policyUrl="https://www.apple.com/legal/privacy/"
           />
           <SubProcessor
             labels={LABELS}
             name="HealthLog-Push-Relay (push.healthlog.dev)"
-            role="Optionale Zustellung von Benachrichtigungen an die HealthLog-iPhone-App aus dem App Store, für eine Instanz ohne eigenen Apple-Push-Schlüssel. Aus, bis der Betreiber einer Instanz es einschaltet, und dann nur für Personen, die es in der App einschalten. Betrieben vom Entwickler des HealthLog-Projekts als eigenständig Verantwortlicher für die Metadaten des Relays."
-            data="Ein auf der Instanz für ein Gerät verschlüsselter Umschlag, den das Relay nicht öffnen kann, und die in Abschnitt 6.1 beschriebenen Zustelldaten. Keine Gesundheitsdaten, Namen oder Kontodaten."
+            role="Optionale Zustellung von Benachrichtigungen an die HealthLog-iPhone-App aus dem App Store, für eine Instanz ohne eigenen Apple-Push-Schlüssel, und Signatur der Notfallkarte für Apple Wallet. Aus, bis der Betreiber einer Instanz es einschaltet, und dann nur für Personen, die es in der App einschalten oder, bei Wallet, den Hinweis auf der Seite der Notfallkarte bestätigen. Betrieben vom Entwickler des HealthLog-Projekts als eigenständig Verantwortlicher für die Metadaten des Relays."
+            data="Ein auf der Instanz für ein Gerät verschlüsselter Umschlag, den das Relay nicht öffnen kann, und die in Abschnitt 6.1 beschriebenen Zustelldaten. Bei einer Wallet-Karte die Namen und Prüfsummen ihrer Dateien, nie deren Inhalt. Keine Gesundheitsdaten, Namen oder Kontodaten."
             location="Deutschland."
             policyUrl="https://push.healthlog.dev/privacy"
           />
@@ -1325,8 +1357,8 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="Open-Meteo"
-            role="Historisches Wetter und Ortssuche für das optionale Umweltkontext-Modul, das ausgeschaltet bleibt, bis Sie es aktivieren und einen Heimatort setzen. Ein nächtlicher Lauf holt dann die Tage des Rückblickfensters."
-            data="Die groben Heimatkoordinaten (auf zwei Nachkommastellen gerundet, etwa ein Kilometer), die Zeitzone und der Datumsbereich. Keine Kontokennung und keine Gesundheitsdaten. Beim Setzen des Heimatorts geht der von Ihnen eingegebene Suchbegriff an den Geocoding-Endpunkt desselben Anbieters."
+            role="Historisches Wetter, Luftqualität, Pollen und UV-Index sowie Ortssuche für das optionale Umweltkontext-Modul, das ausgeschaltet bleibt, bis Sie es aktivieren und einen Heimatort setzen. Ein nächtlicher Lauf holt dann die Tage des Rückblickfensters. Den Teil zur Luftqualität samt Pollen und UV kann der Betreiber mit ENVIRONMENT_AIR_QUALITY_DISABLED=1 abschalten."
+            data="Die groben Koordinaten des Heimatorts oder, für Tage, die Sie als Reise eingetragen haben, des Reiseziels (auf eine Nachkommastelle gerundet, etwa 11 Kilometer von Nord nach Süd), die Zeitzone, der Datumsbereich und die Namen der abgefragten Werte. Keine Kontokennung und keine Gesundheitsdaten. Beim Setzen eines Orts geht der von Ihnen eingegebene Suchbegriff an den Geocoding-Endpunkt desselben Anbieters."
             location="Infrastruktur des Anbieters. Die gehosteten Endpunkte sind die Voreinstellung; ein Betreiber kann das Modul stattdessen auf eine selbst betriebene Open-Meteo-Instanz richten."
             policyUrl="https://open-meteo.com/en/terms"
           />
@@ -1349,12 +1381,19 @@ export default function DatenschutzSeite() {
           <SubProcessor
             labels={LABELS}
             name="Off-Host-Sicherungsspeicher (Adresse vom Betreiber)"
-            role="Optionale nächtliche Sicherung aller Konten in einen S3-kompatiblen Bucket, etwa AWS S3, Cloudflare R2 oder einen selbst betriebenen MinIO-Server. Ausgeschaltet, bis der Betreiber die BACKUP_*-Umgebungsvariablen setzt."
-            data="Eine Kopie der Akte jedes Kontos, vor dem Hochladen auf der Instanz mit AES-256-GCM unter einem vom Datenbankschlüssel getrennten Schlüssel verschlüsselt. Der Speicheranbieter besitzt keinen Schlüssel, der sie lesen kann."
+            role="Optionale nächtliche Sicherung aller Konten und der ganzen Datenbank in einen S3-kompatiblen Bucket, etwa AWS S3, Cloudflare R2 oder einen selbst betriebenen MinIO-Server. Ausgeschaltet, bis der Betreiber die BACKUP_*-Umgebungsvariablen setzt."
+            data="Eine Kopie der Akte jedes Kontos und ein Abbild der ganzen Datenbank, beide vor dem Hochladen auf der Instanz mit AES-256-GCM unter einem vom Datenbankschlüssel getrennten Schlüssel verschlüsselt. Der Speicheranbieter besitzt keinen Schlüssel, der sie lesen kann."
             location="Wo der Bucket des Betreibers liegt."
             policyUrl="https://docs.healthlog.dev"
           />
         </ul>
+        <p>
+          Eine Art von Link führt nach außen, ohne dass die Instanz etwas sendet:
+          Bei einem Medikament können Sie die amtliche Suche nach der
+          Packungsbeilage bei einer nationalen Arzneimittelbehörde öffnen. Die
+          Seite öffnet Ihr eigener Browser, und die Adresse kann Name und Stärke
+          des Medikaments enthalten.
+        </p>
         <p>
           Die Software unterstützt weitere ausgehende Ziele, die jeweils aus
           bleiben, bis ein Betreiber sie einrichtet: Fehlerberichte an eine
@@ -1429,6 +1468,24 @@ export default function DatenschutzSeite() {
           diesem Moment auf einem anderen Gerät eine Einnahme erfasst wurde.
         </p>
         <p>
+          Apple Wallet: Seit Version 1.50.0 signiert das Relay auch die
+          Notfallkarte für Apple Wallet, sofern der Betreiber kein eigenes
+          Wallet-Zertifikat eingerichtet hat. Wem die Notfallkarte gehört, bestätigt
+          vorher einen Hinweis darauf. Die Wallet-Karte entsteht auf der Instanz. Das
+          Relay erhält die Liste der Dateinamen in der Wallet-Karte mit je einer
+          SHA-1-Prüfsumme, die Kennung der Instanz und den Zeitpunkt der
+          Anfrage. Ihren Inhalt, den Link der Notfallkarte und die
+          Seriennummer erhält es nie, und ein Zufallswert in jeder Karte
+          verhindert, dass eine Prüfsumme einen geratenen Inhalt bestätigt. 400
+          Tage lang bewahrt das Relay eine SHA-256-Prüfsumme jeder signierten
+          Liste mit der Kennung der Instanz und dem Tag auf, damit sich eine
+          missbrauchte Karte zu der Instanz zurückverfolgen lässt, die sie
+          signieren ließ. Ändert sich eine Karte, leitet das Relay eine leere
+          Benachrichtigung weiter und sieht das Push-Token der Karte nur
+          währenddessen. Ab Version 1.51.0 lässt sich wählen, ob die Karte den
+          QR-Code trägt, der zur vollständigen Notfallkarte führt.
+        </p>
+        <p>
           Speicherdauer: Das Token speichert das Relay nur als Hash mit geheimem
           Schlüssel. Eine Geräteanbindung wird gelöscht, wenn Sie widerrufen,
           wenn die Instanz sie entfernt oder das Relay verlässt, wenn Apple das
@@ -1495,12 +1552,21 @@ export default function DatenschutzSeite() {
           </li>
           <li>
             Sicherungen: Die Anwendung hält jede Woche eine verschlüsselte Kopie
-            jedes Kontos in ihrer eigenen Datenbank. Sie kann außerdem jede
-            Nacht eine verschlüsselte Off-Host-Sicherung unter einem vom
-            Datenbankschlüssel getrennten Schlüssel auf ein S3-kompatibles Ziel
-            schreiben, sobald der Betreiber sie über die
-            BACKUP_*-Umgebungsvariablen einrichtet. Wie lange Off-Host-Kopien
-            bestehen, bestimmt die Lebenszyklusregel des Buckets des Betreibers.
+            jedes Kontos in ihrer eigenen Datenbank. In der Voreinstellung
+            schreibt sie außerdem jede Nacht ein Abbild der ganzen Datenbank mit
+            allen Konten auf das Sicherungslaufwerk des Servers. Sie behält die
+            letzten sieben oder so viele, wie der Betreiber mit{" "}
+            <Code>DB_BACKUP_KEEP</Code> festlegt, dazu bis zu zwei von vor einer
+            Aktualisierung. In einem Abbild auf dem Server bleiben die oben
+            genannten Spalten verschlüsselt; der Rest ist so lesbar wie in der
+            Datenbank. Richtet der Betreiber über die
+            BACKUP_*-Umgebungsvariablen einen Bucket ein, schreibt die Anwendung
+            jede Nacht zusätzlich eine Kopie jedes Kontos und dieses Abbild auf
+            ein S3-kompatibles Ziel, beide unter einem vom Datenbankschlüssel
+            getrennten Schlüssel verschlüsselt. Nach Alter entfernt die Software
+            diese Kopien nicht. Das tut nur die Lebenszyklusregel des Buckets
+            des Betreibers; ohne eine Regel, die sie erfasst, bleiben sie
+            dauerhaft.
             Was auf Ebene des Servers oder des Hosters gesichert wird, liegt
             außerhalb der Software und beim Betreiber.
           </li>
@@ -1529,8 +1595,13 @@ export default function DatenschutzSeite() {
             zwischen 0, für sofortiges Löschen, und 30 Tagen festlegen kann. Bis
             dahin kann ein Admin die Löschung rückgängig machen. Hat
             der Betreiber Off-Host-Sicherungen eingerichtet, löscht ein
-            Hintergrundauftrag nach der Löschung die Kopien des Kontos aus dem
+            Hintergrundauftrag nach der Löschung die Kopien dieses Kontos aus dem
             Bucket und versucht es jede Nacht erneut, bis keine mehr übrig ist.
+            Abbilder der ganzen Datenbank werden nicht umgeschrieben: Ein
+            gelöschtes Konto bleibt darin, bis sie auslaufen, auf dem Server in
+            der Voreinstellung nach sieben Nächten (länger in einem Abbild von
+            vor einer Aktualisierung), im Bucket nach dessen
+            Lebenszyklusregel.
           </li>
         </ul>
       </Section>
