@@ -446,6 +446,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
     group: "Track",
     items: [
       ["heart", "Vitals, sleep and naps, body composition"],
+      ["heart", "Blood pressure week with reminders"],
       ["activity", "ECG recordings"],
       ["drop", "Blood glucose and CGM"],
       ["smile", "Mood and wellbeing check-ins"],
@@ -465,7 +466,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
       ["flask", "Lab results with unit conversion"],
       ["thermo", "Illness journal and symptoms"],
       ["activity", "Seizure diary"],
-      ["calendar", "Doctor visits and check-ups"],
+      ["calendar", "Doctor visits, your questions, check-ups"],
       ["calendar", "Care dates in your calendar"],
       ["syringe", "Vaccination record"],
       ["file", "Encrypted document vault"],
@@ -477,6 +478,7 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
     items: [
       ["file", "Doctor report PDF"],
       ["qr", "Share links with a QR code"],
+      ["qr", "SMART Health Card for Apple Health"],
       ["users", "Family access, read or write"],
       ["user", "Records for a child"],
       ["globe", "11 languages"],
@@ -488,8 +490,10 @@ const everythingElse: { group: string; items: [string, string][] }[] = [
       ["watch", "Withings, WHOOP, Oura, Polar"],
       ["watch", "Fitbit and Pixel through Google Health"],
       ["link", "Strava, Nightscout, Dawarich"],
+      ["link", "Meals from SparkyFitness"],
       ["phone", "Health Connect on Android"],
       ["file", "FIT files from your watch"],
+      ["file", "Daylio and openScale exports"],
       ["watch", "Garmin, directly"],
       ["bell", "Push, Telegram, ntfy, e-mail"],
       ["bell", "Encrypted push to the iPhone app"],
@@ -518,7 +522,7 @@ const faqs = [
   {
     question: "Which devices and services does HealthLog integrate with?",
     answer:
-      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout and Dawarich sync directly. Apple Health syncs through the iPhone app or an export, lab results from Health Records included. On Android, the native app or the smaller HealthLog Sync (both in beta) sends Health Connect data as it arrives, or you upload an export. FIT files from Garmin, Wahoo, Coros, Polar or Strava import directly, and a food tracker can push daily nutrition totals with a measurement token.",
+      "Withings, WHOOP, Oura, Polar, Garmin, Google Health (Fitbit and Pixel), Strava, Nightscout, Dawarich and SparkyFitness sync directly. Apple Health syncs through the iPhone app or an export, lab results from Health Records included. On Android, the native app or the smaller HealthLog Sync (both in beta) sends Health Connect data as it arrives, or you upload an export. FIT files from Garmin, Wahoo, Coros, Polar or Strava and the CSV exports of Daylio and openScale import directly, and another food tracker can push daily nutrition totals with a measurement token.",
   },
   {
     question: "Can I connect HealthLog to an AI assistant?",
