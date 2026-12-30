@@ -1236,6 +1236,22 @@ export default function DatenschutzSeite() {
           />
           <SubProcessor
             labels={LABELS}
+            name="SparkyFitness-Instanz (Adresse von Ihnen angegeben)"
+            role="Abgleich der Ernährungsdaten, wenn Sie einen SparkyFitness-Server verbinden. SparkyFitness ist selbst betriebene Software: Die Adresse ist die, die Sie eintragen, meist ein eigener Server. Die Instanz liest ihn stündlich."
+            data="Ihr SparkyFitness-API-Schlüssel mit Leserecht (auf der Instanz verschlüsselt gespeichert) und bei jedem Abgleich Leseanfragen mit einem Datumsbereich nach Mahlzeiten, Wasser und eigenen Nährstoffen. In SparkyFitness wird nichts geschrieben."
+            location="Dort, wo Sie diese SparkyFitness-Instanz betreiben."
+            policyUrl="https://docs.healthlog.dev/guides/connect-sparkyfitness/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="Google LLC (Google Drive)"
+            role="Optionaler Import von Dokumenten und einem Health-Connect-Export aus einem Google-Drive-Ordner, wenn Sie den Ordner angeben und den Schlüssel eines Google-Dienstkontos hinterlegen, das ihn lesen darf. Die Instanz liest den Ordner etwa alle sechs Stunden und auf Ihren Abruf hin."
+            data="Die Adresse des Dienstkontos, eine mit seinem Schlüssel signierte Anfrage, die Ordnerkennung und Leseanfragen nach den Dateien darin. Der Schlüssel selbst liegt verschlüsselt auf der Instanz und wird nie gesendet. Angefragt wird nur Lesezugriff, und in den Ordner wird nichts geschrieben."
+            location="Infrastruktur des Anbieters. Die Anbindung legt keine Region fest."
+            policyUrl="https://policies.google.com/privacy"
+          />
+          <SubProcessor
+            labels={LABELS}
             name="Apple, Inc."
             role="HealthKit (Speicher auf dem Gerät; Datensätze verlassen Gerät und iCloud nicht, solange Sie HealthLog keinen Lesezugriff erteilen) und Apple Push Notification service (bei aktivierten Benachrichtigungen)."
             data="Der HealthKit-Zugriff bleibt lokal auf dem Gerät. APNs erhält ein Gerätetoken, die Bundle-Kennung der Anwendung und den Inhalt der Benachrichtigung. Hat die App einen Schlüssel hinterlegt, ist der Inhalt ein für dieses Gerät verschlüsselter Umschlag mit einem neutralen Text."

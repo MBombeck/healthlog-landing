@@ -1181,6 +1181,22 @@ export default function PrivacyPage() {
           />
           <SubProcessor
             labels={LABELS}
+            name="SparkyFitness instance (address supplied by the user)"
+            role="Nutrition sync when the user connects a SparkyFitness server. SparkyFitness is self-hosted software: the address is the one the user enters, usually a server they run themselves. The instance reads it every hour."
+            data="The user's read-only SparkyFitness API key (encrypted at rest on the instance) and, on each sync, read requests with a date range for food entries, water and custom nutrients. Nothing is written to SparkyFitness."
+            location="Wherever the user hosts that SparkyFitness instance."
+            policyUrl="https://docs.healthlog.dev/guides/connect-sparkyfitness/"
+          />
+          <SubProcessor
+            labels={LABELS}
+            name="Google LLC (Google Drive)"
+            role="Optional import of documents and a Health Connect export from one Google Drive folder, when the user names the folder and stores the key of a Google service account that can read it. The instance reads the folder about every six hours and when the user asks for it."
+            data="The address of the service account, a request signed with its key, the folder identifier, and read requests for the files in it. The key itself is encrypted at rest on the instance and never sent. The access requested is read-only, and nothing is written to the folder."
+            location="Provider-operated infrastructure. The integration does not pin a region."
+            policyUrl="https://policies.google.com/privacy"
+          />
+          <SubProcessor
+            labels={LABELS}
             name="Apple, Inc."
             role="HealthKit (on-device store; samples never leave the user's device or iCloud unless the user grants read access to HealthLog) and Apple Push Notification service (when notifications are enabled)."
             data="HealthKit access is local to the device. APNs receives a device token, the application bundle identifier, and the notification payload. For an app that registered an encryption key, the payload is an envelope encrypted for that device with a neutral text."

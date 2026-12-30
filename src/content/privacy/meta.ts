@@ -9,7 +9,7 @@ import { SITE_ORIGIN } from "@/content/learn/locales";
  * current wording (section 12 of the policy says so). Bump it together with
  * LAST_UPDATED whenever the text changes materially.
  */
-export const POLICY_VERSION = "1.50.0";
+export const POLICY_VERSION = "1.51.0";
 export const LAST_UPDATED = "2026-12-30";
 
 export const PRIVACY_PATH_EN = "/privacy";
